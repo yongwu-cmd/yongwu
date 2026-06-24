@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>信息化改革先锋号 · 党政报刊风</title>
+<style>
+/* ============================================
+   信息化改革先锋号 · C方案: 中国党政报刊风
+   庄重 · 文化 · 严肃 · 红色基因
+   ============================================ */
+:root{
+  /* 主色 - 中国红 */
+  --red:#C8102E;          /* 党旗红 */
+  --red-dark:#9B0E26;     /* 深红 */
+  --red-light:#E63946;    /* 浅红 */
+  --red-bg:#FCE8EA;       /* 红背景 */
+
+  /* 辅色 - 传统 */
+  --gold:#C5A028;         /* 故宫金 */
+  --gold-light:#E5C66B;   /* 浅金 */
+  --gold-dark:#8B6F1A;    /* 暗金 */
+
+  /* 中性 */
+  --bg:#F8F5EE;           /* 米白宣纸 */
+  --bg-2:#F0EBDD;         /* 浅宣 */
+  --bg-3:#E5DDC9;         /* 深宣 */
+  --paper:#FFFEF9;        /* 宣纸白 */
+  --ink:#1A1A1A;          /* 墨黑 */
+  --ink-2:#2D2D2D;        /* 次墨 */
+  --ink-3:#4A4A4A;        /* 灰墨 */
+  --muted:#7A7468;        /* 灰 */
+  --muted-2:#A8A195;      /* 浅灰 */
+  --line:#8B6F1A;         /* 金线 */
+  --line-2:#D9CFA8;       /* 浅金 */
+  --line-3:#E8E0CA;       /* 米线 */
+
+  /* 排版 - 中国风 */
+  --serif-cn:"STKaiti","KaiTi","楷体","Songti SC","SimSun",serif;
+  --serif-cn-bold:"STSong","SimSun","宋体",serif;
+  --sans-cn:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --serif:"Source Han Serif SC","Noto Serif SC",Georgia,serif;
+  --sans:"Inter","Source Han Sans SC",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans-cn);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--red);color:#fff}
+
+/* 滚动条 */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-dark)}
+
+/* ============================================
+   顶部条带 - 红色庄严
+   ============================================ */
+.top-strip{
+  background:linear-gradient(180deg,var(--red) 0%,var(--red-dark) 100%);
+  color:#fff;padding:6px 0;
+  text-align:center;
+  font-size:12px;letter-spacing:4px;
+  font-weight:500;
+  position:relative;
+}
+.top-strip::before,.top-strip::after{
+  content:'';position:absolute;
+  top:0;bottom:0;width:60px;
+  background-image:
+    linear-gradient(45deg,transparent 50%,rgba(255,255,255,.1) 50%),
+    linear-gradient(-45deg,transparent 50%,rgba(255,255,255,.1) 50%);
+  background-size:8px 8px;
+}
+.top-strip::before{left:0}
+.top-strip::after{right:0}
+.top-strip span{
+  display:inline-block;
+  padding:0 20px;
+  position:relative;
+}
+.top-strip span::before,.top-strip span::after{
+  content:'❖';color:var(--gold-light);
+  margin:0 12px;font-size:10px;
+  vertical-align:middle;
+}
+
+/* ============================================
+   报头 - 庄重中式
+   ============================================ */
+.masthead{
+  background:var(--paper);
+  padding:32px 0 24px;
+  position:relative;
+  border-bottom:4px double var(--gold);
+  text-align:center;
+}
+.masthead::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,
+    var(--red) 0%,var(--red) 20%,
+    var(--gold) 20%,var(--gold) 80%,
+    var(--red) 80%,var(--red) 100%);
+}
+.masthead-inner{
+  max-width:1200px;margin:0 auto;padding:0 32px;
+  position:relative;
+}
+.masthead .mh-deco-l,.masthead .mh-deco-r{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:80px;height:80px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:32px;
+}
+.masthead .mh-deco-l{left:32px}
+.masthead .mh-deco-r{right:32px}
+.masthead .mh-eyebrow{
+  font-family:var(--serif-cn);
+  font-size:14px;color:var(--ink-3);
+  letter-spacing:8px;margin-bottom:12px;
+  font-weight:500;
+}
+.masthead .mh-eyebrow span{
+  color:var(--red);font-weight:700;
+  border-bottom:2px solid var(--red);
+  padding:0 6px;
+}
+.masthead h1{
+  font-family:var(--serif-cn-bold);
+  font-size:72px;font-weight:900;
+  color:var(--ink);
+  letter-spacing:8px;line-height:1.1;
+  margin-bottom:14px;
+  text-shadow:0 1px 0 rgba(0,0,0,.05);
+}
+.masthead h1 .accent{
+  color:var(--red);
+  display:inline-block;
+  position:relative;
+  margin:0 6px;
+}
+.masthead h1 .accent::after{
+  content:'';position:absolute;
+  bottom:-4px;left:10%;right:10%;
+  height:2px;background:var(--gold);
+}
+.masthead .mh-tagline{
+  font-family:var(--serif-cn);
+  font-size:18px;color:var(--ink-3);
+  letter-spacing:6px;font-weight:400;
+  font-style:italic;
+}
+.masthead .mh-tagline::before,.masthead .mh-tagline::after{
+  content:'—';color:var(--gold);
+  margin:0 16px;font-weight:400;
+}
+.masthead .mh-meta{
+  margin-top:18px;padding-top:14px;
+  border-top:1px solid var(--line-2);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;color:var(--ink-3);
+  letter-spacing:2px;
+}
+.masthead .mh-meta .mm-r{
+  display:flex;gap:24px;
+}
+.masthead .mh-meta .mm-r strong{color:var(--red);font-weight:700}
+
+/* ============================================
+   印章/徽标 - 传统装饰
+   ============================================ */
+.seal{
+  position:absolute;
+  width:60px;height:60px;
+  background:var(--red);
+  color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif-cn-bold);
+  font-size:20px;font-weight:900;
+  letter-spacing:2px;
+  text-align:center;line-height:1.1;
+  transform:rotate(-8deg);
+  border:3px double #fff;
+  box-shadow:inset 0 0 0 1px var(--red);
+}
+
+/* ============================================
+   导航 - 庄重中式
+   ============================================ */
+.nav{
+  background:linear-gradient(180deg,var(--ink) 0%,#000 100%);
+  position:sticky;top:0;z-index:50;
+  border-top:2px solid var(--gold);
+  border-bottom:2px solid var(--gold);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-list{
+  display:flex;list-style:none;
+}
+.nav-list a{
+  display:block;padding:16px 24px;
+  font-size:15px;font-weight:600;
+  color:rgba(255,255,255,.85);
+  letter-spacing:3px;
+  position:relative;transition:all .2s;
+  font-family:var(--sans-cn);
+}
+.nav-list a::before{
+  content:'';position:absolute;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  width:0;height:60%;
+  background:var(--red);
+  transition:width .3s;z-index:-1;
+}
+.nav-list a:hover{color:#fff}
+.nav-list a:hover::before{width:90%}
+.nav-list a.active{
+  color:#fff;background:var(--red);
+  position:relative;
+}
+.nav-list a.active::after{
+  content:'';position:absolute;
+  bottom:-2px;left:0;right:0;
+  height:4px;background:var(--gold);
+}
+.nav-tools{
+  display:flex;align-items:center;gap:8px;
+}
+.nav-tool{
+  width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.6);cursor:pointer;
+  border-radius:50%;transition:all .2s;
+  font-size:14px;
+}
+.nav-tool:hover{background:rgba(255,255,255,.1);color:var(--gold-light)}
+
+/* ============================================
+   HERO - 头条区
+   ============================================ */
+.hero{
+  max-width:1200px;margin:0 auto;
+  padding:40px 32px;
+  display:grid;grid-template-columns:1.4fr 1fr;
+  gap:40px;align-items:flex-start;
+}
+.hero-main{
+  position:relative;
+  padding:32px;
+  background:var(--paper);
+  border:1px solid var(--line-3);
+  position:relative;
+}
+.hero-main::before{
+  content:'';position:absolute;
+  top:8px;left:8px;right:8px;bottom:8px;
+  border:1px solid var(--line-2);
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--red);color:#fff;
+  font-size:13px;font-weight:700;
+  letter-spacing:3px;padding:6px 16px;
+  margin-bottom:20px;
+  position:relative;
+}
+.hero-tag::after{
+  content:'';position:absolute;
+  right:-6px;top:50%;transform:translateY(-50%);
+  border-left:6px solid var(--red);
+  border-top:5px solid transparent;
+  border-bottom:5px solid transparent;
+}
+.hero-tag .dot{
+  width:6px;height:6px;background:var(--gold-light);
+  border-radius:50%;
+}
+.hero-headline{
+  font-family:var(--serif-cn-bold);
+  font-size:54px;font-weight:900;
+  line-height:1.1;letter-spacing:2px;
+  color:var(--ink);margin-bottom:18px;
+}
+.hero-headline .hl-accent{
+  color:var(--red);
+  position:relative;display:inline-block;
+}
+.hero-headline .hl-accent::after{
+  content:'';position:absolute;
+  left:0;right:0;bottom:2px;
+  height:8px;background:var(--gold-light);
+  opacity:.4;z-index:-1;
+}
+.hero-deck{
+  font-family:var(--serif-cn);
+  font-size:20px;line-height:1.7;
+  color:var(--ink-3);font-weight:400;
+  margin-bottom:24px;letter-spacing:1px;
+  padding-left:16px;border-left:3px solid var(--red);
+}
+.hero-byline{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;border-top:1px solid var(--line-2);
+  border-bottom:1px solid var(--line-2);
+  font-size:13px;color:var(--ink-3);
+  margin-bottom:24px;letter-spacing:1px;
+}
+.hero-byline strong{color:var(--red);font-weight:700}
+.hero-img{
+  width:100%;height:300px;
+  background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;text-align:center;
+  border:1px solid var(--line);
+}
+.hero-img::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background-image:
+    radial-gradient(circle at 20% 30%,rgba(255,255,255,.1) 0%,transparent 40%),
+    radial-gradient(circle at 80% 70%,rgba(197,160,40,.15) 0%,transparent 40%);
+}
+.hero-img-content{position:relative;z-index:1;padding:0 24px}
+.hero-img-vol{
+  font-size:12px;letter-spacing:6px;
+  color:var(--gold-light);font-weight:600;
+  margin-bottom:12px;
+}
+.hero-img-vol::before,.hero-img-vol::after{
+  content:'◆';color:var(--gold);margin:0 10px;
+  font-size:10px;vertical-align:middle;
+}
+.hero-img-title{
+  font-family:var(--serif-cn-bold);
+  font-size:42px;font-weight:900;
+  line-height:1.1;letter-spacing:3px;
+  margin-bottom:12px;
+}
+.hero-img-sub{
+  font-family:var(--serif-cn);
+  font-size:14px;color:rgba(255,255,255,.85);
+  letter-spacing:2px;
+}
+.hero-caption{
+  font-family:var(--serif-cn);
+  font-size:13px;color:var(--ink-3);
+  font-style:italic;padding:8px 0;
+  border-bottom:1px solid var(--line-2);
+  margin-bottom:24px;letter-spacing:1px;
+}
+.hero-caption strong{color:var(--red);font-style:normal;font-weight:700}
+
+.hero-cta{
+  display:flex;gap:12px;align-items:center;
+}
+.btn-red{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--red);color:#fff;
+  padding:14px 32px;font-size:15px;font-weight:600;
+  letter-spacing:3px;
+  border:1px solid var(--red);
+  position:relative;
+  transition:all .25s;cursor:pointer;
+}
+.btn-red::before{
+  content:'';position:absolute;
+  top:3px;left:3px;right:3px;bottom:3px;
+  border:1px solid rgba(255,255,255,.3);
+  pointer-events:none;
+}
+.btn-red:hover{
+  background:var(--red-dark);
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(200,16,46,.3);
+}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;color:var(--ink);
+  padding:13px 28px;font-size:15px;font-weight:600;
+  letter-spacing:3px;
+  border:1px solid var(--gold-dark);
+  position:relative;cursor:pointer;
+  transition:all .25s;
+}
+.btn-gold:hover{
+  background:var(--gold);color:#fff;
+  border-color:var(--gold);
+}
+
+/* 右侧栏 - 庄严公告 */
+.hero-side{
+  position:relative;
+  display:flex;flex-direction:column;gap:20px;
+}
+
+/* 创刊宣言 */
+.declaration{
+  background:var(--red);
+  color:#fff;
+  padding:32px 28px;
+  position:relative;
+  border:4px double #fff;
+  outline:2px solid var(--red);
+  outline-offset:4px;
+}
+.declaration-title{
+  font-family:var(--serif-cn-bold);
+  font-size:22px;font-weight:900;
+  letter-spacing:4px;text-align:center;
+  margin-bottom:16px;padding-bottom:14px;
+  border-bottom:1px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.declaration-title::before,.declaration-title::after{
+  content:'❖';color:var(--gold-light);font-size:14px;
+}
+.declaration-text{
+  font-family:var(--serif-cn);
+  font-size:15px;line-height:1.9;
+  letter-spacing:1px;
+  text-align:justify;
+}
+.declaration-text p{margin-bottom:10px}
+.declaration-text p:last-child{margin-bottom:0}
+.declaration-text strong{color:var(--gold-light);font-weight:700}
+.declaration-sig{
+  margin-top:18px;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.3);
+  text-align:center;
+  font-size:13px;letter-spacing:3px;
+  color:rgba(255,255,255,.85);
+}
+
+/* 次条列表 */
+.news-list-box{
+  background:var(--paper);
+  border:1px solid var(--line-3);
+  padding:24px;
+  position:relative;
+}
+.nlb-title{
+  font-family:var(--serif-cn-bold);
+  font-size:18px;font-weight:900;
+  letter-spacing:3px;color:var(--ink);
+  text-align:center;padding-bottom:12px;
+  margin-bottom:14px;
+  border-bottom:2px solid var(--red);
+  position:relative;
+}
+.nlb-title::before,.nlb-title::after{
+  content:'';position:absolute;
+  bottom:-2px;width:30%;height:2px;
+  background:var(--gold);
+}
+.nlb-title::before{left:0}
+.nlb-title::after{right:0}
+.nlb-list{
+  list-style:none;counter-reset:news;
+}
+.nlb-list li{
+  counter-increment:news;
+  padding:12px 0;
+  border-bottom:1px dashed var(--line-2);
+  display:flex;align-items:flex-start;gap:10px;
+  cursor:pointer;transition:all .2s;
+}
+.nlb-list li:last-child{border-bottom:none}
+.nlb-list li:hover .nlb-headline{color:var(--red)}
+.nlb-list li::before{
+  content:counter(news,decimal-leading-zero);
+  font-family:var(--serif-cn-bold);
+  font-size:18px;font-weight:900;
+  color:var(--red);min-width:28px;
+  line-height:1.2;
+}
+.nlb-list .nlb-headline{
+  font-size:14px;font-weight:600;
+  color:var(--ink);line-height:1.4;
+  margin-bottom:4px;letter-spacing:.5px;
+}
+.nlb-list .nlb-meta{
+  font-size:11px;color:var(--muted);
+  letter-spacing:1px;
+}
+.nlb-list .nlb-meta strong{color:var(--red);font-weight:700}
+
+/* ============================================
+   栏目标题 - 传统装饰
+   ============================================ */
+.section{
+  max-width:1200px;margin:0 auto;padding:48px 32px;
+  position:relative;
+}
+.section-bar{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:28px;
+  padding-bottom:18px;
+  border-bottom:3px double var(--ink);
+  position:relative;
+}
+.sb-deco{
+  width:48px;height:48px;
+  background:var(--red);
+  color:var(--gold-light);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif-cn-bold);
+  font-size:24px;font-weight:900;
+  flex-shrink:0;
+  position:relative;
+}
+.sb-deco::before{
+  content:'';position:absolute;
+  top:3px;left:3px;right:3px;bottom:3px;
+  border:1px solid rgba(229,198,107,.5);
+}
+.sb-text{
+  flex:1;
+}
+.sb-cat{
+  font-size:12px;color:var(--red);
+  letter-spacing:4px;font-weight:600;
+  text-transform:none;
+  margin-bottom:4px;
+}
+.sb-title{
+  font-family:var(--serif-cn-bold);
+  font-size:28px;font-weight:900;
+  letter-spacing:4px;color:var(--ink);
+  line-height:1;
+}
+.sb-en{
+  font-family:var(--serif);
+  font-size:13px;color:var(--muted);
+  font-style:italic;letter-spacing:2px;
+  margin-top:2px;
+}
+.sb-more{
+  font-size:13px;font-weight:600;
+  color:var(--ink-2);
+  display:flex;align-items:center;gap:6px;
+  letter-spacing:2px;padding:6px 14px;
+  border:1px solid var(--line-2);
+  transition:all .2s;
+}
+.sb-more:hover{
+  background:var(--red);color:#fff;
+  border-color:var(--red);
+}
+
+/* ============================================
+   AI 矩阵 - 7宫格
+   ============================================ */
+.mod-section{
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 50%,var(--bg) 100%);
+  padding:48px 0;
+  position:relative;
+  border-top:2px solid var(--line-2);
+  border-bottom:2px solid var(--line-2);
+}
+.mod-section::before{
+  content:'';position:absolute;
+  top:0;left:50%;transform:translateX(-50%);
+  width:60px;height:60px;background:var(--bg);
+  border:2px solid var(--gold);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;color:var(--red);
+  margin-top:-30px;
+}
+.mod-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.mod-card{
+  background:var(--paper);
+  border:1px solid var(--line-3);
+  padding:24px;
+  position:relative;
+  transition:all .3s;cursor:pointer;
+  display:flex;flex-direction:column;
+}
+.mod-card::before{
+  content:'';position:absolute;
+  top:0;left:0;width:0;height:3px;
+  background:var(--red);
+  transition:width .3s;
+}
+.mod-card:hover{
+  border-color:var(--red);
+  transform:translateY(-4px);
+  box-shadow:0 8px 24px rgba(200,16,46,.12);
+}
+.mod-card:hover::before{width:100%}
+.mod-card-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:12px;
+}
+.mod-emoji{
+  font-size:36px;
+  display:inline-block;
+}
+.mod-num{
+  font-family:var(--serif-cn-bold);
+  font-size:14px;font-weight:900;
+  color:var(--red);
+  letter-spacing:1px;
+  background:var(--red-bg);
+  padding:3px 10px;
+}
+.mod-cat{
+  font-size:11px;color:var(--red);
+  letter-spacing:3px;font-weight:700;
+  margin-bottom:6px;
+}
+.mod-title{
+  font-family:var(--serif-cn-bold);
+  font-size:18px;font-weight:900;
+  color:var(--ink);line-height:1.3;
+  letter-spacing:1px;margin-bottom:10px;
+  min-height:46px;
+}
+.mod-desc{
+  font-size:13px;color:var(--ink-3);
+  line-height:1.7;letter-spacing:.5px;
+  margin-bottom:14px;flex:1;
+}
+.mod-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:12px;
+  border-top:1px dashed var(--line-2);
+}
+.mod-stat{
+  font-family:var(--serif-cn-bold);
+  font-size:18px;color:var(--red);
+  font-weight:900;
+}
+.mod-stat-label{
+  font-size:10px;color:var(--muted);
+  letter-spacing:1px;
+}
+.mod-status{
+  font-size:10px;font-weight:700;
+  letter-spacing:1.5px;
+  padding:3px 8px;
+  color:#fff;background:var(--ink);
+}
+.mod-status.live{background:var(--red)}
+.mod-status.beta{background:var(--gold-dark)}
+
+/* ============================================
+   数据区 - 中式
+   ============================================ */
+.stats{
+  background:var(--red);
+  padding:40px 0;
+  color:#fff;
+  position:relative;
+  border-top:4px double var(--gold-light);
+  border-bottom:4px double var(--gold-light);
+}
+.stats::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background-image:
+    repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(255,255,255,.03) 30px,rgba(255,255,255,.03) 31px);
+  pointer-events:none;
+}
+.stats-inner{
+  max-width:1200px;margin:0 auto;padding:0 32px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  position:relative;z-index:1;
+}
+.stat-item{
+  text-align:center;
+  padding:0 16px;
+  position:relative;
+}
+.stat-item:not(:last-child)::after{
+  content:'';position:absolute;
+  right:0;top:20%;bottom:20%;
+  width:1px;background:rgba(229,198,107,.3);
+}
+.stat-label{
+  font-size:13px;letter-spacing:4px;
+  color:var(--gold-light);
+  font-weight:500;margin-bottom:10px;
+}
+.stat-num{
+  font-family:var(--serif-cn-bold);
+  font-size:52px;font-weight:900;
+  color:#fff;line-height:1;
+  margin-bottom:8px;
+  text-shadow:0 2px 4px rgba(0,0,0,.2);
+}
+.stat-unit{
+  font-size:14px;color:rgba(255,255,255,.7);
+  margin-left:4px;font-weight:400;
+}
+.stat-desc{
+  font-size:12px;color:rgba(255,255,255,.6);
+  letter-spacing:1px;
+}
+
+/* ============================================
+   双栏报道
+   ============================================ */
+.feature{
+  max-width:1200px;margin:0 auto;padding:48px 32px;
+  display:grid;grid-template-columns:1.3fr 1fr;gap:40px;
+  border-top:2px solid var(--line-2);
+}
+.feature-main{}
+.fm-cat{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--red);color:#fff;
+  font-size:12px;font-weight:700;
+  letter-spacing:3px;padding:5px 14px;
+  margin-bottom:14px;
+}
+.fm-cat::before{
+  content:'▎';color:var(--gold-light);
+}
+.fm-headline{
+  font-family:var(--serif-cn-bold);
+  font-size:38px;font-weight:900;
+  line-height:1.2;letter-spacing:2px;
+  color:var(--ink);margin-bottom:16px;
+}
+.fm-deck{
+  font-family:var(--serif-cn);
+  font-size:18px;line-height:1.8;
+  color:var(--ink-3);margin-bottom:18px;
+  letter-spacing:1px;padding:14px 18px;
+  background:var(--bg-2);
+  border-left:4px solid var(--red);
+}
+.fm-body{
+  font-family:var(--serif-cn);
+  font-size:15px;line-height:1.95;
+  color:var(--ink-2);letter-spacing:.5px;
+  text-align:justify;
+}
+.fm-body p{margin-bottom:14px;ind}
+.fm-body p:first-child::first-letter{
+  font-family:var(--serif-cn-bold);
+  font-size:72px;font-weight:900;
+  float:left;line-height:.85;
+  color:var(--red);
+  padding:6px 10px 0 0;
+}
+.fm-body strong{color:var(--red);font-weight:700}
+
+.feature-side{
+  border-left:1px solid var(--line-3);
+  padding-left:40px;
+}
+.fs-title{
+  font-family:var(--serif-cn-bold);
+  font-size:20px;font-weight:900;
+  color:var(--ink);letter-spacing:3px;
+  padding-bottom:10px;margin-bottom:20px;
+  border-bottom:2px solid var(--red);
+  position:relative;
+  display:flex;align-items:center;gap:8px;
+}
+.fs-title::before{
+  content:'';width:24px;height:3px;
+  background:var(--gold);
+}
+.opinion{
+  padding:16px 0;
+  border-bottom:1px dashed var(--line-2);
+  cursor:pointer;transition:all .2s;
+}
+.opinion:hover .op-title{color:var(--red)}
+.opinion:last-child{border-bottom:none}
+.op-num{
+  font-family:var(--serif-cn-bold);
+  font-size:14px;color:var(--red);
+  font-weight:900;letter-spacing:1px;
+  background:var(--red-bg);
+  padding:2px 8px;display:inline-block;
+  margin-bottom:6px;
+}
+.op-title{
+  font-family:var(--serif-cn-bold);
+  font-size:17px;font-weight:700;
+  color:var(--ink);line-height:1.4;
+  margin-bottom:6px;letter-spacing:1px;
+  transition:color .2s;
+}
+.op-meta{
+  font-size:11px;color:var(--muted);
+  letter-spacing:1px;
+}
+.op-meta strong{color:var(--ink-2);font-weight:700}
+
+/* ============================================
+   期刊封面展示
+   ============================================ */
+.covers-section{
+  max-width:1200px;margin:0 auto;padding:48px 32px;
+}
+.covers-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.cover-card{
+  background:var(--paper);
+  border:1px solid var(--line-3);
+  cursor:pointer;
+  transition:all .3s;
+  position:relative;
+}
+.cover-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(0,0,0,.1);
+  border-color:var(--red);
+}
+.cover-img{
+  aspect-ratio:3/4;
+  background:linear-gradient(180deg,var(--red) 0%,var(--red-dark) 100%);
+  position:relative;overflow:hidden;
+  padding:24px 20px;color:#fff;
+  display:flex;flex-direction:column;
+  border-bottom:2px solid var(--gold);
+}
+.cover-img::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background-image:
+    radial-gradient(circle at 30% 20%,rgba(229,198,107,.15) 0%,transparent 50%),
+    repeating-linear-gradient(0deg,transparent,transparent 8px,rgba(255,255,255,.02) 8px,rgba(255,255,255,.02) 9px);
+  pointer-events:none;
+}
+.cover-img.c2{background:linear-gradient(180deg,#1A1A1A 0%,#000 100%)}
+.cover-img.c3{background:linear-gradient(180deg,var(--gold-dark) 0%,#5A4A0F 100%)}
+.cover-img.c4{background:linear-gradient(180deg,var(--ink-2) 0%,#000 100%)}
+.ci-vol{
+  font-size:11px;letter-spacing:4px;
+  color:var(--gold-light);font-weight:600;
+  margin-bottom:10px;position:relative;
+  display:flex;align-items:center;gap:8px;
+}
+.ci-vol::before{
+  content:'';width:16px;height:1px;background:var(--gold-light);
+}
+.ci-headline{
+  font-family:var(--serif-cn-bold);
+  font-size:22px;font-weight:900;
+  line-height:1.2;letter-spacing:2px;
+  flex:1;color:#fff;position:relative;
+}
+.ci-headline em{
+  font-style:normal;color:var(--gold-light);
+  display:block;font-size:14px;letter-spacing:6px;
+  margin-top:6px;font-weight:400;
+}
+.ci-foot{
+  padding-top:10px;margin-top:12px;
+  border-top:1px solid rgba(255,255,255,.3);
+  font-size:10px;letter-spacing:2px;
+  color:rgba(255,255,255,.7);
+  display:flex;justify-content:space-between;
+  align-items:center;position:relative;
+}
+.ci-foot .date{color:var(--gold-light);font-weight:700}
+.cover-info{
+  padding:16px 18px;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:12px;
+}
+.ci-title{
+  font-family:var(--serif-cn-bold);
+  font-size:14px;font-weight:700;
+  color:var(--ink);letter-spacing:1px;
+  line-height:1.4;flex:1;
+}
+.ci-tag{
+  font-size:10px;font-weight:700;
+  letter-spacing:1.5px;padding:3px 8px;
+  color:#fff;background:var(--ink);
+  white-space:nowrap;align-self:flex-start;
+}
+.ci-tag.live{background:var(--red)}
+.ci-tag.up{background:var(--gold-dark)}
+
+/* ============================================
+   留言/编者按
+   ============================================ */
+.editor-note{
+  max-width:1200px;margin:0 auto;padding:64px 32px;
+  background:var(--paper);
+  position:relative;
+  border:1px solid var(--line-2);
+  border-top:4px double var(--red);
+  border-bottom:4px double var(--red);
+  text-align:center;
+}
+.en-quote{
+  font-family:var(--serif-cn-bold);
+  font-size:120px;line-height:.5;
+  color:var(--red);font-weight:900;
+  margin-bottom:20px;
+}
+.en-text{
+  font-family:var(--serif-cn);
+  font-size:28px;line-height:1.6;
+  color:var(--ink);font-weight:400;
+  max-width:900px;margin:0 auto;
+  letter-spacing:3px;
+}
+.en-text strong{
+  color:var(--red);font-weight:700;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:2px;
+}
+.en-sig{
+  margin-top:28px;padding-top:18px;
+  border-top:1px solid var(--line-2);
+  font-size:14px;letter-spacing:4px;
+  color:var(--ink-3);
+}
+.en-sig strong{color:var(--red);font-weight:700}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer{
+  background:linear-gradient(180deg,var(--ink) 0%,#000 100%);
+  color:rgba(255,255,255,.7);
+  padding:48px 0 24px;
+  position:relative;
+  border-top:4px solid var(--red);
+}
+.footer::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,
+    transparent 0%,var(--gold) 20%,var(--gold) 80%,transparent 100%);
+}
+.footer-inner{
+  max-width:1200px;margin:0 auto;padding:0 32px;
+}
+.footer-top{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;
+  gap:40px;padding-bottom:32px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  position:relative;
+}
+.fb-brand{
+  position:relative;
+}
+.fb-logo{
+  font-family:var(--serif-cn-bold);
+  font-size:24px;font-weight:900;
+  color:#fff;letter-spacing:3px;
+  margin-bottom:12px;line-height:1.2;
+}
+.fb-logo .accent{color:var(--red)}
+.fb-text{
+  font-size:13px;line-height:1.8;
+  color:rgba(255,255,255,.6);
+  margin-bottom:14px;letter-spacing:1px;
+}
+.fb-slogan{
+  display:inline-block;
+  font-size:12px;color:var(--gold-light);
+  font-weight:600;letter-spacing:3px;
+  padding:6px 14px;
+  border:1px solid var(--gold-dark);
+}
+.f-col h5{
+  font-family:var(--serif-cn-bold);
+  font-size:15px;font-weight:700;
+  color:#fff;letter-spacing:4px;
+  margin-bottom:14px;padding-bottom:8px;
+  border-bottom:1px solid var(--red);
+  display:inline-block;
+}
+.f-col ul{list-style:none}
+.f-col li{margin-bottom:8px}
+.f-col a{
+  font-size:13px;color:rgba(255,255,255,.6);
+  letter-spacing:1px;
+  transition:color .2s;
+  display:flex;align-items:center;gap:6px;
+}
+.f-col a::before{
+  content:'›';color:var(--gold);font-weight:700;
+}
+.f-col a:hover{color:var(--gold-light)}
+.footer-bot{
+  padding-top:20px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:rgba(255,255,255,.4);
+  letter-spacing:1px;
+}
+.footer-bot .fb-r{display:flex;gap:20px}
+.footer-bot .fb-r a:hover{color:var(--gold-light)}
+
+/* ============================================
+   响应式
+   ============================================ */
+@media(max-width:1100px){
+  .stats-inner{grid-template-columns:repeat(2,1fr);gap:32px}
+  .stat-item:nth-child(2)::after{display:none}
+  .mod-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr 1fr;gap:32px}
+  .feature{grid-template-columns:1fr;gap:32px}
+  .feature-side{border-left:none;border-top:2px solid var(--line-2);padding-left:0;padding-top:32px}
+}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;gap:32px}
+  .masthead h1{font-size:48px;letter-spacing:4px}
+  .masthead .mh-deco-l,.masthead .mh-deco-r{display:none}
+  .hero-headline{font-size:36px}
+  .hero-img{height:240px}
+  .hero-img-title{font-size:32px}
+  .nav-inner{padding:0}
+  .nav-list{overflow-x:auto;white-space:nowrap}
+  .nav-list a{padding:14px 16px;font-size:13px;letter-spacing:1px}
+  .nav-tools{display:none}
+  .covers-grid{grid-template-columns:repeat(2,1fr)}
+  .en-text{font-size:20px}
+  .fm-headline{font-size:28px}
+  .section{padding:32px 20px}
+  .sb-title{font-size:22px;letter-spacing:2px}
+}
+@media(max-width:480px){
+  .masthead h1{font-size:32px;letter-spacing:2px}
+  .hero-headline{font-size:28px}
+  .stats-inner{grid-template-columns:1fr}
+  .stat-item::after{display:none!important}
+  .mod-grid{grid-template-columns:1fr}
+  .covers-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:24px}
+  .footer-bot{flex-direction:column;gap:8px;align-items:flex-start}
+  .declaration{padding:24px 20px}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .btn-red,.btn-gold{justify-content:center}
+  .en-quote{font-size:80px}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部条带 -->
+<div class="top-strip">
+  <span>四公司信息化改革工作组 主办</span>
+</div>
+
+<!-- 报头 -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="mh-deco-l">❖</div>
+    <div class="mh-deco-r">❖</div>
+    <div class="seal" style="top:20px;right:60px">信息化<br>先锋号</div>
+    <div class="mh-eyebrow">
+      <span>创刊号</span> · 第001期
+    </div>
+    <h1>信息化<span class="accent">改革</span>先锋号</h1>
+    <div class="mh-tagline">做建筑人看得懂、用得上的 AI 期刊</div>
+    <div class="mh-meta">
+      <div>2026年6月10日 农历四月廿四 星期三</div>
+      <div class="mm-r">
+        <span>每月末发布</span>
+        <span><strong>免费赠阅</strong></span>
+        <span>四公司内部刊物</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <ul class="nav-list">
+      <li><a href="#" class="active">创刊号</a></li>
+      <li><a href="#">本期要闻</a></li>
+      <li><a href="#">AI 矩阵</a></li>
+      <li><a href="#">深度专题</a></li>
+      <li><a href="#">项目一线</a></li>
+      <li><a href="#">政策解读</a></li>
+      <li><a href="#">关于本刊</a></li>
+    </ul>
+    <div class="nav-tools">
+      <div class="nav-tool">🔍</div>
+      <div class="nav-tool">📨</div>
+    </div>
+  </div>
+</nav>
+
+<!-- 头条区 -->
+<section class="hero">
+
+  <!-- 主头条 -->
+  <article class="hero-main">
+    <div class="hero-tag"><span class="dot"></span>头版头条</div>
+    <h2 class="hero-headline">
+      AI <span class="hl-accent">来了</span>，<br>
+      建筑人准备好了吗？
+    </h2>
+    <p class="hero-deck">
+      从钢结构智能套料到会议纪要自动生成——七个 AI 模块，全部源于一线工地真实痛点，由四公司信息化改革工作组自主研发。
+    </p>
+    <div class="hero-byline">
+      <span><strong>信息化改革工作组</strong> · 撰稿</span>
+      <span>2026年6月10日</span>
+    </div>
+    <div class="hero-img">
+      <div class="hero-img-content">
+        <div class="hero-img-vol">信息化改革先锋号</div>
+        <div class="hero-img-title">七大 AI 模块<br>齐发</div>
+        <div class="hero-img-sub">做建筑人看得懂、用得上的 AI 期刊</div>
+      </div>
+    </div>
+    <p class="hero-caption">
+      <strong>▶ 本期封面：</strong>聚焦四公司七大 AI 模块的研发背景、核心能力与实测效果，深度访谈、工作纪实、工具评测，一期一策、每策一用。
+    </p>
+    <div class="hero-cta">
+      <a href="#" class="btn-red" onclick="alert('📖 阅读本期');return false">▸ 阅读本期</a>
+      <a href="#" class="btn-gold">▸ 往期回顾</a>
+    </div>
+  </article>
+
+  <!-- 侧边栏 -->
+  <aside class="hero-side">
+
+    <!-- 创刊宣言 -->
+    <div class="declaration">
+      <div class="declaration-title">创刊宣言</div>
+      <div class="declaration-text">
+        <p>《信息化改革先锋号》正式创刊。</p>
+        <p>这是一本<strong>"做建筑人看得懂、用得上的 AI 期刊"</strong>——不讲大词、不画大饼，每期让读者带走一个能落地的工具、一个可参考的案例、一条有用的政策信息。</p>
+        <p>归零重启、自我革命、不忘初心。</p>
+      </div>
+      <div class="declaration-sig">—— 信息化改革工作组</div>
+    </div>
+
+    <!-- 本期要闻 -->
+    <div class="news-list-box">
+      <div class="nlb-title">本期要闻</div>
+      <ul class="nlb-list">
+        <li>
+          <div>
+            <div class="nlb-headline">钢结构套料 AI：93% 利用率如何炼成</div>
+            <div class="nlb-meta"><strong>深度报道</strong> · 8 分钟阅读</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="nlb-headline">会议室字号计算器：解决多少会议室的痛点</div>
+            <div class="nlb-meta"><strong>工具评测</strong> · 3 分钟阅读</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="nlb-headline">经开助手即将开放公测</div>
+            <div class="nlb-meta"><strong>内测预告</strong> · 6月24日</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="nlb-headline">下期：三方对谈，从 85% 到 93% 的背后</div>
+            <div class="nlb-meta"><strong>下期预告</strong> · 6月17日</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+</section>
+
+<!-- 数据区 -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-label">AI 产品</div>
+      <div class="stat-num">7<span class="stat-unit">/款</span></div>
+      <div class="stat-desc">全部上线内测</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">业务场景</div>
+      <div class="stat-num">5<span class="stat-unit">/个</span></div>
+      <div class="stat-desc">全场景覆盖</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">套料利用率</div>
+      <div class="stat-num">93<span class="stat-unit">%</span></div>
+      <div class="stat-desc">较人工提升 8 个百分点</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">纪要生成</div>
+      <div class="stat-num">5<span class="stat-unit">/min</span></div>
+      <div class="stat-desc">效率提升 90%</div>
+    </div>
+  </div>
+</section>
+
+<!-- 深度专题 -->
+<section class="feature">
+  <div class="feature-main">
+    <div class="fm-cat">深度专题</div>
+    <h2 class="fm-headline">不画大饼、不讲大词：<br>AI 落地的"四公司路径"</h2>
+    <div class="fm-deck">
+      一群"不信邪"的信息化人，把 AI 真正写进了工地。
+    </div>
+    <div class="fm-body">
+      <p>2026 年的春天，当生成式 AI 的浪潮席卷各行各业时，四公司的一群"不信邪"的人开始做一件事——把 AI 真正写进工地上。</p>
+      <p>不是 PPT 上的概念，不是汇报里的口号，而是从钢结构车间的一根型材开始，从会议室里一张看不清的 PPT 开始，从经营人员桌上堆成山的业绩资料开始——他们决定，一个一个痛点解决，一个一个工具打磨。</p>
+      <p>六个月后，<strong>七个 AI 模块齐发</strong>。这就是《信息化改革先锋号》创刊号的来历，也是这群信息化人交出的第一份答卷。</p>
+      <p>"不画大饼、不讲大词"，这是工作组给自己定的铁律。每一行代码、每一个工具，<strong>都先回到工地上去验证</strong>。行得通，留下；行不通，重来。</p>
+      <p>本期专题，我们将逐一拆解这七个 AI 模块——它们从哪里来？解决什么问题？带来什么改变？</p>
+    </div>
+  </div>
+
+  <aside class="feature-side">
+    <div class="fs-title">编辑视角</div>
+    <div class="opinion">
+      <div class="op-num">壹</div>
+      <h4 class="op-title">为什么我们要办这本期刊？</h4>
+      <div class="op-meta"><strong>主 编</strong> · 信息化改革工作组</div>
+    </div>
+    <div class="opinion">
+      <div class="op-num">贰</div>
+      <h4 class="op-title">七个模块，谁是最难的？</h4>
+      <div class="op-meta"><strong>技术口</strong> · 研发负责人</div>
+    </div>
+    <div class="opinion">
+      <div class="op-num">叁</div>
+      <h4 class="op-title">AI 时代，建筑人的"第二大脑"在哪里？</h4>
+      <div class="op-meta"><strong>观察</strong> · 行业洞察</div>
+    </div>
+    <div class="opinion">
+      <div class="op-num">肆</div>
+      <h4 class="op-title">从 85% 到 93%：一个数据的背后</h4>
+      <div class="op-meta"><strong>案例</strong> · 钢结构项目部</div>
+    </div>
+    <div class="opinion">
+      <div class="op-num">伍</div>
+      <h4 class="op-title">征稿启事：让一线的声音被听见</h4>
+      <div class="op-meta"><strong>公告</strong> · 编辑部</div>
+    </div>
+  </aside>
+</section>
+
+<!-- AI 矩阵 -->
+<section class="mod-section">
+  <div class="section">
+    <div class="section-bar">
+      <div class="sb-deco">壹</div>
+      <div class="sb-text">
+        <div class="sb-cat">第壹专栏</div>
+        <div class="sb-title">七大 AI 模块</div>
+        <div class="sb-en">SEVEN AI PRODUCTS MATRIX</div>
+      </div>
+      <a href="#" class="sb-more">查看全部 ›</a>
+    </div>
+
+    <div class="mod-grid">
+      <div class="mod-card">
+        <div class="mod-card-head">
+          <div class="mod-emoji">🧮</div>
+          <div class="mod-num">壹</div>
+        </div>
+        <div class="mod-cat">智能生产</div>
+        <h3 class="mod-title">钢结构型材套料 AI 智算系统</h3>
+        <p class="mod-desc">型材混合套料，利用率 93%+ · 余料自动入库 · 一键生成切割清单。</p>
+        <div class="mod-foot">
+          <div>
+            <div class="mod-stat">93%</div>
+            <div class="mod-stat-label">利用率</div>
+          </div>
+          <div class="mod-status beta">实测中</div>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-head">
+          <div class="mod-emoji">🔤</div>
+          <div class="mod-num">贰</div>
+        </div>
+        <div class="mod-cat">办公提效</div>
+        <h3 class="mod-title">会议室字号计算器</h3>
+        <p class="mod-desc">输入距离+屏幕尺寸，自动推荐字号。已上线，欢迎测试。</p>
+        <div class="mod-foot">
+          <div>
+            <div class="mod-stat">10k+</div>
+            <div class="mod-stat-label">次使用</div>
+          </div>
+          <div class="mod-status live">已上线</div>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-head">
+          <div class="mod-emoji">💼</div>
+          <div class="mod-num">叁</div>
+        </div>
+        <div class="mod-cat">经营开发</div>
+        <h3 class="mod-title">经开助手</h3>
+        <p class="mod-desc">业绩匹配、信息提炼、背景调研——经营开发的"第二大脑"。</p>
+        <div class="mod-foot">
+          <div>
+            <div class="mod-stat">β</div>
+            <div class="mod-stat-label">内测中</div>
+          </div>
+          <div class="mod-status beta">内测中</div>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-head">
+          <div class="mod-emoji">⏳</div>
+          <div class="mod-num">肆</div>
+        </div>
+        <div class="mod-cat">项目管理</div>
+        <h3 class="mod-title">项目时间胶囊</h3>
+        <p class="mod-desc">任务工作台、施工台账、轨道追踪——一个系统管好项目全周期。</p>
+        <div class="mod-foot">
+          <div>
+            <div class="mod-stat">12</div>
+            <div class="mod-stat-label">项目部在用</div>
+          </div>
+          <div class="mod-status beta">内测中</div>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-head">
+          <div class="mod-emoji">📚</div>
+          <div class="mod-num">伍</div>
+        </div>
+        <div class="mod-cat">知识管理</div>
+        <h3 class="mod-title">知识库助手</h3>
+        <p class="mod-desc">让公司十几年的项目经验、规范文件真正"活"起来。</p>
+        <div class="mod-foot">
+          <div>
+            <div class="mod-stat">β</div>
+            <div class="mod-stat-label">内测中</div>
+          </div>
+          <div class="mod-status beta">内测中</div>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-head">
+          <div class="mod-emoji">🧾</div>
+          <div class="mod-num">陆</div>
+        </div>
+        <div class="mod-cat">行政办公</div>
+        <h3 class="mod-title">智能报销助手</h3>
+        <p class="mod-desc">拍照上传发票，AI 自动识别金额、税率、抬头，告别手工录入。</p>
+        <div class="mod-foot">
+          <div>
+            <div class="mod-stat">β</div>
+            <div class="mod-stat-label">内测中</div>
+          </div>
+          <div class="mod-status beta">内测中</div>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-head">
+          <div class="mod-emoji">🎙️</div>
+          <div class="mod-num">柒</div>
+        </div>
+        <div class="mod-cat">会议提效</div>
+        <h3 class="mod-title">自动会议纪要</h3>
+        <p class="mod-desc">录音上传，5 分钟生成结构化会议纪要、待办事项、决策清单。</p>
+        <div class="mod-foot">
+          <div>
+            <div class="mod-stat">5min</div>
+            <div class="mod-stat-label">生成时间</div>
+          </div>
+          <div class="mod-status beta">内测中</div>
+        </div>
+      </div>
+
+      <div class="mod-card" style="background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;border-color:var(--red)">
+        <div>
+          <div style="font-size:32px;margin-bottom:8px">▸</div>
+          <div class="mod-cat" style="color:var(--gold-light)">立即申请</div>
+          <h3 class="mod-title" style="color:#fff;min-height:auto">七大模块<br>统一试用</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 编者按 -->
+<section class="editor-note">
+  <div class="en-quote">❝</div>
+  <p class="en-text">
+    不画大饼、不讲大词。<br>
+    每一行代码、每一个工具，<strong>都先回到工地上去验证</strong>。
+  </p>
+  <div class="en-sig">—— <strong>创刊寄语</strong> · 信息化改革工作组</div>
+</section>
+
+<!-- 往期封面 -->
+<section class="covers-section">
+  <div class="section-bar">
+    <div class="sb-deco">贰</div>
+    <div class="sb-text">
+      <div class="sb-cat">第贰专栏</div>
+      <div class="sb-title">往期 · 即将</div>
+      <div class="sb-en">ARCHIVES &amp; UPCOMING</div>
+    </div>
+    <a href="#" class="sb-more">档案室 ›</a>
+  </div>
+
+  <div class="covers-grid">
+    <div class="cover-card">
+      <div class="cover-img">
+        <div class="ci-vol">ISSUE 001 · 创刊号</div>
+        <div class="ci-headline">七大 AI 模块<em>齐发</em></div>
+        <div class="ci-foot">
+          <span class="date">2026.06.10</span>
+          <span>已发布</span>
+        </div>
+      </div>
+      <div class="cover-info">
+        <div class="ci-title">创刊号：七大 AI 模块齐发</div>
+        <div class="ci-tag live">已发布</div>
+      </div>
+    </div>
+
+    <div class="cover-card">
+      <div class="cover-img c2">
+        <div class="ci-vol">ISSUE 002 · 即将发布</div>
+        <div class="ci-headline">套料 AI<em>深度拆解</em></div>
+        <div class="ci-foot">
+          <span class="date">2026.06.17</span>
+          <span>即将</span>
+        </div>
+      </div>
+      <div class="cover-info">
+        <div class="ci-title">深度专题：项目经理三方对谈</div>
+        <div class="ci-tag up">即将</div>
+      </div>
+    </div>
+
+    <div class="cover-card">
+      <div class="cover-img c3">
+        <div class="ci-vol">ISSUE 003 · 即将发布</div>
+        <div class="ci-headline">经开助手<em>第二大脑</em></div>
+        <div class="ci-foot">
+          <span class="date">2026.06.24</span>
+          <span>即将</span>
+        </div>
+      </div>
+      <div class="cover-info">
+        <div class="ci-title">工具评测：经开助手</div>
+        <div class="ci-tag up">即将</div>
+      </div>
+    </div>
+
+    <div class="cover-card">
+      <div class="cover-img c4">
+        <div class="ci-vol">ISSUE 004 · 即将发布</div>
+        <div class="ci-headline">时间胶囊<em>工地黑匣子</em></div>
+        <div class="ci-foot">
+          <span class="date">2026.07.01</span>
+          <span>即将</span>
+        </div>
+      </div>
+      <div class="cover-info">
+        <div class="ci-title">项目报道：时间胶囊</div>
+        <div class="ci-tag up">即将</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="fb-brand">
+        <div class="fb-logo">信息化<span class="accent">改革</span>先锋号</div>
+        <p class="fb-text">做建筑人看得懂、用得上的 AI 期刊。每月末发布，每期一策，每策一用。</p>
+        <div class="fb-slogan">▸ 归零重启 · 自我革命 · 不忘初心</div>
+      </div>
+      <div class="f-col">
+        <h5>本期</h5>
+        <ul>
+          <li><a href="#">头版头条</a></li>
+          <li><a href="#">深度专题</a></li>
+          <li><a href="#">AI 矩阵</a></li>
+          <li><a href="#">下期预告</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>栏目</h5>
+        <ul>
+          <li><a href="#">项目一线</a></li>
+          <li><a href="#">政策解读</a></li>
+          <li><a href="#">数据洞察</a></li>
+          <li><a href="#">工具推荐</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>档案</h5>
+        <ul>
+          <li><a href="#">往期回顾</a></li>
+          <li><a href="#">订阅本刊</a></li>
+          <li><a href="#">投稿箱</a></li>
+          <li><a href="#">编辑部</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>关于</h5>
+        <ul>
+          <li><a href="#">关于本刊</a></li>
+          <li><a href="#">工作组</a></li>
+          <li><a href="#">联系方式</a></li>
+          <li><a href="#">广告合作</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <div>© 2026 四公司信息化改革工作组 · 内部刊物 · 未经许可不得转载</div>
+      <div class="fb-r">
+        <a href="#">隐私政策</a>
+        <a href="#">使用条款</a>
+        <a href="#">备案信息</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

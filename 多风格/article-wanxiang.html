@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第001期 · 创刊号 — 信息化改革先锋号</title>
+<style>
+/* ============================================================
+   万相营造风格 · 期刊阅读页
+   核心借鉴：视频/动图优先 · 5列工具分类 · 4列资讯卡片
+            品牌色克制 · 圆角12px · 浅阴影 · hover 动效
+   ============================================================ */
+:root{
+  /* 品牌主色：阿里橙红渐变（克制使用，仅用于强调） */
+  --brand:#FF6A00;
+  --brand-light:#FF8C42;
+  --brand-deep:#E55A00;
+  /* 辅助色：科技紫蓝 */
+  --accent:#7B5BFF;
+  --accent-soft:#EEEAFF;
+  /* 文字与中性色 */
+  --text:#1F1F1F;
+  --text-2:#595959;
+  --text-3:#8C8C8C;
+  --bg:#FFFFFF;
+  --bg-soft:#F7F7F8;
+  --line:#ECECEC;
+  --line-strong:#D9D9D9;
+  /* 阴影 */
+  --shadow-sm:0 2px 8px rgba(0,0,0,.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,.06);
+  --shadow-lg:0 8px 24px rgba(0,0,0,.10);
+  /* 圆角 */
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg-soft);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{display:block;max-width:100%}
+
+/* 顶部信息条 */
+.topbar{background:linear-gradient(90deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;font-size:11px;letter-spacing:2px;padding:6px 0;text-align:center;font-weight:600}
+
+/* 顶部导航 */
+.header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.header-inner{max-width:1280px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-mark{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px;position:relative;overflow:hidden}
+.logo-mark::after{content:'';position:absolute;inset:auto -30% -30% auto;width:60%;height:60%;background:rgba(255,255,255,.18);transform:rotate(45deg)}
+.logo-text{display:flex;flex-direction:column;line-height:1.2}
+.logo-text strong{font-size:15px;font-weight:800;letter-spacing:1px}
+.logo-text em{font-size:10px;color:var(--text-3);font-style:normal;letter-spacing:1.5px;margin-top:2px}
+.nav{display:flex;gap:4px}
+.nav a{padding:8px 18px;font-size:13px;font-weight:600;color:var(--text-2);border-radius:6px;transition:all .2s}
+.nav a:hover{background:var(--bg-soft);color:var(--brand)}
+.nav a.active{background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff}
+.header-right{display:flex;align-items:center;gap:14px}
+.search-box{width:200px;height:34px;background:var(--bg-soft);border-radius:17px;display:flex;align-items:center;padding:0 14px;gap:8px;border:1px solid transparent;transition:all .2s}
+.search-box:focus-within{background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,106,0,.08)}
+.search-box input{flex:1;border:none;background:transparent;outline:none;font-size:12px;color:var(--text)}
+.search-box input::placeholder{color:var(--text-3)}
+.btn-subscribe{height:34px;padding:0 18px;background:var(--brand);color:#fff;border:none;border-radius:17px;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .2s}
+.btn-subscribe:hover{background:var(--brand-deep);transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,106,0,.3)}
+
+/* 面包屑 */
+.breadcrumb{max-width:1280px;margin:0 auto;padding:20px 28px 0;font-size:12px;color:var(--text-3)}
+.breadcrumb a{color:var(--text-2)}
+.breadcrumb a:hover{color:var(--brand)}
+.breadcrumb .sep{margin:0 8px;color:var(--line-strong)}
+
+/* ========== 1. 主 Banner（万相风格大尺寸视觉冲击） ========== */
+.hero-banner{max-width:1280px;margin:20px auto 0;padding:0 28px}
+.hero-card{position:relative;height:280px;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);box-shadow:var(--shadow-lg)}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(circle at 20% 30%, rgba(123,91,255,.4) 0%, transparent 50%),
+  radial-gradient(circle at 80% 70%, rgba(255,106,0,.35) 0%, transparent 50%),
+  radial-gradient(circle at 50% 50%, rgba(255,140,66,.2) 0%, transparent 70%);}
+.hero-grid{position:absolute;inset:0;background-image:
+  linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:40px 40px;mask-image:radial-gradient(ellipse at center, #000 30%, transparent 75%);}
+.hero-content{position:absolute;left:48px;top:50%;transform:translateY(-50%);color:#fff;z-index:2;max-width:60%}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:14px;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:18px}
+.hero-tag .dot{width:6px;height:6px;background:var(--brand);border-radius:50%;box-shadow:0 0 8px var(--brand)}
+.hero-title{font-size:42px;font-weight:900;line-height:1.2;letter-spacing:-1px;margin-bottom:12px;background:linear-gradient(135deg,#fff 0%,#FFE5D0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-subtitle{font-size:15px;color:rgba(255,255,255,.75);letter-spacing:1px;margin-bottom:20px;max-width:540px}
+.hero-meta{display:flex;gap:24px;font-size:12px;color:rgba(255,255,255,.6)}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-cta{position:absolute;right:48px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:2}
+.hero-cta .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:22px;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .2s;backdrop-filter:blur(8px)}
+.btn-primary{background:#fff;color:var(--brand);border:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,106,0,.4)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+
+/* ========== 2. 快捷入口横排（10列图标，对应万相"AI小工具"） ========== */
+.shortcut-section{max-width:1280px;margin:32px auto 0;padding:0 28px}
+.shortcut-row{background:#fff;border-radius:var(--r-md);padding:18px 24px;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shortcut-row .label{font-size:12px;font-weight:700;color:var(--text-3);letter-spacing:2px;flex:0 0 auto}
+.shortcut-icons{flex:1;display:flex;justify-content:space-around;gap:8px}
+.sc-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--r-sm);cursor:pointer;transition:all .2s;min-width:60px}
+.sc-item:hover{background:var(--bg-soft);transform:translateY(-2px)}
+.sc-item:hover .sc-icon{color:var(--brand)}
+.sc-icon{font-size:24px;color:var(--text-2);transition:color .2s}
+.sc-name{font-size:11px;font-weight:600;color:var(--text-2)}
+.sc-item:hover .sc-name{color:var(--brand)}
+
+/* ========== 3. 主体两栏布局：左文章正文 + 右信息侧栏 ========== */
+.main-wrap{max-width:1280px;margin:32px auto;padding:0 28px;display:grid;grid-template-columns:1fr 320px;gap:24px}
+@media(max-width:1024px){.main-wrap{grid-template-columns:1fr}}
+
+/* ===== 文章正文卡片 ===== */
+.article-card{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.article-masthead{padding:40px 48px 24px;border-bottom:1px solid var(--line);position:relative}
+.article-masthead::before{content:'';position:absolute;top:0;left:0;width:60px;height:30px;border-top:3px solid var(--brand);border-left:3px solid var(--brand);border-top-left-radius:var(--r-md)}
+.am-issue{display:inline-block;font-size:10px;font-weight:700;letter-spacing:3px;color:var(--brand);padding:4px 12px;background:#FFF4E5;border-radius:4px;margin-bottom:14px}
+.am-title{font-size:34px;font-weight:900;line-height:1.3;letter-spacing:-.5px;color:#1a1a1a;margin-bottom:10px}
+.am-subtitle{font-size:15px;color:var(--text-2);letter-spacing:.5px;margin-bottom:18px}
+.am-divider{display:flex;align-items:center;gap:12px;margin:18px 0}
+.am-divider::before,.am-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+.am-divider .diamond{width:6px;height:6px;background:var(--brand);transform:rotate(45deg)}
+.am-meta{display:flex;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--text-3)}
+.am-meta span{display:flex;align-items:center;gap:6px}
+.am-meta .author{color:var(--brand);font-weight:700}
+
+/* 摘要块 */
+.summary{padding:24px 48px;background:linear-gradient(135deg,#FFF4E5 0%,#FFEEE0 100%);border-bottom:1px solid var(--line)}
+.summary-label{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--brand);margin-bottom:10px}
+.summary-text{font-size:14px;line-height:1.9;color:var(--text)}
+.summary-text strong{color:var(--brand)}
+
+/* 通用区块 */
+.section{padding:32px 48px;border-bottom:1px solid var(--line)}
+.section:last-child{border-bottom:none}
+.sec-title{font-size:20px;font-weight:800;color:#1a1a1a;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.sec-title::before{content:'';width:4px;height:18px;background:linear-gradient(180deg,var(--brand),var(--accent));border-radius:2px}
+.sec-desc{font-size:13px;color:var(--text-2);margin-bottom:20px;line-height:1.7}
+
+/* 视频/动图主视觉（万相特色） */
+.video-cover{position:relative;border-radius:var(--r-md);overflow:hidden;background:#000;aspect-ratio:16/9;margin-bottom:20px;cursor:pointer;box-shadow:var(--shadow-md)}
+.video-cover .play-btn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.4) 100%);transition:all .2s}
+.video-cover .play-icon{width:64px;height:64px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--brand);font-size:24px;backdrop-filter:blur(8px);transition:all .2s}
+.video-cover:hover .play-icon{transform:scale(1.1);background:#fff}
+.video-cover .video-tag{position:absolute;top:14px;left:14px;padding:4px 10px;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;font-size:11px;font-weight:600;backdrop-filter:blur(4px)}
+.video-cover .video-duration{position:absolute;bottom:14px;right:14px;padding:3px 8px;background:rgba(0,0,0,.7);color:#fff;border-radius:3px;font-size:11px;font-weight:600}
+.video-poster{width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,#1a1a2e,#0f3460);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700}
+
+/* 5列工具分类网格（万相最核心的借鉴模块） */
+.mod-grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px}
+@media(max-width:1280px){.mod-grid-5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.mod-grid-5{grid-template-columns:repeat(2,1fr)}}
+.mod-tile{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;cursor:pointer;transition:all .25s;position:relative}
+.mod-tile:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--brand)}
+.mod-cover{aspect-ratio:4/3;background:linear-gradient(135deg,#f8f9fb,#eef0f5);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden}
+.mod-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.05));opacity:0;transition:opacity .25s}
+.mod-tile:hover .mod-cover::after{opacity:1}
+.mod-cover .badge{position:absolute;top:8px;right:8px;padding:2px 8px;font-size:9px;font-weight:700;border-radius:3px;letter-spacing:.5px}
+.badge-live{background:#52C41A;color:#fff}
+.badge-beta{background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff}
+.badge-up{background:#7B5BFF;color:#fff}
+.mod-info{padding:14px}
+.mod-name{font-size:13px;font-weight:800;color:#1a1a1a;line-height:1.4;margin-bottom:4px}
+.mod-tag{font-size:10px;color:var(--brand);font-weight:600;letter-spacing:.5px}
+
+/* 痛点-方案对比（双栏内容块） */
+.dual-block{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+@media(max-width:768px){.dual-block{grid-template-columns:1fr}}
+.dual-card{padding:18px;border-radius:var(--r-md);border:1px solid var(--line)}
+.dual-card.pain{background:linear-gradient(135deg,#FFF1F0,#FFE6E6);border-color:#FFCCC7}
+.dual-card.solution{background:linear-gradient(135deg,#F0F8FF,#E6F4FF);border-color:#91D5FF}
+.dual-card h4{font-size:13px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.dual-card.pain h4{color:#CF1322}
+.dual-card.solution h4{color:#096DD9}
+.dual-card p{font-size:13px;line-height:1.7;color:var(--text-2)}
+.dual-card ul{padding-left:18px;font-size:13px;line-height:1.9;color:var(--text-2)}
+.dual-card li{margin-bottom:4px;list-style:disc}
+
+/* 关键数据 */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:768px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+.kpi-card{background:linear-gradient(135deg,#fff,#fafafa);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;text-align:center;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--accent))}
+.kpi-num{font-size:28px;font-weight:900;background:linear-gradient(135deg,var(--brand),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2}
+.kpi-label{font-size:11px;color:var(--text-3);margin-top:4px;letter-spacing:.5px}
+
+/* 标签云 */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:11px;padding:4px 10px;background:var(--accent-soft);color:var(--accent);border-radius:11px;font-weight:600;letter-spacing:.3px}
+
+/* 工具详情卡片（模块化展示） */
+.tool-detail{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:20px;margin-bottom:14px;display:grid;grid-template-columns:1fr 240px;gap:20px;transition:all .2s}
+@media(max-width:768px){.tool-detail{grid-template-columns:1fr}}
+.tool-detail:hover{border-color:var(--brand);box-shadow:var(--shadow-sm)}
+.td-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.td-num{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0}
+.td-name{font-size:15px;font-weight:800;color:#1a1a1a;line-height:1.3}
+.td-status{margin-left:auto;font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
+.td-status.live{background:#F6FFED;color:#389E0D;border:1px solid #B7EB8F}
+.td-status.beta{background:#FFF7E6;color:#D46B08;border:1px solid #FFD591}
+.td-slogan{font-size:13px;color:var(--brand);font-weight:600;margin-bottom:12px;padding-left:42px;line-height:1.5}
+.td-section{margin-bottom:10px;padding-left:42px}
+.td-section .label{font-size:10px;font-weight:800;color:var(--text-3);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.td-section .content{font-size:13px;color:var(--text-2);line-height:1.7}
+.td-section .content strong{color:var(--text);font-weight:700}
+.td-section ul{padding-left:18px;margin-top:2px}
+.td-section li{font-size:13px;color:var(--text-2);line-height:1.8;list-style:disc}
+.td-img{aspect-ratio:4/3;background:linear-gradient(135deg,#f0f4ff,#e8edfb);border-radius:var(--r-sm);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:11px}
+.td-img img{width:100%;height:100%;object-fit:cover}
+
+/* 文章页脚：作者 + 操作 */
+.article-footer{padding:24px 48px;background:var(--bg-soft);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.author-info{display:flex;align-items:center;gap:12px}
+.author-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
+.author-meta strong{font-size:13px;font-weight:800;display:block}
+.author-meta span{font-size:11px;color:var(--text-3)}
+.action-row{display:flex;gap:8px}
+.act-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:18px;font-size:12px;font-weight:600;color:var(--text-2);cursor:pointer;transition:all .2s}
+.act-btn:hover{border-color:var(--brand);color:var(--brand)}
+.act-btn .num{color:var(--text-3);font-size:11px;margin-left:2px}
+
+/* ===== 右侧栏 ===== */
+.sidebar{display:flex;flex-direction:column;gap:16px}
+.widget{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:20px;overflow:hidden}
+.widget-title{font-size:14px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.widget-title::before{content:'';display:inline-block;width:3px;height:14px;background:linear-gradient(180deg,var(--brand),var(--accent));margin-right:8px;border-radius:2px;flex-shrink:0}
+.widget-title-text{flex:1;display:flex;align-items:center;gap:8px}
+.widget-title .more{font-size:11px;color:var(--text-3);font-weight:600;cursor:pointer}
+.widget-title .more:hover{color:var(--brand)}
+
+/* 目录 */
+.toc{position:sticky;top:84px}
+.toc-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-sm);font-size:12px;color:var(--text-2);cursor:pointer;transition:all .2s;font-weight:500}
+.toc-list li:hover{background:var(--bg-soft);color:var(--brand);padding-left:16px}
+.toc-list li .toc-num{width:18px;height:18px;border-radius:4px;background:var(--bg-soft);color:var(--text-3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;transition:all .2s}
+.toc-list li:hover .toc-num{background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff}
+
+/* 往期回顾 4列卡 */
+.history-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.history-card{padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;transition:all .2s}
+.history-card:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.history-num{font-size:10px;font-weight:700;color:var(--brand);letter-spacing:1px;margin-bottom:4px}
+.history-title{font-size:12px;font-weight:700;line-height:1.4;color:#1a1a1a;margin-bottom:6px}
+.history-date{font-size:10px;color:var(--text-3)}
+
+/* 数据卡片 */
+.stats-widget .stat-line{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+.stats-widget .stat-line:last-child{border-bottom:none}
+.stat-line .l{font-size:12px;color:var(--text-2)}
+.stat-line .r{font-size:14px;font-weight:800;color:var(--brand)}
+
+/* 二维码区域 */
+.qr-block{text-align:center;padding:14px;background:var(--bg-soft);border-radius:var(--r-sm)}
+.qr-img{width:120px;height:120px;margin:0 auto 10px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:32px}
+.qr-text{font-size:11px;color:var(--text-2);line-height:1.5}
+.qr-text strong{display:block;font-size:12px;color:var(--text);margin-bottom:2px}
+
+/* 响应式 */
+@media(max-width:768px){
+  .header-inner{padding:0 16px;height:56px}
+  .nav{display:none}
+  .search-box{width:140px}
+  .hero-card{height:200px}
+  .hero-content{left:20px;max-width:75%}
+  .hero-title{font-size:24px}
+  .hero-cta{right:20px;gap:8px}
+  .hero-cta .btn{padding:8px 14px;font-size:11px}
+  .shortcut-row{flex-direction:column;align-items:flex-start}
+  .shortcut-icons{flex-wrap:wrap;justify-content:flex-start;gap:4px}
+  .sc-item{min-width:50px;padding:4px 8px}
+  .sc-icon{font-size:20px}
+  .main-wrap{padding:0 16px}
+  .article-masthead{padding:24px 20px}
+  .summary{padding:20px}
+  .section{padding:24px 20px}
+  .article-footer{padding:20px}
+  .am-title{font-size:24px}
+  .mod-grid-5{grid-template-columns:repeat(2,1fr)}
+}
+
+/* 返回按钮浮动 */
+.back-float{position:fixed;left:24px;bottom:24px;width:44px;height:44px;background:#fff;border-radius:50%;box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;transition:all .2s;color:var(--text-2);font-size:18px}
+.back-float:hover{background:var(--brand);color:#fff;transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<!-- 顶部信息条 -->
+<div class="topbar">四公司内部期刊 · 信息化改革工作组主办 · 每月末发布 · 创刊于2026年6月</div>
+
+<!-- 顶部导航 -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">锋</div>
+      <div class="logo-text">
+        <strong>信息化改革先锋号</strong>
+        <em>归零重启 · 自我革命 · 不忘初心</em>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#" class="active">最新一期</a>
+      <a href="#archive">往期回顾</a>
+      <a href="#modules">AI产品矩阵</a>
+      <a href="#about">关于本刊</a>
+    </nav>
+    <div class="header-right">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="搜索文章、工具、案例...">
+      </div>
+      <button class="btn-subscribe">订阅本刊</button>
+    </div>
+  </div>
+</header>
+
+<!-- 面包屑 -->
+<div class="breadcrumb">
+  <a href="#">首页</a><span class="sep">/</span>
+  <a href="#">往期回顾</a><span class="sep">/</span>
+  <span>第001期 · 创刊号</span>
+</div>
+
+<!-- ========== 1. 主 Banner（万相风格） ========== -->
+<section class="hero-banner">
+  <div class="hero-card">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="dot"></span>ISSUE 001 · 创刊号</div>
+      <h1 class="hero-title">AI 来了，建筑人准备好了吗？</h1>
+      <p class="hero-subtitle">七大 AI 模块齐发，四公司迈入智能建造新时代 —— 每一个工具都源于一线工地真实痛点</p>
+      <div class="hero-meta">
+        <span>📅 2026年6月10日</span>
+        <span>⏱️ 阅读时长 12 分钟</span>
+        <span>👁️ 阅读 1,286</span>
+        <span>⭐ 收藏 89</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <button class="btn btn-primary">📖 立即阅读</button>
+      <button class="btn btn-ghost">🔖 收藏本期</button>
+      <button class="btn btn-ghost">📤 分享同事</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2. 快捷入口横排（万相特色） ========== -->
+<section class="shortcut-section">
+  <div class="shortcut-row">
+    <div class="label">快速跳转</div>
+    <div class="shortcut-icons">
+      <div class="sc-item"><div class="sc-icon">🧮</div><div class="sc-name">套料系统</div></div>
+      <div class="sc-item"><div class="sc-icon">🔤</div><div class="sc-name">字号计算</div></div>
+      <div class="sc-item"><div class="sc-icon">💼</div><div class="sc-name">经开助手</div></div>
+      <div class="sc-item"><div class="sc-icon">⏳</div><div class="sc-name">时间胶囊</div></div>
+      <div class="sc-item"><div class="sc-icon">📚</div><div class="sc-name">知识库</div></div>
+      <div class="sc-item"><div class="sc-icon">🧾</div><div class="sc-name">智能报销</div></div>
+      <div class="sc-item"><div class="sc-icon">🎙️</div><div class="sc-name">会议纪要</div></div>
+      <div class="sc-item"><div class="sc-icon">📊</div><div class="sc-name">数据看板</div></div>
+      <div class="sc-item"><div class="sc-icon">🛠️</div><div class="sc-name">更多工具</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. 主体两栏：左文章 + 右侧栏 ========== -->
+<main class="main-wrap">
+
+  <!-- ===== 左：文章正文 ===== -->
+  <article class="article-card">
+
+    <!-- 文章刊头 -->
+    <header class="article-masthead">
+      <div class="am-issue">● DIGITAL TRANSFORMATION PIONEER ●</div>
+      <h1 class="am-title">七大 AI 模块齐发<br>四公司迈入智能建造新时代</h1>
+      <p class="am-subtitle">从钢结构智能套料到会议纪要自动生成，从经营决策辅助到项目全周期管理 —— 七个 AI 产品，全部源于一线工地真实痛点</p>
+      <div class="am-divider"><span class="diamond"></span></div>
+      <div class="am-meta">
+        <span>📅 2026年6月10日</span>
+        <span>🏷️ 第001期 · 创刊号</span>
+        <span>✍️ <span class="author">信息化改革工作组</span></span>
+        <span>⏱️ 阅读 12 分钟</span>
+      </div>
+    </header>
+
+    <!-- 摘要 -->
+    <div class="summary">
+      <div class="summary-label">📌 本期摘要 · EXECUTIVE SUMMARY</div>
+      <p class="summary-text">首批自主研发的<strong>七大 AI 应用模块</strong>已全面上线内测，覆盖钢结构智能生产、经营管理、项目管理、知识管理、行政办公<strong>五大业务场景</strong>。从型材利用率 85% 跃升至 93%+，从 30 分钟人工会议纪要压缩到 5 分钟自动输出 —— 这些不再是 PPT 上的口号，而是四公司一线工地正在发生的日常。</p>
+    </div>
+
+    <!-- 视频/动图主视觉 -->
+    <section class="section">
+      <h2 class="sec-title">本期视频导览</h2>
+      <p class="sec-desc">点击播放，了解七大 AI 模块的整体介绍与一线应用场景。视频时长 3 分 28 秒。</p>
+      <div class="video-cover">
+        <div class="video-poster">▶ 视频封面 · 七大AI模块整体介绍</div>
+        <div class="play-btn"><div class="play-icon">▶</div></div>
+        <div class="video-tag">🎬 本期导览</div>
+        <div class="video-duration">03:28</div>
+      </div>
+    </section>
+
+    <!-- 七大 AI 模块（5列网格 + 2列错位 → 实际7个用循环） -->
+    <section class="section">
+      <h2 class="sec-title">七大 AI 产品矩阵</h2>
+      <p class="sec-desc">覆盖五大业务场景，让 AI 成为一线建筑人的"第二大脑"。点击任意模块查看详情。</p>
+      <div class="mod-grid-5">
+        <div class="mod-tile">
+          <div class="mod-cover">🧮<span class="badge badge-beta">内测中</span></div>
+          <div class="mod-info"><div class="mod-name">钢结构套料AI智算</div><div class="mod-tag">钢结构 · 智能排版</div></div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-cover">🔤<span class="badge badge-live">已上线</span></div>
+          <div class="mod-info"><div class="mod-name">会议室字号计算器</div><div class="mod-tag">行政办公 · 工具</div></div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-cover">💼<span class="badge badge-beta">内测中</span></div>
+          <div class="mod-info"><div class="mod-name">经开助手</div><div class="mod-tag">经营管理 · 决策辅助</div></div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-cover">⏳<span class="badge badge-beta">内测中</span></div>
+          <div class="mod-info"><div class="mod-name">项目时间胶囊</div><div class="mod-tag">项目管理 · 全周期</div></div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-cover">📚<span class="badge badge-beta">内测中</span></div>
+          <div class="mod-info"><div class="mod-name">知识库助手</div><div class="mod-tag">知识管理 · 检索</div></div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-cover">🧾<span class="badge badge-beta">内测中</span></div>
+          <div class="mod-info"><div class="mod-name">智能报销助手</div><div class="mod-tag">行政办公 · 财务</div></div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-cover">🎙️<span class="badge badge-beta">内测中</span></div>
+          <div class="mod-info"><div class="mod-name">自动会议纪要</div><div class="mod-tag">协同办公 · 效率</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关键数据 -->
+    <section class="section">
+      <h2 class="sec-title">一线实测数据</h2>
+      <p class="sec-desc">数据来源于 2026 年 4-5 月 4 个试点项目部、累计 1,260 次真实使用记录。</p>
+      <div class="kpi-row">
+        <div class="kpi-card"><div class="kpi-num">93%</div><div class="kpi-label">型材利用率（+8%）</div></div>
+        <div class="kpi-card"><div class="kpi-num">5min</div><div class="kpi-label">会议纪要（-83%）</div></div>
+        <div class="kpi-card"><div class="kpi-num">7×</div><div class="kpi-label">日均工时节省</div></div>
+        <div class="kpi-card"><div class="kpi-num">98%</div><div class="kpi-label">员工满意度</div></div>
+      </div>
+    </section>
+
+    <!-- 痛点 vs 方案（对比模块） -->
+    <section class="section">
+      <h2 class="sec-title">传统做法 vs AI 方案</h2>
+      <p class="sec-desc">以钢结构型材套料为例，看看 AI 如何把一线老师傅的"经验"变成可复制的"系统能力"。</p>
+      <div class="dual-block">
+        <div class="dual-card pain">
+          <h4>😣 传统做法 · 痛点</h4>
+          <p>依赖老师傅经验手工排料：</p>
+          <ul>
+            <li>一份中型项目套料需 2-3 小时</li>
+            <li>型材浪费率 8%-15%</li>
+            <li>余料管理靠 Excel，错漏频发</li>
+            <li>老师傅经验难复制，新人上手慢</li>
+          </ul>
+        </div>
+        <div class="dual-card solution">
+          <h4>✨ AI 方案 · 能力</h4>
+          <p>AI 自动最优切割排版：</p>
+          <ul>
+            <li>30 秒内生成全局最优方案</li>
+            <li>利用率稳定 93%+</li>
+            <li>余料自动入库，二次利用</li>
+            <li>对接 BOM + 数控切割机直读</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 七大工具详情 -->
+    <section class="section">
+      <h2 class="sec-title">七大模块详情</h2>
+      <p class="sec-desc">逐一拆解每个 AI 模块的痛点、核心能力与上线状态。</p>
+
+      <div class="tool-detail">
+        <div>
+          <div class="td-head">
+            <div class="td-num">01</div>
+            <div class="td-name">钢结构型材套料AI智算系统</div>
+            <span class="td-status live">已上线</span>
+          </div>
+          <div class="td-slogan">💬 输入型材规格和用料需求，AI 自动计算最优切割排版方案，最大化材料利用率</div>
+          <div class="td-section">
+            <div class="label">痛点</div>
+            <div class="content">传统人工排料依赖老师傅经验，费时且难以全局最优，型材浪费率高达 8%-15%</div>
+          </div>
+          <div class="td-section">
+            <div class="label">核心能力</div>
+            <ul>
+              <li>多规格型材混合套料，利用率提升至 <strong>93%+</strong></li>
+              <li>余料自动入库管理，二次利用不再遗漏</li>
+              <li>对接 BOM 表，一键生成切割清单</li>
+              <li>支持导出数控切割机直读格式</li>
+            </ul>
+          </div>
+          <div class="chips">
+            <span class="chip">智能排版</span><span class="chip">余料管理</span><span class="chip">BOM解析</span><span class="chip">数控导出</span>
+          </div>
+        </div>
+        <div class="td-img">📷 套料系统截图</div>
+      </div>
+
+      <div class="tool-detail">
+        <div>
+          <div class="td-head">
+            <div class="td-num">02</div>
+            <div class="td-name">会议室字号计算器</div>
+            <span class="td-status live">已上线</span>
+          </div>
+          <div class="td-slogan">💬 输入会议室屏幕尺寸和最后一排距离，自动告诉你 PPT 字号该用多大</div>
+          <div class="td-section">
+            <div class="label">痛点</div>
+            <div class="content">多少会议室里，后排同事全程在"猜"屏幕上的字 —— 这个痛点只需一个公式就能解决</div>
+          </div>
+          <div class="td-section">
+            <div class="label">核心能力</div>
+            <ul>
+              <li>输入观看距离 + 屏幕尺寸 → 推荐字号范围</li>
+              <li>支持投影仪 / LED 屏 / 电视不同屏幕类型</li>
+              <li>输出可直接截图发给汇报人</li>
+            </ul>
+          </div>
+          <div class="chips">
+            <span class="chip">距离测算</span><span class="chip">多屏适配</span><span class="chip">一键推荐</span>
+          </div>
+        </div>
+        <div class="td-img">📷 字号计算器截图</div>
+      </div>
+
+      <div class="tool-detail">
+        <div>
+          <div class="td-head">
+            <div class="td-num">03</div>
+            <div class="td-name">经开助手</div>
+            <span class="td-status beta">内测中</span>
+          </div>
+          <div class="td-slogan">💬 业绩匹配 · 信息提炼 · 背景调研 —— 经营开发的"第二大脑"</div>
+          <div class="td-section">
+            <div class="label">痛点</div>
+            <div class="content">投标准备时翻遍历史业绩、查不完的招标信息，3-5 天才能写出一份达标标书</div>
+          </div>
+          <div class="td-section">
+            <div class="label">核心能力</div>
+            <ul>
+              <li><strong>业绩匹配</strong>：招标要求 + 历史项目自动匹配</li>
+              <li><strong>信息提炼</strong>：长篇招标文件 → 结构化要点</li>
+              <li><strong>背景调研</strong>：业主画像、竞争对手分析</li>
+            </ul>
+          </div>
+          <div class="chips">
+            <span class="chip">业绩匹配</span><span class="chip">信息提炼</span><span class="chip">背景调研</span>
+          </div>
+        </div>
+        <div class="td-img">📷 经开助手截图</div>
+      </div>
+
+      <div class="tool-detail">
+        <div>
+          <div class="td-head">
+            <div class="td-num">04</div>
+            <div class="td-name">项目时间胶囊</div>
+            <span class="td-status beta">内测中</span>
+          </div>
+          <div class="td-slogan">💬 任务工作台 · 施工台账 · 轨道追踪 —— 一个系统管好项目全周期</div>
+          <div class="td-section">
+            <div class="label">痛点</div>
+            <div class="content">项目数据散落在 Excel、微信群、纸质单据中，新人接手一个项目需要 2 周才能理清全貌</div>
+          </div>
+          <div class="td-section">
+            <div class="label">核心能力</div>
+            <ul>
+              <li>任务工作台：项目里程碑自动提醒</li>
+              <li>施工台账：人工/材料/机械自动归集</li>
+              <li>轨道追踪：项目健康度实时仪表盘</li>
+            </ul>
+          </div>
+          <div class="chips">
+            <span class="chip">任务工作台</span><span class="chip">施工台账</span><span class="chip">轨道追踪</span>
+          </div>
+        </div>
+        <div class="td-img">📷 时间胶囊截图</div>
+      </div>
+
+      <div class="tool-detail">
+        <div>
+          <div class="td-head">
+            <div class="td-num">05</div>
+            <div class="td-name">知识库助手</div>
+            <span class="td-status beta">内测中</span>
+          </div>
+          <div class="td-slogan">💬 内部制度 · 工艺标准 · 案例经验 —— 你的"活字典"</div>
+          <div class="td-section">
+            <div class="label">痛点</div>
+            <div class="content">新老员工咨询同一问题答案不一致，沉淀在师傅脑子里的经验难以传承</div>
+          </div>
+          <div class="td-section">
+            <div class="label">核心能力</div>
+            <ul>
+              <li>内部制度秒级检索 + 智能问答</li>
+              <li>工艺标准、施工方案自动匹配</li>
+              <li>案例经验分类沉淀，师傅经验数字化</li>
+            </ul>
+          </div>
+          <div class="chips">
+            <span class="chip">智能问答</span><span class="chip">制度检索</span><span class="chip">经验沉淀</span>
+          </div>
+        </div>
+        <div class="td-img">📷 知识库助手截图</div>
+      </div>
+
+      <div class="tool-detail">
+        <div>
+          <div class="td-head">
+            <div class="td-num">06</div>
+            <div class="td-name">智能报销助手</div>
+            <span class="td-status beta">内测中</span>
+          </div>
+          <div class="td-slogan">💬 拍照即识别 · 自动填单 · 智能审单 —— 告别贴票跑断腿</div>
+          <div class="td-section">
+            <div class="label">痛点</div>
+            <div class="content">出差一周，回来报销花 2 天；单据不规范被退回率高；财务审核工作量大</div>
+          </div>
+          <div class="td-section">
+            <div class="label">核心能力</div>
+            <ul>
+              <li>票据 OCR 拍照即识别，结构化入账</li>
+              <li>差旅标准自动校验，违规项智能提醒</li>
+              <li>一键提交，自动流转到对应审批人</li>
+            </ul>
+          </div>
+          <div class="chips">
+            <span class="chip">票据OCR</span><span class="chip">智能审单</span><span class="chip">自动流转</span>
+          </div>
+        </div>
+        <div class="td-img">📷 报销助手截图</div>
+      </div>
+
+      <div class="tool-detail">
+        <div>
+          <div class="td-head">
+            <div class="td-num">07</div>
+            <div class="td-name">自动会议纪要</div>
+            <span class="td-status beta">内测中</span>
+          </div>
+          <div class="td-slogan">💬 录音转文字 · 智能提取待办 · 一键分发 —— 让会议回归决策本身</div>
+          <div class="td-section">
+            <div class="label">痛点</div>
+            <div class="content">30 分钟会议，60 分钟整理纪要；待办事项口头约定 3 天后无人认领</div>
+          </div>
+          <div class="td-section">
+            <div class="label">核心能力</div>
+            <ul>
+              <li>会议录音实时转写，准确率 95%+</li>
+              <li>智能识别"待办 / 决策 / 风险"三类关键内容</li>
+              <li>会后 5 分钟内自动分发纪要到相关人</li>
+            </ul>
+          </div>
+          <div class="chips">
+            <span class="chip">实时转写</span><span class="chip">待办提取</span><span class="chip">一键分发</span>
+          </div>
+        </div>
+        <div class="td-img">📷 会议纪要截图</div>
+      </div>
+    </section>
+
+    <!-- 写在最后 -->
+    <section class="section">
+      <h2 class="sec-title">写在最后</h2>
+      <p class="sec-desc">做建筑人看得懂、用得上的 AI 期刊 —— 这不是一句口号。</p>
+      <div class="summary" style="background:linear-gradient(135deg,#F0F8FF 0%,#E6F4FF 100%);margin:0;border:none;padding:18px 20px;border-radius:var(--r-md)">
+        <div class="summary-label" style="color:#096DD9">✉️ 给读者的话</div>
+        <p class="summary-text" style="color:#1a1a1a">这七个 AI 模块没有一项是"为了 AI 而 AI"。它们全部来自一线项目部、职能部门的真实痛点。我们希望，下一期你读到的不再是"我们要做什么"，而是"我们做成了什么" —— 你的项目、你的数据、你的故事。期待你的投稿。</p>
+      </div>
+    </section>
+
+    <!-- 文章页脚：作者 + 操作 -->
+    <footer class="article-footer">
+      <div class="author-info">
+        <div class="author-avatar">改</div>
+        <div class="author-meta">
+          <strong>信息化改革工作组</strong>
+          <span>本期策划 · 编辑 · 发布</span>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="act-btn">👍 有用 <span class="num">128</span></button>
+        <button class="act-btn">⭐ 收藏 <span class="num">89</span></button>
+        <button class="act-btn">💬 评论 <span class="num">24</span></button>
+        <button class="act-btn">📤 分享</button>
+      </div>
+    </footer>
+
+  </article>
+
+  <!-- ===== 右：侧栏 ===== -->
+  <aside class="sidebar">
+
+    <!-- 目录 -->
+    <div class="widget toc">
+      <div class="widget-title"><div class="widget-title-text">📑 本期目录</div><span class="more">收起</span></div>
+      <ul class="toc-list">
+        <li><span class="toc-num">01</span>本期视频导览</li>
+        <li><span class="toc-num">02</span>七大 AI 产品矩阵</li>
+        <li><span class="toc-num">03</span>一线实测数据</li>
+        <li><span class="toc-num">04</span>传统 vs AI 方案对比</li>
+        <li><span class="toc-num">05</span>七大模块详情</li>
+        <li><span class="toc-num">06</span>写在最后</li>
+      </ul>
+    </div>
+
+    <!-- 往期回顾（4列卡简化为 2×2） -->
+    <div class="widget">
+      <div class="widget-title"><div class="widget-title-text">📚 往期回顾</div><span class="more">全部</span></div>
+      <div class="history-grid">
+        <div class="history-card">
+          <div class="history-num">ISSUE 001</div>
+          <div class="history-title">创刊号：七大AI模块齐发</div>
+          <div class="history-date">2026.06.10</div>
+        </div>
+        <div class="history-card">
+          <div class="history-num">ISSUE 002</div>
+          <div class="history-title">套料系统深度拆解</div>
+          <div class="history-date">2026.06.17</div>
+        </div>
+        <div class="history-card">
+          <div class="history-num">ISSUE 003</div>
+          <div class="history-title">经开助手实操</div>
+          <div class="history-date">2026.06.24</div>
+        </div>
+        <div class="history-card">
+          <div class="history-num">ISSUE 004</div>
+          <div class="history-title">项目时间胶囊</div>
+          <div class="history-date">2026.07.01</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 数据小卡 -->
+    <div class="widget stats-widget">
+      <div class="widget-title"><div class="widget-title-text">📊 本期数据</div></div>
+      <div class="stat-line"><span class="l">📖 阅读量</span><span class="r">1,286</span></div>
+      <div class="stat-line"><span class="l">⭐ 收藏数</span><span class="r">89</span></div>
+      <div class="stat-line"><span class="l">👍 有用</span><span class="r">128</span></div>
+      <div class="stat-line"><span class="l">💬 评论</span><span class="r">24</span></div>
+      <div class="stat-line"><span class="l">🔄 分享</span><span class="r">36</span></div>
+    </div>
+
+    <!-- 订阅二维码 -->
+    <div class="widget">
+      <div class="widget-title"><div class="widget-title-text">📲 扫码订阅</div></div>
+      <div class="qr-block">
+        <div class="qr-img">📱</div>
+        <div class="qr-text">
+          <strong>钉钉扫码入群</strong>
+          每月末准时推送 · 不漏掉任何一期
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+<!-- 浮动返回按钮 -->
+<a href="javascript:history.back()" class="back-float" title="返回">←</a>
+
+</body>
+</html>

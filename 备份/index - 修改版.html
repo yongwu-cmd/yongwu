@@ -1,0 +1,787 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>信息化改革先锋号</title>
+<style>
+:root{--blue:#1a5c9e;--blue-dark:#0f3c6b;--blue2:#2980b9;--light-blue:#e8f0f8;--sky:#5ba0d0;--steel:#5a6c7d;--gold:#e8a817;--orange:#f47920;--coral:#e17055;--green:#00b894;--teal:#00cec9;--purple:#6c5ce7;--pink:#fd79a8;--indigo:#4a69bd;--emerald:#20bf6b;--white:#fff;--cream:#f8f7f4;--text:#2c3e50;--muted:#7f8c8d;--line:#dfe6e9;--red:#c0392b;--safety-yellow:#f2c40c;--safety-black:#2d2d2d;--shadow:0 2px 16px rgba(0,0,0,.06);--shadow-lg:0 8px 32px rgba(0,0,0,.10)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--cream);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+
+/* top bar */
+.top-bar{background:var(--blue);color:#fff;padding:5px 0;text-align:center;font-size:11px;letter-spacing:2px}
+
+/* header */
+.header{background:var(--white);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--blue),var(--sky));border-radius:2px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:900;position:relative}
+.logo-icon::after{content:'';position:absolute;bottom:-4px;left:3px;right:3px;height:4px;background:var(--gold);border-radius:1px}
+.logo h1{font-size:17px;font-weight:800;letter-spacing:1px;color:var(--text)}
+.logo h1 span{color:var(--blue)}
+.header-nav{display:flex;gap:28px;list-style:none}
+.header-nav a{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.5px;padding:6px 0;border-bottom:2px solid transparent;transition:all .2s}
+.header-nav a:hover,.header-nav a.active{color:var(--blue);border-bottom-color:var(--gold)}
+.btn-sub{background:var(--gold);color:#fff;border:none;padding:9px 22px;font-size:12px;font-weight:700;letter-spacing:1px;border-radius:3px;cursor:pointer;transition:all .2s}
+.btn-sub:hover{background:var(--orange)}
+
+/* hero */
+.hero{background:linear-gradient(170deg,#ffffff 0%,#eaf1f8 25%,#d4e4f5 55%,#f0e6f0 78%,#fef9e7 100%);padding:56px 0 0;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;width:50%;height:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='600'%3E%3Cg fill='none' stroke='%231a5c9e' stroke-width='1' opacity='0.06'%3E%3Cpath d='M100 0 L30 80 L100 80 L170 80 L100 0'/%3E%3Cpath d='M100 80 L30 160 L100 160 L170 160 L100 80'/%3E%3Cpath d='M100 160 L30 240 L100 240 L170 240 L100 160'/%3E%3Cpath d='M100 240 L30 320 L100 320 L170 320 L100 240'/%3E%3Cpath d='M100 320 L30 400 L100 400 L170 400 L100 320'/%3E%3Cpath d='M100 400 L30 480 L100 480 L170 480 L100 400'/%3E%3Cpath d='M100 480 L30 560 L100 560 L170 560 L100 480'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-y;pointer-events:none}
+.hero::after{content:'';position:absolute;right:20px;bottom:0;width:80px;height:300px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 300'%3E%3Cg fill='none' stroke='%231a5c9e' stroke-width='2' opacity='0.08'%3E%3Cline x1='40' y1='0' x2='40' y2='280'/%3E%3Cline x1='40' y1='40' x2='80' y2='20'/%3E%3Cline x1='80' y1='20' x2='80' y2='100'/%3E%3Cline x1='40' y1='80' x2='80' y2='60'/%3E%3Cline x1='40' y1='120' x2='0' y2='100'/%3E%3Crect x='77' y='15' width='6' height='6' fill='%23e8a817' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;background-position:bottom right;pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;gap:48px;align-items:center;position:relative;z-index:1}
+.hero-cover{flex:0 0 340px;background:var(--white);border-radius:4px;box-shadow:0 16px 48px rgba(26,92,158,.12);overflow:hidden;border:1px solid var(--line);position:relative}
+.hero-cover::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(rgba(26,92,158,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,158,.03) 1px,transparent 1px);background-size:20px 20px;pointer-events:none;z-index:0}
+.cover-header{background:linear-gradient(135deg,var(--blue) 0%,#1e6db5 50%,var(--blue2) 100%);color:#fff;padding:20px 24px;position:relative;z-index:1}
+.cover-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange),var(--gold))}
+.cover-header::before{content:'';position:absolute;top:6px;left:6px;width:10px;height:10px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);opacity:.6}
+.cover-header .ch-badge{font-size:10px;letter-spacing:3px;opacity:.7;margin-bottom:6px}
+.cover-header .ch-title{font-size:20px;font-weight:900;line-height:1.3;letter-spacing:-.3px}
+.cover-body{padding:24px;position:relative;z-index:1}
+.cover-body .cb-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--steel)}
+.cover-body .cb-item:last-child{border:none}
+.cover-body .cb-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.cb-dot.c1{background:#0984e3}.cb-dot.c2{background:#6c5ce7}.cb-dot.c3{background:#00b894}
+.cb-dot.c4{background:#e17055}.cb-dot.c5{background:#00cec9}.cb-dot.c6{background:#fd79a8}.cb-dot.c7{background:var(--steel)}
+.cover-footer{background:linear-gradient(90deg,#f8f9fa 0%,#fff 100%);padding:14px 24px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.hero-content{flex:1}
+.hero-content .issue-label{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.hero-content h2{font-size:38px;font-weight:900;line-height:1.2;letter-spacing:-1px;margin-bottom:14px;color:#1a2a3a}
+.hero-content .lead{font-size:16px;color:var(--steel);line-height:1.8;margin-bottom:24px;max-width:520px}
+.hero-cta-row{display:flex;gap:12px;align-items:center}
+.btn-read{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:13px 30px;border-radius:4px;font-size:14px;font-weight:700;letter-spacing:.5px;transition:all .25s;box-shadow:0 4px 16px rgba(26,92,158,.3)}
+.btn-read:hover{background:linear-gradient(135deg,#154a80,var(--blue));transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,92,158,.4)}
+.btn-out{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);color:var(--steel);padding:12px 28px;border-radius:4px;font-size:14px;font-weight:700;transition:all .2s}
+.btn-out:hover{border-color:var(--blue);color:var(--blue)}
+
+/* stats bar */
+.stats-bar{max-width:1200px;margin:40px auto 0;padding:0 28px;display:flex;gap:0;position:relative;z-index:1}
+.stat-box{flex:1;background:var(--white);padding:22px 24px;text-align:center;border-right:1px solid var(--line);transition:all .3s;position:relative;overflow:hidden}.stat-box:nth-child(1){border-top:3px solid var(--blue)}.stat-box:nth-child(2){border-top:3px solid var(--green)}.stat-box:nth-child(3){border-top:3px solid var(--gold)}.stat-box:nth-child(4){border-top:3px solid var(--coral)}
+.stat-box:last-child{border-right:none}
+.stat-box:hover{background:linear-gradient(180deg,var(--white) 0%,var(--light-blue) 100%);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.stat-box::after{content:'';position:absolute;top:8px;right:8px;width:16px;height:16px;border-top:2px solid var(--line);border-right:2px solid var(--line);opacity:0;transition:opacity .2s}
+.stat-box:hover::after{opacity:1;border-color:var(--blue)}
+.stat-box:nth-child(1) .sb-num{color:var(--blue)}.stat-box:nth-child(2) .sb-num{color:var(--green)}.stat-box:nth-child(3) .sb-num{color:var(--gold)}.stat-box:nth-child(4) .sb-num{color:var(--coral)}.stat-box .sb-num{font-size:30px;font-weight:900}
+.stat-box .sb-label{font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:.5px}
+
+/* sections */
+.sec-head{max-width:1200px;margin:0 auto;padding:48px 28px 0;display:flex;align-items:baseline;justify-content:space-between}
+.sec-head h3{font-size:22px;font-weight:800;letter-spacing:-.3px;position:relative;padding-left:16px}
+.sec-head h3::before{content:'';position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--gold);border-radius:50%}
+.sec-head h3::after{content:'';position:absolute;left:0;top:16px;bottom:4px;width:2px;background:var(--line)}
+.sec-head .sec-link{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:1px}
+
+/* issue grid */
+.issue-grid{max-width:1200px;margin:0 auto;padding:24px 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.issue-card{background:var(--white);border-radius:4px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);transition:all .25s;cursor:pointer;display:flex;flex-direction:column;position:relative}
+.issue-card::before{content:'';position:absolute;top:8px;left:8px;width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .25s}
+.issue-card::after{content:'';position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .25s}
+.issue-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(26,92,158,.12);border-color:var(--blue)}
+.issue-card:hover::before,.issue-card:hover::after{background:var(--gold)}
+.ic-top{height:4px}
+.ic-top.c1{background:linear-gradient(90deg,var(--blue),var(--blue2))}.ic-top.c2{background:linear-gradient(90deg,var(--green),var(--teal))}.ic-top.c3{background:linear-gradient(90deg,var(--gold),var(--orange))}.ic-top.c4{background:linear-gradient(90deg,var(--purple),var(--pink))}
+.ic-body{padding:20px 20px 16px;flex:1;position:relative}.ic-body::before{content:'';position:absolute;top:0;right:0;width:60px;height:60px;background:radial-gradient(circle at top right,rgba(26,92,158,.03) 0%,transparent 70%);pointer-events:none}
+.ic-body .ic-num{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);margin-bottom:6px}
+.ic-body .ic-title{font-size:15px;font-weight:800;line-height:1.4;margin-bottom:8px;letter-spacing:-.2px}
+.ic-body .ic-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.ic-foot{padding:12px 20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.ic-status{font-weight:700;font-size:10px;letter-spacing:1px;padding:2px 10px;border-radius:3px}
+.ic-status.live{background:#d4edda;color:#155724}
+.ic-status.upcoming{background:#fff3cd;color:#856404}
+
+/* modules */
+.modules-section{background:linear-gradient(180deg,#fff 0%,#f0f4ff 30%,#fdf2f8 65%,#fff9ed 100%);padding:48px 0;margin-top:8px;position:relative}
+.modules-inner{max-width:1200px;margin:0 auto;padding:0 28px}
+.modules-inner .sec-label{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.modules-inner h3{font-size:22px;font-weight:800;margin-bottom:32px;letter-spacing:-.3px}
+.mod-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;text-align:center}
+.mod-item{padding:28px 10px 22px;border-radius:4px;transition:all .25s;border:1px solid transparent;position:relative}.mod-item:nth-child(1):hover{background:#eaf5ff;border-color:var(--blue);box-shadow:0 4px 20px rgba(26,92,158,.12)}.mod-item:nth-child(2):hover{background:#e6fff5;border-color:var(--green);box-shadow:0 4px 20px rgba(0,184,148,.12)}.mod-item:nth-child(3):hover{background:#fff8ed;border-color:var(--gold);box-shadow:0 4px 20px rgba(232,168,23,.12)}.mod-item:nth-child(4):hover{background:#f3eeff;border-color:var(--purple);box-shadow:0 4px 20px rgba(108,92,231,.12)}.mod-item:nth-child(5):hover{background:#e8fdff;border-color:var(--teal);box-shadow:0 4px 20px rgba(0,206,201,.12)}.mod-item:nth-child(6):hover{background:#fff0f5;border-color:var(--pink);box-shadow:0 4px 20px rgba(253,121,168,.12)}.mod-item:nth-child(7):hover{background:#fff5ee;border-color:var(--coral);box-shadow:0 4px 20px rgba(225,112,85,.12)}
+.mod-item:hover{background:var(--white);border-color:#d0dff0;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.mod-item::after{content:'';position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--line);transition:background .2s}
+.mod-item:hover::after{background:var(--gold)}
+.mod-item .mi-icon{font-size:36px;margin-bottom:10px}
+.mod-item .mi-name{font-size:12px;font-weight:700;line-height:1.3;margin-bottom:4px}
+.mod-item .mi-tag{font-size:10px;color:var(--blue);font-weight:600;letter-spacing:.5px}
+
+/* about */
+.about-row{max-width:1200px;margin:0 auto;padding:48px 28px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about-card{background:linear-gradient(180deg,var(--white) 0%,#fafcfd 100%);border-radius:4px;padding:28px;box-shadow:var(--shadow-lg);border-top:4px solid var(--blue);position:relative}
+.about-card.ac2{border-top-color:var(--gold)}
+.about-card::before{content:'';position:absolute;bottom:8px;right:8px;width:12px;height:12px;border-right:2px solid var(--line);border-bottom:2px solid var(--line);opacity:.4}
+.about-card h4{font-size:15px;font-weight:800;margin-bottom:12px;letter-spacing:-.2px}
+.about-card p{font-size:14px;color:var(--steel);line-height:1.9}
+
+/* footer */
+.footer{background:var(--blue);color:#fff;padding:40px 0;position:relative;overflow:hidden}
+.footer::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 8px,rgba(255,255,255,.02) 8px,rgba(255,255,255,.02) 9px)}
+.footer::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--gold),var(--gold) 10px,var(--safety-yellow) 10px,var(--safety-yellow) 20px)}
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.footer-logo{font-size:18px;font-weight:800;letter-spacing:2px}
+.footer-info{font-size:12px;opacity:.7;text-align:right;line-height:1.8}
+
+/* article view CSS */
+.back-link{display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;font-size:13px;color:var(--blue);font-weight:700;letter-spacing:.5px;padding:8px 18px;border:1px solid var(--line);border-radius:4px;background:var(--white);transition:all .2s}.back-link:hover{background:var(--light-blue);border-color:var(--blue)}
+.cg{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px}
+.card{background:var(--white);border-radius:4px;box-shadow:0 4px 20px rgba(26,92,158,.08);overflow:hidden;border:1px solid var(--line);position:relative;border-top:4px solid var(--blue)}.card:nth-child(2){border-top-color:var(--gold)}.card:nth-child(3){border-top-color:var(--purple)}
+.card.full{grid-column:1/-1}
+.ch{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,rgba(26,92,158,.02) 0%,transparent 100%)}
+.ch .emoji{font-size:20px}.ch h2{font-size:16px;font-weight:800}
+.ch .tag{font-size:10px;font-weight:700;padding:2px 10px;border-radius:3px;color:#fff;margin-left:auto;letter-spacing:1px}
+.tag-blue{background:var(--blue)}.tag-gold{background:var(--gold)}.tag-teal{background:var(--teal)}
+.cb{padding:16px 20px;font-size:14px;color:#444}.cb p{margin-bottom:10px}
+.mod-lr{display:flex;gap:20px;padding:18px 0 18px 16px;border-bottom:1px solid var(--line);align-items:flex-start;position:relative}.mod-lr::before{content:'';position:absolute;left:0;top:22px;width:6px;height:6px;border-radius:2px;opacity:.55}.mod-lr:nth-child(1)::before{background:var(--blue)}.mod-lr:nth-child(2)::before{background:var(--green)}.mod-lr:nth-child(3)::before{background:var(--gold)}.mod-lr:nth-child(4)::before{background:var(--purple)}.mod-lr:nth-child(5)::before{background:var(--teal)}.mod-lr:nth-child(6)::before{background:var(--pink)}.mod-lr:nth-child(7)::before{background:var(--coral)}
+.mod-lr:last-child{border-bottom:none}
+.mod-left{flex:1;min-width:0}
+.mod-left h3{font-size:15px;font-weight:800;margin-bottom:4px}
+.mod-left .tl{font-size:13px;color:var(--blue);margin-bottom:10px;line-height:1.5}
+.mod-left .detail{font-size:13px;color:#555;margin-bottom:6px;line-height:1.7}
+.mod-left .detail strong{color:var(--text)}
+.mod-left .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.mod-left .chip{font-size:10px;background:var(--light-blue);color:var(--blue);padding:2px 8px;border-radius:2px;font-weight:600}
+.mod-left .st{font-size:10px;font-weight:700;padding:3px 10px;border-radius:3px;display:inline-block;margin-top:8px;letter-spacing:.5px}
+.st-beta{background:#fff3cd;color:#856404;border-radius:3px}.st-live{background:#d4edda;color:#155724;border-radius:3px}
+.mod-right{flex:0 0 260px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.mod-right .img-strip{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.mod-right .img-strip img{width:80px;height:60px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:pointer;transition:transform .15s}
+.mod-right .img-strip img:hover{transform:scale(2.2);z-index:10;position:relative;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.mod-right .no-img{width:100%;height:60px;background:#f8f9fa;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);border:1px dashed var(--line)}
+.mod-right .btn-test{display:inline-block;padding:7px 20px;background:var(--blue);color:#fff;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.5px;border:none;cursor:pointer;transition:all .15s;box-shadow:0 2px 8px rgba(26,92,158,.15)}
+.mod-right .btn-test:hover{background:#154a80}
+.quote-box{background:linear-gradient(135deg,#f0f4ff,#e8edfb);border-radius:4px;padding:14px;border-left:4px solid var(--gold);margin-top:8px;font-size:13px;color:#3a539b}
+.article-masthead{text-align:center;padding:0;position:relative;margin-bottom:28px;background:var(--white);border-radius:4px;overflow:hidden;box-shadow:0 12px 40px rgba(26,92,158,.10);border:1px solid var(--line)}
+.article-masthead::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(rgba(26,92,158,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(26,92,158,.025) 1px,transparent 1px);background-size:20px 20px;pointer-events:none;z-index:0}
+.article-masthead .am-masthead-header{background:linear-gradient(135deg,var(--blue) 0%,#1e6db5 40%,var(--blue2) 100%);color:#fff;padding:28px 32px 24px;position:relative;z-index:1}
+.article-masthead .am-masthead-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange),var(--gold))}
+.article-masthead .am-masthead-header::before{content:'';position:absolute;top:8px;left:8px;width:12px;height:12px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);opacity:.6}
+.article-masthead .am-flag{display:inline-block;font-size:10px;letter-spacing:4px;color:rgba(255,255,255,.7);font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.article-masthead .am-issue-num{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.6);font-weight:700;margin-bottom:10px}
+.article-masthead h1{font-size:36px;font-weight:900;letter-spacing:2px;margin:8px 0 4px;font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff;line-height:1.3}
+.article-masthead h1 .am-title-pioneer{color:var(--gold)}
+.article-masthead h1 .am-title-info{color:#fff;font-weight:700}
+.article-masthead .am-subtitle{font-size:13px;color:rgba(255,255,255,.65);letter-spacing:2px;margin-top:6px}
+.article-masthead .am-masthead-body{background:var(--white);padding:24px 32px 20px;position:relative;z-index:1}
+.article-masthead .am-meta{display:flex;justify-content:center;gap:24px;font-size:12px;color:var(--muted);letter-spacing:1px}
+.article-masthead .am-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px}
+.article-masthead .am-divider::before,.article-masthead .am-divider::after{content:'';width:30px;height:1px;background:var(--gold)}
+.article-masthead .am-divider .am-diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+
+@media(max-width:1024px){.hero-inner{flex-direction:column-reverse;gap:32px}.hero-cover{flex:0 0 auto;width:100%;max-width:400px}.issue-grid{grid-template-columns:repeat(2,1fr)}.mod-grid{grid-template-columns:repeat(4,1fr)}.about-row{grid-template-columns:1fr}.hero::after{display:none}}
+@media(max-width:768px){.cg{grid-template-columns:1fr}.mod-lr{flex-direction:column}.mod-right{flex:1;width:100%}}
+@media(max-width:640px){.header-nav{display:none}.hero-content h2{font-size:26px}.issue-grid{grid-template-columns:1fr}.mod-grid{grid-template-columns:repeat(2,1fr)}.stats-bar{flex-wrap:wrap}.stat-box{flex:1 1 50%;border-bottom:1px solid var(--line)}.footer-inner{flex-direction:column;gap:16px;text-align:center}.footer-info{text-align:center}.article-masthead h1{font-size:26px}}
+.cover-slogan{font-size:12px;font-weight:600;letter-spacing:4px;color:rgba(255,255,255,.65);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15)}
+.logo-slogan{display:block;font-size:10px;font-weight:500;letter-spacing:3px;color:#7f8c8d;margin-top:2px}
+/* 文章页 Hero Banner */
+.article-hero{background:linear-gradient(155deg,var(--blue-dark) 0%,var(--blue) 40%,#1e3799 100%);color:#fff;padding:56px 0 48px;position:relative;overflow:hidden}
+.article-hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='rgba(255,255,255,.04)' stroke-width='1'%3E%3Crect x='0' y='0' width='80' height='80'/%3E%3Cline x1='40' y1='0' x2='40' y2='80'/%3E%3Cline x1='0' y1='40' x2='80' y2='40'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.article-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--gold)}
+.article-hero .ah-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;gap:40px;align-items:center;position:relative;z-index:1}
+.article-hero .ah-badge{flex-shrink:0;width:100px;height:100px;border:2px solid rgba(255,255,255,.2);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.article-hero .ah-badge .ah-num{font-size:28px;font-weight:900;line-height:1}
+.article-hero .ah-badge .ah-suffix{font-size:10px;letter-spacing:2px;opacity:.6}
+.article-hero .ah-info{flex:1}
+.article-hero .ah-info .ah-flag{font-size:10px;letter-spacing:4px;text-transform:uppercase;opacity:.55;margin-bottom:8px}
+.article-hero .ah-info h1{font-size:36px;font-weight:900;letter-spacing:3px;line-height:1.25;margin-bottom:6px}
+.article-hero .ah-info .ah-desc{font-size:14px;opacity:.7;line-height:1.6;max-width:520px;margin-bottom:14px}
+.article-hero .ah-meta{display:flex;gap:20px;font-size:12px;opacity:.55}
+.article-hero .ah-meta span{display:flex;align-items:center;gap:5px}
+@media(max-width:640px){.article-hero .ah-inner{flex-direction:column;text-align:center}.article-hero .ah-info h1{font-size:26px}}
+
+/* 模块区段标题 */
+.av-section-title{background:var(--blue);color:#fff;padding:14px 52px;margin:0 -24px 12px}
+.av-section-title h2{font-size:18px;font-weight:800;letter-spacing:-.3px;max-width:1200px;margin:0 auto}
+
+/* 编辑专题区 */
+.editorial{background:transparent;padding:48px 0 0;position:relative}
+.editorial::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.ed-logo{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:28px;height:28px;background:var(--gold);border-radius:50%;z-index:2}
+.ed-logo::after{content:'🏗️';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;line-height:1}
+.editorial-inner{max-width:1200px;margin:0 auto;padding:0 48px;display:flex;gap:48px}
+.editorial-main{flex:1.8;min-width:0;font-family:'STKaiti','华文楷体','KaiTi',serif}
+.editorial-main .ed-tag{display:inline-block;font-size:11px;font-weight:700;color:#b02a26;border:1px solid #b02a26;padding:3px 16px;letter-spacing:4px;margin-bottom:18px}
+.editorial-main h2{font-size:30px;font-weight:900;line-height:1.35;color:#1a1a1a;margin-bottom:20px;letter-spacing:-.3px}
+.editorial-main .ed-quote{background:#fef9e7;border-left:4px solid #c9942c;padding:14px 20px;font-size:14px;color:#856e1a;line-height:1.8;margin-bottom:22px;font-weight:600}
+.editorial-main .ed-h3{font-size:22px;font-weight:900;color:#1a1a1a;margin:28px 0 14px;padding-left:14px;border-left:5px solid #b02a26;letter-spacing:1px;line-height:1.4}
+.editorial-main .ed-h3 span{color:#b02a26;font-weight:900;margin-right:8px;font-size:20px}
+.editorial-main .ed-lead{font-size:15px;color:#444;line-height:2;margin-bottom:12px}
+.editorial-main .ed-hl{color:#b02a26;font-weight:800}
+.editorial-main .ed-feature{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px;padding:0}
+.editorial-main .ed-feature .chip{font-size:12px;background:transparent;border:1px dashed #b02a26;color:#b02a26;padding:2px 10px;border-radius:0;letter-spacing:1px}
+.editorial-main .ed-list{list-style:none;padding:0;margin:14px 0 18px}
+.editorial-main .ed-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(176,42,38,.25);font-size:14px;line-height:1.8}
+.editorial-main .ed-list li:last-child{border-bottom:none}
+.editorial-main .ed-list .ed-tag-sm{display:inline-block;color:#856e1a;font-style:italic;font-size:13px;flex:1;min-width:160px}
+.editorial-main .ed-list .ed-stat{font-size:12px;color:#b02a26;font-weight:700;background:rgba(176,42,38,.06);padding:2px 8px;border-radius:2px;letter-spacing:.5px}
+.editorial-main .ed-body{font-size:15px;color:#444;line-height:2}
+.editorial-main .ed-body .ed-red{color:#b02a26;font-weight:800}
+.editorial-main .ed-body .ed-dropcap{float:left;font-size:60px;font-weight:900;color:#b02a26;line-height:.9;margin-right:12px;margin-top:2px;font-family:'Helvetica Neue',Arial,sans-serif}
+.editorial-side{flex:1;min-width:260px;font-family:'STKaiti','华文楷体','KaiTi',serif}
+.editorial-side h3{font-size:18px;font-weight:800;color:#b02a26;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid #ddd;letter-spacing:2px}
+.editorial-side .ed-item{margin-bottom:18px;padding-left:24px;position:relative;line-height:1.5}
+.editorial-side .ed-item::before{content:attr(data-num);position:absolute;left:0;top:0;font-size:15px;font-weight:900;color:#b02a26}
+.editorial-side .ed-item h4{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+.editorial-side .ed-item p{font-size:11px;color:#999;line-height:1.5}
+.ed-gallery{margin-top:24px}
+.ed-gallery h3{font-size:18px!important;font-weight:800!important;color:#b02a26!important;margin-bottom:12px!important;padding-bottom:10px!important;border-bottom:1px solid #ddd!important;letter-spacing:2px!important}
+.ed-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ed-gallery-grid img{width:100%;height:90px;object-fit:cover;border-radius:4px;cursor:pointer;transition:all .2s}
+.ed-gallery-grid img:hover{transform:scale(1.05);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+/* 图片灯箱 */
+.lightbox{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.9);z-index:9999;cursor:pointer;align-items:center;justify-content:center}
+.lightbox.show{display:flex}
+.lightbox img{max-width:90vw;max-height:90vh;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+@media(max-width:768px){.editorial-inner{flex-direction:column}.editorial-side{min-width:0}}
+
+/* ===== 模块卡片：错落造型版 ===== */
+.modules-showcase{max-width:1200px;margin:0 auto;padding:0 28px 48px;display:flex;flex-direction:column;gap:32px;position:relative}
+.modules-showcase::before{content:'';position:absolute;top:80px;bottom:80px;left:50%;width:2px;background:repeating-linear-gradient(180deg,var(--line) 0,var(--line) 8px,transparent 8px,transparent 16px);opacity:.4;z-index:0}
+.modules-showcase::after{content:'AI';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:140px;font-weight:900;color:rgba(26,92,158,.025);letter-spacing:-8px;pointer-events:none;z-index:0;user-select:none}
+
+.module-website-card{background:#fffdf6;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.06);overflow:visible;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;z-index:1;width:calc(60% - 30px);border:none;font-family:'Kaiti SC','STKaiti','华文楷体','KaiTi',cursive}
+.module-website-card>.mwc-header,.module-website-card>.mwc-body,.module-website-card>.mwc-footer{overflow:hidden;position:relative;z-index:1}
+.module-website-card>.mwc-header::before,.module-website-card>.mwc-body::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,transparent 0,transparent 27px,rgba(0,0,0,.045) 27px,rgba(0,0,0,.045) 28px);pointer-events:none}
+.module-website-card:nth-child(even){align-self:flex-end;margin-left:auto}
+.module-website-card:nth-child(odd){align-self:flex-start;margin-right:auto}
+.module-website-card:nth-child(1){transform:rotate(-1.2deg)}
+.module-website-card:nth-child(2){transform:rotate(1deg)}
+.module-website-card:nth-child(3){transform:rotate(-0.8deg)}
+.module-website-card:nth-child(4){transform:rotate(1.1deg)}
+.module-website-card:nth-child(5){transform:rotate(-0.9deg)}
+.module-website-card:nth-child(6){transform:rotate(0.7deg)}
+.module-website-card:nth-child(7){transform:rotate(-0.6deg)}
+.module-website-card:hover{transform:rotate(0) translateY(-4px) scale(1.012);box-shadow:0 4px 10px rgba(0,0,0,.10),0 18px 36px rgba(0,0,0,.12);z-index:5}
+
+/* 侧边标语：绝对定位浮在卡片外，0侵入卡片本身布局 */
+.ms-aside{position:absolute;top:50%;width:280px;z-index:3;pointer-events:none;animation:asideFloat 6s ease-in-out infinite;transform:translateY(-50%)}
+.module-website-card:nth-child(odd) .ms-aside{left:calc(100% + 30px);right:auto}
+.module-website-card:nth-child(even) .ms-aside{right:calc(100% + 30px);left:auto}
+.module-website-card:nth-child(1) .ms-aside{animation-delay:0s}
+.module-website-card:nth-child(2) .ms-aside{animation-delay:.7s}
+.module-website-card:nth-child(3) .ms-aside{animation-delay:1.4s}
+.module-website-card:nth-child(4) .ms-aside{animation-delay:2.1s}
+.module-website-card:nth-child(5) .ms-aside{animation-delay:2.8s}
+.module-website-card:nth-child(6) .ms-aside{animation-delay:3.5s}
+.module-website-card:nth-child(7) .ms-aside{animation-delay:4.2s}
+@keyframes asideFloat{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 10px))}}
+.module-website-card:hover .ms-aside{animation-play-state:paused}
+
+.ms-aside .aside-quote{position:relative;display:block;pointer-events:auto;padding:4px}
+.ms-aside .aside-quote::before{content:'\201C';position:absolute;top:-36px;left:-4px;font-size:80px;font-weight:900;color:var(--ms-accent);opacity:.18;font-family:Georgia,serif;line-height:1;pointer-events:none}
+.ms-aside.even .aside-quote::before{left:auto;right:-4px}
+.ms-aside .aq-title{font-size:18px;font-weight:700;line-height:1.4;color:var(--ms-accent-dark);letter-spacing:1px;margin-bottom:8px;position:relative;font-family:'Kaiti SC','STKaiti',cursive}
+.ms-aside .aq-title::after{content:'';display:block;width:30px;height:2px;background:var(--ms-accent);margin-top:6px;border-radius:0}
+.ms-aside.even .aq-title::after{margin-left:auto}
+.ms-aside .aq-desc{font-size:12px;line-height:1.7;color:#5a4d3a;font-weight:400;font-family:'Kaiti SC','STKaiti',cursive}
+.ms-aside .aq-stat{display:inline-flex;align-items:baseline;gap:4px;margin-top:10px;padding:6px 12px;background:transparent;border:1px dashed var(--ms-accent);border-radius:0;position:relative;overflow:hidden;box-shadow:none}
+.ms-aside .aq-stat::before{display:none}
+.ms-aside .aq-stat .stat-num{font-size:22px;font-weight:900;color:var(--ms-accent-dark);line-height:1;font-family:'Helvetica Neue',Arial,sans-serif;letter-spacing:-1px}
+.ms-aside .aq-stat .stat-unit{font-size:11px;color:var(--ms-accent-dark);font-weight:700}
+.ms-aside .aq-stat .stat-label{font-size:11px;color:#5a4d3a;margin-left:4px;letter-spacing:.5px;font-weight:400;font-family:'Kaiti SC','STKaiti',cursive}
+
+.module-website-card:nth-child(odd) .ms-aside,.module-website-card:nth-child(odd) .ms-aside *{text-align:left}
+.module-website-card:nth-child(even) .ms-aside,.module-website-card:nth-child(even) .ms-aside *{text-align:right}
+
+@media(max-width:1024px){.modules-showcase::before,.modules-showcase::after{display:none}.module-website-card,.module-website-card:nth-child(even),.module-website-card:nth-child(odd){width:100%;align-self:stretch;margin:0;transform:none !important;overflow:hidden}.ms-aside{position:static !important;width:auto !important;margin:0 0 16px;transform:none !important;animation:none;padding:0;text-align:left !important;order:99}.ms-aside,.ms-aside *{text-align:left !important}.ms-aside.even .aq-title::after{margin:8px 0 0}.ms-aside .aside-quote{max-width:100%}.ms-aside .aside-quote::before{font-size:60px;top:-26px;left:0}.ms-aside.even .aside-quote::before{left:0;right:auto}}
+@media(max-width:640px){.mwc-header{flex-wrap:wrap;padding:18px 20px 14px;gap:14px}.mwc-header .mwc-status{margin-top:4px}.mwc-body{padding:0 20px 14px}.mwc-footer{padding:14px 20px 18px;flex-direction:column;gap:14px;align-items:stretch}.mwc-footer .mwc-imgs{justify-content:center;flex-wrap:wrap}.mwc-footer .btn-mwc{justify-content:center}}
+
+.module-website-card.c1{--mwc-accent:#1976d2;--mwc-accent2:#42a5f5;--mwc-accent-light:#e3f2fd;--mwc-accent-dark:#0d47a1;--mwc-bg:linear-gradient(135deg,#e3f2fd 0%,#bbdefb 100%)}
+.module-website-card.c2{--mwc-accent:#6c5ce7;--mwc-accent2:#a29bfe;--mwc-accent-light:#ede7f6;--mwc-accent-dark:#4527a0;--mwc-bg:linear-gradient(135deg,#ede7f6 0%,#d1c4e9 100%)}
+.module-website-card.c3{--mwc-accent:#00897b;--mwc-accent2:#26a69a;--mwc-accent-light:#e0f2f1;--mwc-accent-dark:#004d40;--mwc-bg:linear-gradient(135deg,#e0f2f1 0%,#b2dfdb 100%)}
+.module-website-card.c4{--mwc-accent:#e64a19;--mwc-accent2:#ff7043;--mwc-accent-light:#fbe9e7;--mwc-accent-dark:#bf360c;--mwc-bg:linear-gradient(135deg,#fbe9e7 0%,#ffccbc 100%)}
+.module-website-card.c5{--mwc-accent:#00838f;--mwc-accent2:#00acc1;--mwc-accent-light:#e0f7fa;--mwc-accent-dark:#006064;--mwc-bg:linear-gradient(135deg,#e0f7fa 0%,#b2ebf2 100%)}
+.module-website-card.c6{--mwc-accent:#c62828;--mwc-accent2:#ef5350;--mwc-accent-light:#fce4ec;--mwc-accent-dark:#8e0000;--mwc-bg:linear-gradient(135deg,#fce4ec 0%,#f8bbd0 100%)}
+.module-website-card.c7{--mwc-accent:#37474f;--mwc-accent2:#78909c;--mwc-accent-light:#e8eaf6;--mwc-accent-dark:#1c313a;--mwc-bg:linear-gradient(135deg,#e8eaf6 0%,#c5cae9 100%)}
+
+.module-website-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,243,205,.25) 0%,rgba(255,243,205,0) 60%);pointer-events:none}
+.module-website-card::after{display:none}
+
+/* 钉子效果：钉在卡片较高一侧的角上 */
+.module-website-card>.mwc-pin{position:absolute;top:-14px;width:28px;height:28px;z-index:6;pointer-events:none;display:flex;align-items:flex-start;justify-content:center}
+.module-website-card>.mwc-pin::before{content:'';position:absolute;top:0;left:50%;width:24px;height:24px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 32% 28%,#ffffff 0%,#e8ecf0 12%,#b8c0c8 30%,#6f7a87 60%,#3d4651 85%,#222831 100%);box-shadow:0 4px 7px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.3),inset 0 -2px 3px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.55)}
+.module-website-card>.mwc-pin::after{content:'';position:absolute;top:7px;left:50%;width:8px;height:8px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 40% 35%,#5a6470,#1f262e 70%,#0c1015);box-shadow:inset 0 1px 2px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.module-website-card>.mwc-pin .pin-tip{position:absolute;top:18px;left:50%;width:4px;height:14px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.45) 50%,rgba(0,0,0,.15) 100%);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);filter:blur(.4px)}
+.module-website-card>.mwc-pin .pin-highlight{position:absolute;top:3px;left:50%;width:9px;height:5px;border-radius:50%;transform:translateX(calc(-50% - 4px));background:radial-gradient(ellipse at center,rgba(255,255,255,.9) 0%,rgba(255,255,255,.4) 50%,rgba(255,255,255,0) 100%);pointer-events:none}
+.module-website-card:nth-child(odd)>.mwc-pin{right:32px}
+.module-website-card:nth-child(even)>.mwc-pin{left:32px}
+.module-website-card:hover>.mwc-pin{transform:scale(1.08) rotate(-6deg);transition:transform .3s}
+
+.mwc-header{display:flex;align-items:flex-start;gap:10px;padding:22px 26px 14px;position:relative;z-index:1}
+.mwc-header .mwc-icon{display:none}
+.mwc-header .mwc-info{flex:1;min-width:0;padding-top:2px}
+.mwc-header .mwc-info h3{font-size:19px;font-weight:700;margin-bottom:6px;display:flex;align-items:baseline;gap:10px;color:#3a3024;letter-spacing:1px;line-height:1.3}
+.mwc-header .mwc-info h3 .mwc-num{font-size:13px;font-weight:700;color:var(--mwc-accent-dark);font-family:'Helvetica Neue',Arial,sans-serif;letter-spacing:0;opacity:.7}
+.mwc-header .mwc-info .mwc-tagline{font-size:14px;color:#5a4d3a;line-height:1.7;margin:0;letter-spacing:.5px}
+.mwc-header .mwc-status{flex-shrink:0;font-size:10px;font-weight:700;padding:2px 8px;border-radius:2px;letter-spacing:1px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;color:var(--mwc-accent-dark);border:1px solid var(--mwc-accent);background:transparent;font-family:'Helvetica Neue',Arial,sans-serif;align-self:flex-start}
+.mwc-status.live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--mwc-accent-dark)}
+
+.mwc-body{padding:0 26px 14px;position:relative;z-index:1}
+.mwc-section{margin-bottom:10px;padding:0 0 8px 16px;position:relative;background:none;border:none}
+.mwc-section::before{content:'';position:absolute;left:0;top:4px;bottom:8px;width:2px;background:var(--mwc-accent);opacity:.6}
+.mwc-section .ms-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.mwc-section .ms-icon{display:none}
+.mwc-section .ms-label{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--mwc-accent-dark);font-family:'Helvetica Neue',Arial,sans-serif}
+.mwc-section .ms-text{font-size:14px;line-height:1.85;color:#3a3024;padding-left:0;letter-spacing:.5px}
+.mwc-section .ms-text strong{font-weight:700;color:#1a1410}
+.mwc-section .ms-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;padding-left:0}
+.mwc-section .ms-chips .chip{font-size:11px;font-weight:400;padding:1px 8px;background:transparent;border:1px dashed var(--mwc-accent);color:var(--mwc-accent-dark);border-radius:0;font-family:'Kaiti SC','STKaiti',cursive;letter-spacing:1px}
+
+.mwc-pain{color:#3a3024}
+.mwc-pain::before{background:#c62828;opacity:.7}
+
+.mwc-cap::before{opacity:.7}
+
+.mwc-footer{padding:10px 26px 18px;display:flex;justify-content:flex-end;align-items:center;gap:8px;background:none;border-top:none;position:relative;z-index:1}
+.mwc-footer::before{display:none}
+.mwc-footer .mwc-imgs{display:none}
+.mwc-footer .btn-mwc{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;background:transparent;color:var(--mwc-accent-dark);border-radius:2px;font-size:11px;font-weight:400;border:1px solid var(--mwc-accent);cursor:pointer;transition:all .25s;letter-spacing:1px;font-family:'Kaiti SC','STKaiti',cursive}
+.mwc-footer .btn-mwc::before{display:none}
+.mwc-footer .btn-mwc:hover{background:var(--mwc-accent-light);transform:none;box-shadow:none}
+.mwc-footer .btn-mwc span{position:relative;z-index:1}
+
+/* 纸张做旧效果 —— 每张卡片随机不同 */
+.module-website-card.c1::after{display:block;content:'';position:absolute;top:0;right:0;width:50px;height:50px;background:linear-gradient(135deg,#d0c4a8 0%,#e0d4ba 45%,rgba(0,0,0,.05) 45%,rgba(0,0,0,.05) 50%,#f0e2c5 50%,#f5e8cd 100%);clip-path:polygon(100% 0,0 0,100% 100%);z-index:2;pointer-events:none}
+.module-website-card.c2::after{display:block;content:'';position:absolute;top:0;bottom:0;right:-2px;width:12px;background:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.02) 30%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.02) 70%,transparent 100%);z-index:2;pointer-events:none;-webkit-mask-image:repeating-linear-gradient(180deg,#000 0,#000 4px,transparent 4px,transparent 8px,#000 8px,#000 13px,transparent 13px,transparent 17px,#000 17px,#000 22px,transparent 22px,transparent 26px,#000 26px,#000 29px,transparent 29px,transparent 34px,#000 34px,#000 36px,transparent 36px,transparent 40px);mask-image:repeating-linear-gradient(180deg,#000 0,#000 4px,transparent 4px,transparent 8px,#000 8px,#000 13px,transparent 13px,transparent 17px,#000 17px,#000 22px,transparent 22px,transparent 26px,#000 26px,#000 29px,transparent 29px,transparent 34px,#000 34px,#000 36px,transparent 36px,transparent 40px)}
+.module-website-card.c3::after{display:block;content:'';position:absolute;bottom:16%;right:14%;width:68px;height:52px;background:radial-gradient(ellipse at 45% 40%,rgba(168,132,72,.1) 0%,rgba(168,132,72,.05) 28%,rgba(168,132,72,.02) 55%,transparent 72%);border-radius:50%;z-index:2;pointer-events:none;transform:rotate(-6deg)}
+.module-website-card.c4::after{display:block;content:'';position:absolute;bottom:-3px;right:-3px;width:55px;height:55px;background:linear-gradient(135deg,transparent 0%,transparent 42%,rgba(0,0,0,.04) 42%,rgba(0,0,0,.1) 68%,rgba(0,0,0,.14) 100%);clip-path:polygon(100% 0,100% 100%,0 100%);z-index:2;pointer-events:none}
+.module-website-card.c5::after{display:block;content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");z-index:2;pointer-events:none;opacity:.5}
+.module-website-card.c6::after{display:block;content:'';position:absolute;top:10%;left:16%;bottom:10%;width:2px;background:linear-gradient(180deg,transparent 0%,rgba(155,140,115,.12) 12%,rgba(155,140,115,.22) 35%,rgba(155,140,115,.28) 55%,rgba(155,140,115,.18) 75%,rgba(155,140,115,.06) 90%,transparent 100%);z-index:2;pointer-events:none;border-radius:1px}
+.module-website-card.c7::after{display:block;content:'';position:absolute;left:0;right:0;bottom:-5px;height:12px;background:repeating-linear-gradient(90deg,transparent 0,transparent 7px,rgba(190,180,160,.18) 7px,rgba(190,180,160,.18) 9px,transparent 9px,transparent 18px,rgba(190,180,160,.12) 18px,rgba(190,180,160,.12) 19px,transparent 19px,transparent 24px,rgba(190,180,160,.22) 24px,rgba(190,180,160,.22) 26px,transparent 26px,transparent 35px);z-index:2;pointer-events:none}
+
+@media(max-width:1024px){.modules-showcase::before,.modules-showcase::after{display:none}.module-website-card,.module-website-card:nth-child(even),.module-website-card:nth-child(odd){width:100%;align-self:stretch;margin:0;transform:none !important}}
+@media(max-width:640px){.mwc-header{flex-wrap:wrap;padding:18px 20px 14px;gap:14px}.mwc-header .mwc-status{margin-top:4px}.mwc-body{padding:0 20px 14px}.mwc-footer{padding:14px 20px 18px;flex-direction:column;gap:14px;align-items:stretch}.mwc-footer .mwc-imgs{justify-content:center;flex-wrap:wrap}.mwc-footer .btn-mwc{justify-content:center}}
+.av-footer{background:var(--blue);color:#fff;padding:40px 0}
+.av-footer .footer-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center}
+.av-footer .footer-logo{font-size:18px;font-weight:800;letter-spacing:2px}
+.av-footer .footer-info{font-size:12px;opacity:.7;text-align:right;line-height:1.8}
+#articleView{background:linear-gradient(180deg,#f5efe1 0%,#ede4d0 50%,#e8dec5 100%);min-height:100vh;padding-bottom:24px;position:relative;z-index:0}
+</style>
+</head>
+<body>
+<div class="top-bar">四公司内部期刊 · 信息化改革工作组主办 · 每月末发布 · 创刊于2026年6月</div>
+<header class="header">
+<div class="header-inner">
+<a href="#" class="logo"><div class="logo-icon">锋</div><h1>信息化改革<span>先锋号</span></h1><span class="logo-slogan">归零重启 · 自我革命 · 不忘初心</span></a>
+<ul class="header-nav">
+<li><a href="#" class="active">最新一期</a></li>
+<li><a href="#archive">往期回顾</a></li>
+<li><a href="#modules">AI产品矩阵</a></li>
+<li><a href="#about">关于本刊</a></li>
+</ul>
+<button class="btn-sub">订阅本刊</button>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+<div class="hero-cover">
+<div class="cover-header">
+<div class="ch-badge">ISSUE 001 · 创刊号</div>
+<div class="ch-title">以信息化改革，筑就智慧未来！</div>
+</div>
+<div class="cover-body">
+<div class="cb-item"><div class="cb-dot c1"></div>钢结构型材套料AI智算系统</div>
+<div class="cb-item"><div class="cb-dot c2"></div>会议室字号计算器</div>
+<div class="cb-item"><div class="cb-dot c3"></div>经开助手</div>
+<div class="cb-item"><div class="cb-dot c4"></div>项目时间胶囊</div>
+<div class="cb-item"><div class="cb-dot c5"></div>知识库助手</div>
+<div class="cb-item"><div class="cb-dot c6"></div>智能报销助手</div>
+<div class="cb-item"><div class="cb-dot c7"></div>自动会议纪要</div>
+</div>
+<div class="cover-footer"><span>2026.06.10</span><span>每期一策 · 每策一用</span></div>
+</div>
+<div class="hero-content">
+<div class="issue-label">📰 最新一期 · 创刊号</div>
+<h2>七大AI模块齐发<br>四公司迈入智能建造新时代</h2>
+<p class="lead">从钢结构智能套料到会议纪要自动生成，从经营决策辅助到项目全周期管理——七个AI产品，全部源于一线工地真实痛点，由四公司信息化改革工作组自主研发。</p>
+<div class="hero-cta-row">
+<a href="#" onclick="showArticle();return false" class="btn-read">📖 阅读本期</a>
+<a href="#archive" class="btn-out">📚 往期回顾</a>
+</div>
+</div>
+</div>
+<div class="stats-bar">
+<div class="stat-box"><div class="sb-num">7</div><div class="sb-label">AI产品已上线</div></div>
+<div class="stat-box"><div class="sb-num">5</div><div class="sb-label">核心业务场景</div></div>
+<div class="stat-box"><div class="sb-num">93%</div><div class="sb-label">套料利用率</div></div>
+<div class="stat-box"><div class="sb-num">5min</div><div class="sb-label">纪要生成时间</div></div>
+</div>
+</section>
+
+<div class="sec-head" id="archive"><h3>往期回顾</h3><a href="#" class="sec-link">查看全部 →</a></div>
+<div class="issue-grid">
+<div class="issue-card" onclick="showArticle()">
+<div class="ic-top c1"></div>
+<div class="ic-body"><div class="ic-num">ISSUE 001</div><div class="ic-title">创刊号：七大AI模块齐发</div><div class="ic-desc">钢结构套料 · 会议室字号 · 经开助手 · 时间胶囊 · 知识库 · 智能报销 · 会议纪要</div></div>
+<div class="ic-foot"><span>2026.06.10</span><span class="ic-status live">已发布</span></div>
+</div>
+<div class="issue-card">
+<div class="ic-top c2"></div>
+<div class="ic-body"><div class="ic-num">ISSUE 002</div><div class="ic-title">钢结构型材套料AI智算系统深度拆解</div><div class="ic-desc">AI如何将型材利用率从85%提升至93%+，含实测数据与经济效益分析</div></div>
+<div class="ic-foot"><span>2026.06.17</span><span class="ic-status upcoming">即将发布</span></div>
+</div>
+<div class="issue-card">
+<div class="ic-top c3"></div>
+<div class="ic-body"><div class="ic-num">ISSUE 003</div><div class="ic-title">经开助手：让AI帮你做经营决策</div><div class="ic-desc">业绩匹配、信息提炼、背景调研——经营开发的"第二大脑"</div></div>
+<div class="ic-foot"><span>2026.06.24</span><span class="ic-status upcoming">即将发布</span></div>
+</div>
+<div class="issue-card">
+<div class="ic-top c4"></div>
+<div class="ic-body"><div class="ic-num">ISSUE 004</div><div class="ic-title">项目时间胶囊：工地的黑匣子</div><div class="ic-desc">任务工作台、施工台账、轨道追踪——一个系统管好项目全周期</div></div>
+<div class="ic-foot"><span>2026.07.01</span><span class="ic-status upcoming">即将发布</span></div>
+</div>
+</div>
+
+<section class="modules-section" id="modules">
+<div class="modules-inner">
+<div class="sec-label">AI Product Matrix</div>
+<h3>七大AI产品矩阵</h3>
+<div class="mod-grid">
+<div class="mod-item"><div class="mi-icon">🧮</div><div class="mi-name">钢结构套料AI智算</div><div class="mi-tag">🔬 实测中</div></div>
+<div class="mod-item"><div class="mi-icon">🔤</div><div class="mi-name">会议室字号计算器</div><div class="mi-tag">✅ 已上线</div></div>
+<div class="mod-item"><div class="mi-icon">💼</div><div class="mi-name">经开助手</div><div class="mi-tag">🔬 内测中</div></div>
+<div class="mod-item"><div class="mi-icon">⏳</div><div class="mi-name">项目时间胶囊</div><div class="mi-tag">🔬 开发中</div></div>
+<div class="mod-item"><div class="mi-icon">📚</div><div class="mi-name">知识库助手</div><div class="mi-tag">🔬 开发中</div></div>
+<div class="mod-item"><div class="mi-icon">🧾</div><div class="mi-name">智能报销助手</div><div class="mi-tag">🔬 开发中</div></div>
+<div class="mod-item"><div class="mi-icon">🎙️</div><div class="mi-name">自动会议纪要</div><div class="mi-tag">✅ 已上线</div></div>
+</div>
+</div>
+</section>
+
+<div class="about-row" id="about">
+<div class="about-card"><h4>📰 关于本刊</h4><p>《信息化改革先锋号》是四公司信息化改革工作组主办的<strong>内部连续性期刊</strong>，创刊于2026年6月。定位为"做建筑人看得懂、用得上的AI期刊"——不讲大词、不画大饼，每期让读者带走一个能落地的工具、一个可参考的案例、一条有用的政策信息。</p></div>
+<div class="about-card ac2"><h4>📮 投稿与合作</h4><p>欢迎各项目部、各部门同事投稿。内容包括AI产品使用心得、改革建议、政策解读、工具推荐、案例分享。请发送至<strong>信息化改革工作组</strong>，或放入共享目录「素材」文件夹。</p></div>
+</div>
+
+<footer class="footer">
+<div class="footer-inner"><div class="footer-logo">🏗️ 信息化改革先锋号</div><div class="footer-info">© 2026 四公司信息化改革工作组<br>做建筑人看得懂、用得上的AI期刊 · 每月末发布</div></div>
+</footer>
+
+<!-- ==== 阅读本期 ARTICLE VIEW ==== -->
+<div id="articleView" style="display:none">
+<div style="max-width:1200px;margin:0 auto;padding:24px">
+
+<header class="article-hero">
+  <div class="ah-inner">
+    <div class="ah-badge"><div class="ah-num">001</div><div class="ah-suffix">创刊号</div></div>
+    <div class="ah-info">
+      <div class="ah-flag">●  Digital Transformation Pioneer  ●</div>
+      <h1>以信息化改革，筑就智慧未来！</h1>
+      <div class="ah-desc">首批自主研发的七大AI应用模块全面上线内测，覆盖钢结构智能生产、经营管理、项目管理、知识管理、行政办公五大场景。</div>
+      <div class="ah-meta">
+        <span>📅 2026年6月10日</span>
+        <span>🏷️ 第001期 · 创刊号</span>
+        <span>✍️ 信息化改革工作组</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+</div>
+
+<section class="editorial">
+  <div class="editorial-inner">
+    <div class="editorial-main">
+      <div class="ed-tag">深度专题</div>
+      <div class="ed-body">
+        <span class="ed-dropcap">2</span>026 年的春天，当信息化改革的浪潮席卷各行各业时，四公司的一群"不信邪"的人开始做一件事——把信息化改革真正带到工地上。
+        <br><br>不是 PPT 上的概念，不是汇报里的口号，而是从钢结构车间的一根型材开始，从会议室里一张看不清的 PPT 开始，从经营人员桌上堆成山的业绩资料开始——他们决定，一个一个痛点解决，一个一个工具打磨。
+        <br><br>每一行代码、每一个工具，<strong class="ed-red">都先回到工地上去验证</strong>。行得通，留下；行不通，重来。
+
+        <h3 class="ed-h3"><span>一、</span>四公司项目时间胶囊系统：给工地装上"黑匣子"</h3>
+        <p class="ed-lead">让每一个项目，<span class="ed-hl">从开工到竣工，全程有迹可循</span>。<strong class="ed-red">项目时间胶囊</strong>，是公司信息化建设的<strong class="ed-red">系统平台</strong>——以工程推进为主线，把全周期履约管理装进一颗"时间胶囊"，让进度<span class="ed-hl">看得见、管得住</span>。</p>
+        <p class="ed-lead"><strong class="ed-red">它能做到三件事：</strong><span class="ed-hl">四库标准体系</span>统一业务语言，<span class="ed-hl">"编—执—改—检"</span>闭环管住履约，<span class="ed-hl">大商务系统联动</span>打通七大业务板块——进度预警前置、风险节点同步集团，让"经验驱动"彻底升级为<span class="ed-hl">"数据驱动"</span>。</p>
+        <p class="ed-lead"><strong class="ed-red">它为公司换来什么：</strong>人工工时更少、无效会议更少、业务返工更少、重复性工作更少、跨部门磨合更少——三级工作台让任务自动闭环，后台取数替代人工报送。一句话：<span class="ed-hl">把工地搬上系统，把管理搬进数据</span>。</p>
+        <div class="ed-feature"><span class="chip">四库标准体系</span><span class="chip">编执改检闭环</span><span class="chip">进度预警</span><span class="chip">三级工作台</span><span class="chip">大商务联动</span></div>
+
+        <h3 class="ed-h3"><span>二、</span>四公司大智若云AI平台：所有 AI 工具的合集</h3>
+        <p class="ed-lead">如果说"项目时间胶囊"是<span class="ed-hl">系统层</span>的答卷，那么<strong class="ed-red">四公司大智若云AI平台</strong>，就是<span class="ed-hl">AI 层</span>的答卷。它不是某一个工具的名字，而是我们今天<strong class="ed-red">所有 AI 作品的合集</strong>——一个痛点一个工具，从车间到会议室、从经营一线到机关后台，把信息化改革真正带到工地。</p>
+
+        <p class="ed-lead"><strong class="ed-red">一套平台，六种能力。</strong>在<span class="ed-hl">钢结构车间</span>，AI 套料让每一根型材都算出最优切法，损耗率压到 1.5% 以内，3—5 年预计节支约 1200 万元；在<span class="ed-hl">汇报现场</span>，会议室字号计算器 3 秒给出 PPT 字号推荐，后排不再"猜"字；在<span class="ed-hl">经营台席</span>，经开助手把业绩匹配、信息提炼、背景调研、经营看板一键串起，标书响应提速 5 倍；在<span class="ed-hl">报销柜台</span>，智能报销助手覆盖 28 种报销场景，整理时间从 1—2 小时压到 15—25 分钟；在<span class="ed-hl">会议室</span>，会议纪要生成助手自动识别 、一键输出，数据本地化不出域；在<span class="ed-hl">企业知识库</span>，知识库助手把制度、业务、手册、常见问题装进 AI，让新人不再重复踩坑。</p>
+
+        <p class="ed-lead"><strong class="ed-red">六种能力，同一个目标：让四公司的每一个人，都能把重复劳动交给 AI，把时间留给思考与创造。</strong>这六件作品，是大智若云AI平台目前的全部家底；未来，还将继续围绕一线工地真实痛点，把这个合集继续做厚、做实——让 AI 真正成为每一位员工的<strong class="ed-red">日常搭档</strong>。</p>
+        <div class="ed-feature"><span class="chip">钢结构型材套料</span><span class="chip">会议室字号计算器</span><span class="chip">经开助手</span><span class="chip">智能报销助手</span><span class="chip">会议纪要生成助手</span><span class="chip">知识库助手</span></div>
+      </div>
+    </div>
+    <div class="editorial-side">
+      <h3>编辑视角</h3>
+      <div class="ed-item" data-num="壹">
+        <h4>为什么我们要办这本期刊？</h4>
+        <p>主编 · 信息化改革工作组</p>
+      </div>
+      <div class="ed-item" data-num="贰">
+        <h4>七个模块，谁是最难的？</h4>
+        <p>技术口 · 研发负责人</p>
+      </div>
+      <div class="ed-item" data-num="叁">
+        <h4>AI 时代，建筑人的"第二大脑"在哪里？</h4>
+        <p>观察 · 行业洞察</p>
+      </div>
+      <div class="ed-item" data-num="肆">
+        <h4>从 85% 到 93%：一个数据的背后</h4>
+        <p>案例 · 钢结构项目部</p>
+      </div>
+      <div class="ed-item" data-num="伍">
+        <h4>征稿启事：让一线的声音被听见</h4>
+        <p>公告 · 编辑部</p>
+      </div>
+      <div class="ed-gallery">
+        <h3>📸 研发掠影</h3>
+        <div class="ed-gallery-grid">
+          <img src="image/过程照片/微信图片_20260616145711_508_6.jpg" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
+          <img src="image/过程照片/微信图片_20260616145713_509_6.jpg" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
+          <img src="image/过程照片/微信图片_20260616145716_511_6.jpg" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
+          <img src="image/过程照片/微信图片_20260616145720_513_6.jpg" onclick="openLightbox(this.src)" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ed-logo"></div>
+</section>
+
+<div style="max-width:1200px;margin:0 auto;padding:24px">
+
+<div class="modules-showcase">
+
+<div class="module-website-card c1">
+  <div class="ms-aside even" style="--ms-accent:#e64a19;--ms-accent-light:#fbe9e7">
+    <div class="aside-quote">
+      <div class="aq-title">给工地装上<br>一个黑匣子</div>
+      <div class="aq-desc">每一个决策、每一次调整、每一个延误都有据可查、有迹可循。</div>
+      <div class="aq-stat"><span class="stat-num">100<span class="stat-unit">%</span></span><span class="stat-label">决策可追溯</span></div>
+    </div>
+  </div>
+    <div class="mwc-pin"><span class="pin-highlight"></span><span class="pin-tip"></span></div>
+  <div class="mwc-header">
+    <div class="mwc-info">
+      <h3><span class="mwc-num">1</span>项目时间胶囊</h3>
+      <div class="mwc-tagline">给每个项目装上一个"时间胶囊"——记录全周期施工节奏、任务流转与关键决策。</div>
+    </div>
+    <span class="mwc-status beta">开发中</span>
+  </div>
+  <div class="mwc-body">
+    <div class="mwc-section mwc-pain">
+      <div class="ms-head"><div class="ms-icon">🔥</div><div class="ms-label">痛点 · Pain Point</div></div>
+      <div class="ms-text">施工计划分散在 Excel、微信群、口头交代中，<strong>任务逾期无人知，计划调整无留痕</strong>。</div>
+    </div>
+    <div class="mwc-section mwc-cap">
+      <div class="ms-head"><div class="ms-icon">⚡</div><div class="ms-label">核心能力 · Core Capability</div></div>
+      <div class="ms-text">任务工作台待办处理 · 施工台账三级节点管理 · 轨道图追踪多维度看板 · <strong>风险预警提醒</strong></div>
+      <div class="ms-chips"><span class="chip">任务工作台</span><span class="chip">施工台账</span><span class="chip">轨道追踪</span><span class="chip">风险预警</span></div>
+    </div>
+  </div>
+  <div class="mwc-footer"><button class="btn-mwc" onclick="alert('📖 操作教程即将上线！')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="alert('🚀 测试接口即将开放！')"><span>🔗 测试接口</span></button></div>
+</div>
+
+<div class="module-website-card c2">
+  <div class="ms-aside even" style="--ms-accent:#6c5ce7;--ms-accent-light:#ede7f6">
+    <div class="aside-quote">
+      <div class="aq-title">让每一排<br>都看得清</div>
+      <div class="aq-desc">再大的会议室、再远的座位，PPT 字号都能精确算出来。</div>
+      <div class="aq-stat"><span class="stat-num">3<span class="stat-unit">秒</span></span><span class="stat-label">推荐字号用时</span></div>
+    </div>
+  </div>
+    <div class="mwc-pin"><span class="pin-highlight"></span><span class="pin-tip"></span></div>
+  <div class="mwc-header">
+    <div class="mwc-info">
+      <h3><span class="mwc-num">2</span>会议室字号计算器</h3>
+      <div class="mwc-tagline">输入会议室屏幕尺寸和最后一排距离，自动告诉你 PPT 字号该用多大。</div>
+    </div>
+    <span class="mwc-status live">已上线</span>
+  </div>
+  <div class="mwc-body">
+    <div class="mwc-section mwc-pain">
+      <div class="ms-head"><div class="ms-icon">🔥</div><div class="ms-label">痛点 · Pain Point</div></div>
+      <div class="ms-text">后排同事全程在"猜"屏幕上的字——<strong>这个痛点只需一个公式就能解决</strong>。</div>
+    </div>
+    <div class="mwc-section mwc-cap">
+      <div class="ms-head"><div class="ms-icon">⚡</div><div class="ms-label">核心能力 · Core Capability</div></div>
+      <div class="ms-text">输入观看距离 + 屏幕尺寸 → <strong>推荐字号范围</strong> · 支持投影仪 / LED 屏 / 电视不同屏幕类型 · 输出可直接截图发给汇报人</div>
+      <div class="ms-chips"><span class="chip">距离测算</span><span class="chip">多屏适配</span><span class="chip">一键推荐</span></div>
+    </div>
+  </div>
+  <div class="mwc-footer"><button class="btn-mwc" onclick="alert('📖 操作教程即将上线！')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="window.open('https://ciaraaa.atoms.world/','_blank')"><span>🔗 测试接口</span></button></div>
+</div>
+
+<div class="module-website-card c3">
+  <div class="ms-aside" style="--ms-accent:#00897b;--ms-accent-light:#e0f2f1">
+    <div class="aside-quote">
+      <div class="aq-title">经营人员的<br>第二大脑</div>
+      <div class="aq-desc">业绩、招标、对手情报自动整合，让你的每一次投标都快人一步。</div>
+      <div class="aq-stat"><span class="stat-num">5<span class="stat-unit">倍</span></span><span class="stat-label">标书响应提速</span></div>
+    </div>
+  </div>
+    <div class="mwc-pin"><span class="pin-highlight"></span><span class="pin-tip"></span></div>
+  <div class="mwc-header">
+    <div class="mwc-info">
+      <h3><span class="mwc-num">3</span>经开助手</h3>
+      <div class="mwc-tagline">整合企业资质、历史业绩、招标信息，用 AI 辅助经营决策。</div>
+    </div>
+    <span class="mwc-status beta">需求调研中</span>
+  </div>
+  <div class="mwc-body">
+    <div class="mwc-section mwc-pain">
+      <div class="ms-head"><div class="ms-icon">🔥</div><div class="ms-label">痛点 · Pain Point</div></div>
+      <div class="ms-text">投标时翻遍档案找类似业绩；<strong>招标文件几百页不知重点在哪</strong>；竞争对手背景调研耗时费力。</div>
+    </div>
+    <div class="mwc-section mwc-cap">
+      <div class="ms-head"><div class="ms-icon">⚡</div><div class="ms-label">核心能力 · Core Capability</div></div>
+      <div class="ms-text">业绩自动匹配 · 信息提炼摘要 · 背景调研一键生成 · <strong>经营看板一目了然</strong></div>
+      <div class="ms-chips"><span class="chip">业绩匹配</span><span class="chip">信息提炼</span><span class="chip">背景调研</span><span class="chip">经营看板</span></div>
+    </div>
+  </div>
+  <div class="mwc-footer"><button class="btn-mwc" onclick="alert('📖 操作教程即将上线！')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="alert('🚀 测试接口即将开放！')"><span>🔗 测试接口</span></button></div>
+</div>
+
+<div class="module-website-card c4">
+  <div class="ms-aside" style="--ms-accent:#1976d2;--ms-accent-light:#e3f2fd">
+    <div class="aside-quote">
+      <div class="aq-title">从经验驱动<br>到算法驱动</div>
+      <div class="aq-desc">老师傅的排料经验变成可复用算法，每根型材都算出最优切法。</div>
+      <div class="aq-stat"><span class="stat-num">93<span class="stat-unit">%</span></span><span class="stat-label">型材利用率</span></div>
+    </div>
+  </div>
+    <div class="mwc-pin"><span class="pin-highlight"></span><span class="pin-tip"></span></div>
+  <div class="mwc-header">
+    <div class="mwc-info">
+      <h3><span class="mwc-num">4</span>钢结构型材套料AI智算系统</h3>
+      <div class="mwc-tagline">输入型材规格和用料需求，AI自动计算最优切割排版方案，最大化材料利用率。</div>
+    </div>
+    <span class="mwc-status live">已上线</span>
+  </div>
+  <div class="mwc-body">
+    <div class="mwc-section mwc-pain">
+      <div class="ms-head"><div class="ms-icon">🔥</div><div class="ms-label">痛点 · Pain Point</div></div>
+      <div class="ms-text">传统人工排料依赖老师傅经验，<strong>费时且难以全局最优</strong>，型材浪费率高达 8%–15%。</div>
+    </div>
+    <div class="mwc-section mwc-cap">
+      <div class="ms-head"><div class="ms-icon">⚡</div><div class="ms-label">核心能力 · Core Capability</div></div>
+      <div class="ms-text">多规格型材混合套料，<strong>利用率提升至 93%+</strong> · 余料自动入库管理 · 对接 BOM 表，一键生成切割清单 · 支持导出数控切割机直读格式</div>
+      <div class="ms-chips"><span class="chip">智能排版</span><span class="chip">余料管理</span><span class="chip">BOM解析</span><span class="chip">数控导出</span></div>
+    </div>
+  </div>
+  <div class="mwc-footer"><button class="btn-mwc" onclick="alert('📖 操作教程即将上线！')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="alert('🚀 测试接口即将开放！')"><span>🔗 测试接口</span></button></div>
+</div>
+
+<div class="module-website-card c5">
+  <div class="ms-aside" style="--ms-accent:#00838f;--ms-accent-light:#e0f7fa">
+    <div class="aside-quote">
+      <div class="aq-title">把经验<br>留在企业里</div>
+      <div class="aq-desc">走的人带不走知识，来的人不用从零开始——企业的"集体记忆"。</div>
+      <div class="aq-stat"><span class="stat-num">10<span class="stat-unit">x</span></span><span class="stat-label">检索效率提升</span></div>
+    </div>
+  </div>
+    <div class="mwc-pin"><span class="pin-highlight"></span><span class="pin-tip"></span></div>
+  <div class="mwc-header">
+    <div class="mwc-info">
+      <h3><span class="mwc-num">5</span>知识库助手</h3>
+      <div class="mwc-tagline">把散落在各项目的施工方案、技术交底、经验总结汇集起来，用 AI 快速检索和问答。</div>
+    </div>
+    <span class="mwc-status beta">开发中</span>
+  </div>
+  <div class="mwc-body">
+    <div class="mwc-section mwc-pain">
+      <div class="ms-head"><div class="ms-icon">🔥</div><div class="ms-label">痛点 · Pain Point</div></div>
+      <div class="ms-text">老员工离职带走经验、新人重复踩坑、<strong>找一个历史方案需要半天</strong>。</div>
+    </div>
+    <div class="mwc-section mwc-cap">
+      <div class="ms-head"><div class="ms-icon">⚡</div><div class="ms-label">核心能力 · Core Capability</div></div>
+      <div class="ms-text">文件分类归档管理 · 智能问答 AI 检索总结 · <strong>支持多种文档格式直接上传</strong></div>
+      <div class="ms-chips"><span class="chip">文件管理</span><span class="chip">智能问答</span><span class="chip">经验检索</span></div>
+    </div>
+  </div>
+  <div class="mwc-footer"><button class="btn-mwc" onclick="alert('📖 操作教程即将上线！')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="window.open('https://lthx-dev.top/projects/rag.html','_blank')"><span>🔗 测试接口</span></button></div>
+</div>
+
+<div class="module-website-card c6">
+  <div class="ms-aside even" style="--ms-accent:#c62828;--ms-accent-light:#fce4ec">
+    <div class="aside-quote">
+      <div class="aq-title">把贴票的时间<br>还给生活</div>
+      <div class="aq-desc">拍照即识别、识别即审单、审完即推送——让财务人员告别加班。</div>
+      <div class="aq-stat"><span class="stat-num">80<span class="stat-unit">%</span></span><span class="stat-label">报销耗时压缩</span></div>
+    </div>
+  </div>
+    <div class="mwc-pin"><span class="pin-highlight"></span><span class="pin-tip"></span></div>
+  <div class="mwc-header">
+    <div class="mwc-info">
+      <h3><span class="mwc-num">6</span>智能报销助手</h3>
+      <div class="mwc-tagline">拍照上传发票，AI 自动识别信息、匹配报销模板、检查合规性。</div>
+    </div>
+    <span class="mwc-status beta">开发中</span>
+  </div>
+  <div class="mwc-body">
+    <div class="mwc-section mwc-pain">
+      <div class="ms-head"><div class="ms-icon">🔥</div><div class="ms-label">痛点 · Pain Point</div></div>
+      <div class="ms-text">贴票、填单、找领导签字——<strong>报销流程漫长且易出错</strong>。</div>
+    </div>
+    <div class="mwc-section mwc-cap">
+      <div class="ms-head"><div class="ms-icon">⚡</div><div class="ms-label">核心能力 · Core Capability</div></div>
+      <div class="ms-text">票据 OCR 自动识别金额 / 日期 · 智能审单检查合规性 · <strong>一键流转审批链路推送</strong></div>
+      <div class="ms-chips"><span class="chip">票据OCR</span><span class="chip">智能审单</span><span class="chip">自动流转</span></div>
+    </div>
+  </div>
+  <div class="mwc-footer"><button class="btn-mwc" onclick="alert('📖 操作教程即将上线！')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="alert('🚀 测试接口即将开放！')"><span>🔗 测试接口</span></button></div>
+</div>
+
+<div class="module-website-card c7">
+  <div class="ms-aside" style="--ms-accent:#37474f;--ms-accent-light:#e8eaf6">
+    <div class="aside-quote">
+      <div class="aq-title">开会不用再<br>抢着记笔记</div>
+      <div class="aq-desc">让参会者专注讨论，让 AI 负责记录——会后 5 分钟纪要到手。</div>
+      <div class="aq-stat"><span class="stat-num">5<span class="stat-unit">min</span></span><span class="stat-label">纪要生成时间</span></div>
+    </div>
+  </div>
+    <div class="mwc-pin"><span class="pin-highlight"></span><span class="pin-tip"></span></div>
+  <div class="mwc-header">
+    <div class="mwc-info">
+      <h3><span class="mwc-num">7</span>自动会议纪要</h3>
+      <div class="mwc-tagline">会议录音一键上传，AI 自动转写、提取待办、生成结构化纪要。</div>
+    </div>
+    <span class="mwc-status live">已上线</span>
+  </div>
+  <div class="mwc-body">
+    <div class="mwc-section mwc-pain">
+      <div class="ms-head"><div class="ms-icon">🔥</div><div class="ms-label">痛点 · Pain Point</div></div>
+      <div class="ms-text">30 分钟会议 60 分钟整理纪要，<strong>待办无人认领，决策靠事后回忆</strong>。</div>
+    </div>
+    <div class="mwc-section mwc-cap">
+      <div class="ms-head"><div class="ms-icon">⚡</div><div class="ms-label">核心能力 · Core Capability</div></div>
+      <div class="ms-text">实时转写准确率 95%+ · 智能提取待办 / 决策 / 风险 · <strong>一键分发结构化纪要</strong></div>
+      <div class="ms-chips"><span class="chip">实时转写</span><span class="chip">待办提取</span><span class="chip">一键分发</span></div>
+    </div>
+  </div>
+  <div class="mwc-footer"><button class="btn-mwc" onclick="alert('📖 操作教程即将上线！')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="alert('🚀 测试接口即将开放！')"><span>🔗 测试接口</span></button></div>
+</div>
+
+</div>
+
+</div>
+
+<footer class="av-footer">
+<div class="footer-inner"><div class="footer-logo">🏗️ 信息化改革先锋号</div><div class="footer-info">© 2026 四公司信息化改革工作组<br>做建筑人看得懂、用得上的AI期刊 · 每月末发布</div></div>
+</footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')"><img id="lightboxImg" src=""></div>
+
+<script>
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('show')}
+function showArticle(){
+  document.getElementById('articleView').style.display='';
+  document.querySelectorAll('.hero,.issue-grid,.modules-section,.about-row,.sec-head,.stats-bar,.footer,#archive,#modules,#about').forEach(function(el){el.style.display='none'});
+  var btn=document.querySelector('.btn-sub');
+  btn.textContent='← 返回首页';
+  btn.setAttribute('onclick',"showJournal();return false");
+  window.scrollTo(0,0);
+}
+function showJournal(){
+  document.getElementById('articleView').style.display='none';
+  document.querySelectorAll('.hero,.issue-grid,.modules-section,.about-row,.sec-head,.stats-bar,.footer,#archive,#modules,#about').forEach(function(el){el.style.display=''});
+  var btn=document.querySelector('.btn-sub');
+  btn.textContent='订阅本刊';
+  btn.removeAttribute('onclick');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

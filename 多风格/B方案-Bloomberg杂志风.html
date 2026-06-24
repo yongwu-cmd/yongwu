@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>信息化改革先锋号 · Bloomberg杂志风</title>
+<style>
+/* ============================================
+   信息化改革先锋号 · B方案: Bloomberg 杂志风
+   严肃专业 · 商业感 · 大气规整
+   ============================================ */
+:root{
+  /* Bloomberg 经典色 */
+  --bg:#F5F2EB;          /* 米黄底 - 报纸感 */
+  --bg-2:#EFEADF;        /* 浅米 */
+  --bg-3:#E8E2D2;        /* 深米 */
+  --paper:#FFFFFF;       /* 白卡 */
+  --ink:#0A0A0A;         /* 报纸黑 */
+  --ink-2:#1F1F1F;       /* 次黑 */
+  --ink-3:#3D3D3D;       /* 灰黑 */
+  --muted:#6B6B6B;       /* 灰 */
+  --muted-2:#9A9A9A;     /* 浅灰 */
+  --line:#1A1A1A;        /* 主线-黑 */
+  --line-2:#D4CFC0;      /* 米色线 */
+  --line-3:#E5E0D2;      /* 浅米线 */
+
+  /* Bloomberg 招牌橙 */
+  --orange:#FA6500;      /* 招牌橙 */
+  --orange-2:#D45200;    /* 深橙 */
+  --orange-3:#FF8533;    /* 浅橙 */
+
+  /* 辅助色 */
+  --red:#C8102E;         /* 警示红 */
+  --green:#2E7D32;       /* 涨绿 */
+  --blue:#003C7B;        /* 深蓝 */
+  --gold:#8B6F1A;        /* 暗金 */
+
+  /* 排版 */
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+  --sans:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SF Mono","Cascadia Code",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--ink);color:var(--bg)}
+
+/* 滚动条 */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:var(--ink-3);border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+
+/* ============================================
+   TOP STRIP - 顶部信息条
+   ============================================ */
+.top-strip{
+  background:var(--ink);
+  color:var(--bg);
+  padding:8px 0;font-size:11px;
+  font-weight:500;letter-spacing:.5px;
+  border-bottom:2px solid var(--orange);
+}
+.top-strip-inner{
+  max-width:1400px;margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  text-transform:uppercase;
+}
+.top-strip .ts-l{display:flex;align-items:center;gap:24px}
+.top-strip .ts-l span{color:rgba(245,242,235,.7)}
+.top-strip .ts-l strong{color:var(--orange-3);font-weight:700}
+.top-strip .ts-r{display:flex;align-items:center;gap:16px}
+.top-strip .live-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--orange);margin-right:6px;
+  animation:blink 1.2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ============================================
+   MASTHEAD - 报头
+   ============================================ */
+.masthead{
+  border-bottom:3px double var(--ink);
+  background:var(--bg);
+  padding:24px 0 20px;
+}
+.masthead-inner{
+  max-width:1400px;margin:0 auto;padding:0 32px;
+  text-align:center;position:relative;
+}
+.masthead .est{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;
+  margin-bottom:8px;
+}
+.masthead .est::before,.masthead .est::after{
+  content:'';display:inline-block;width:30px;height:1px;
+  background:var(--ink-3);vertical-align:middle;margin:0 12px;
+}
+.masthead h1{
+  font-family:var(--serif);
+  font-size:84px;font-weight:900;
+  letter-spacing:-2px;line-height:.95;
+  color:var(--ink);
+  text-transform:none;
+}
+.masthead h1 em{
+  font-style:italic;font-weight:300;
+  color:var(--orange);
+  display:inline-block;margin-right:8px;
+}
+.masthead .tagline{
+  font-family:var(--serif);
+  font-size:13px;color:var(--ink-3);
+  font-style:italic;margin-top:8px;
+  letter-spacing:1px;
+}
+.masthead .meta{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;color:var(--ink-3);
+  margin-top:14px;padding-top:12px;
+  border-top:1px solid var(--ink-3);
+  text-transform:uppercase;letter-spacing:1.5px;
+  font-weight:500;
+}
+.masthead .meta .m-r{display:flex;gap:20px}
+
+/* ============================================
+   NAV - 导航
+   ============================================ */
+.nav{
+  background:var(--bg);
+  border-bottom:1px solid var(--ink);
+  position:sticky;top:0;z-index:50;
+}
+.nav-inner{
+  max-width:1400px;margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-list{
+  display:flex;list-style:none;gap:0;
+}
+.nav-list a{
+  display:block;padding:14px 18px;
+  font-size:13px;font-weight:600;
+  color:var(--ink-2);text-transform:uppercase;
+  letter-spacing:1.2px;transition:all .2s;
+  border-right:1px solid var(--line-3);
+  position:relative;
+}
+.nav-list li:first-child a{border-left:1px solid var(--line-3)}
+.nav-list a:hover{color:var(--orange);background:var(--bg-2)}
+.nav-list a.active{
+  color:var(--bg);background:var(--ink);
+}
+.nav-search{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--ink-3);
+  padding:14px 0;cursor:pointer;
+}
+.nav-search input{
+  background:transparent;border:none;outline:none;
+  font-size:12px;font-family:inherit;
+  color:var(--ink);width:120px;
+}
+.nav-search input::placeholder{color:var(--muted-2)}
+
+/* ============================================
+   HERO - 头版头条
+   ============================================ */
+.hero{
+  max-width:1400px;margin:0 auto;
+  padding:32px;
+  background:var(--bg);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.6fr 1fr;
+  gap:32px;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:32px;
+}
+
+/* 头条主图 */
+.lead-story{position:relative}
+.lead-tag{
+  display:inline-block;background:var(--ink);
+  color:var(--bg);font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:5px 12px;margin-bottom:14px;
+}
+.lead-tag.orange{background:var(--orange)}
+.lead-headline{
+  font-family:var(--serif);
+  font-size:64px;font-weight:900;
+  line-height:.98;letter-spacing:-2px;
+  color:var(--ink);margin-bottom:16px;
+}
+.lead-headline em{
+  font-style:italic;font-weight:300;
+  color:var(--orange);
+}
+.lead-deck{
+  font-family:var(--serif);
+  font-size:22px;line-height:1.35;
+  color:var(--ink-3);font-weight:300;
+  font-style:italic;margin-bottom:20px;
+  max-width:90%;
+}
+.lead-byline{
+  font-size:11px;letter-spacing:1.5px;
+  color:var(--ink-3);text-transform:uppercase;
+  font-weight:600;padding-top:14px;
+  border-top:1px solid var(--ink-3);
+  margin-bottom:18px;
+}
+.lead-byline strong{color:var(--ink);font-weight:700}
+.lead-image{
+  width:100%;height:380px;
+  background:linear-gradient(135deg,#1A1A1A 0%,#3D3D3D 50%,#1A1A1A 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.lead-image::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.02) 3px,rgba(255,255,255,.02) 4px),
+    radial-gradient(circle at 30% 50%,rgba(250,101,0,.15) 0%,transparent 60%);
+}
+.lead-image-text{
+  position:relative;z-index:1;
+  text-align:center;color:var(--bg);
+  padding:0 32px;
+}
+.lead-image-text .li-vol{
+  font-size:11px;letter-spacing:4px;
+  color:var(--orange-3);font-weight:700;
+  text-transform:uppercase;margin-bottom:10px;
+}
+.lead-image-text .li-h{
+  font-family:var(--serif);
+  font-size:36px;font-weight:900;
+  line-height:1.1;letter-spacing:-1px;
+  margin-bottom:10px;
+}
+.lead-image-text .li-sub{
+  font-size:13px;color:rgba(245,242,235,.7);
+  font-style:italic;
+}
+.lead-image-caption{
+  font-size:11px;color:var(--ink-3);
+  padding:8px 0;font-style:italic;
+  border-bottom:1px solid var(--line-2);
+  margin-bottom:16px;
+}
+.lead-image-caption strong{font-weight:700;color:var(--ink-2);font-style:normal}
+
+/* 右侧次条 */
+.side-stories{
+  display:flex;flex-direction:column;
+  border-left:1px solid var(--line-3);
+  padding-left:32px;
+}
+.side-story{
+  padding:20px 0;
+  border-bottom:1px solid var(--line-3);
+}
+.side-story:first-child{padding-top:0}
+.side-story:last-child{border-bottom:none;padding-bottom:0}
+.ss-cat{
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  color:var(--orange);text-transform:uppercase;
+  margin-bottom:8px;
+}
+.ss-headline{
+  font-family:var(--serif);
+  font-size:24px;font-weight:800;
+  line-height:1.15;letter-spacing:-.5px;
+  color:var(--ink);margin-bottom:8px;
+  transition:color .2s;cursor:pointer;
+}
+.ss-headline:hover{color:var(--orange)}
+.ss-deck{
+  font-size:13px;color:var(--ink-3);
+  line-height:1.5;margin-bottom:8px;
+}
+.ss-meta{
+  font-size:10px;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;
+  font-weight:600;
+}
+.ss-meta strong{color:var(--ink-2);font-weight:700}
+.ss-meta .live{
+  display:inline-block;background:var(--red);color:#fff;
+  padding:1px 6px;font-size:9px;letter-spacing:1.5px;
+  margin-right:6px;font-weight:700;
+}
+
+/* ============================================
+   数据条 - Bloomberg 风格
+   ============================================ */
+.ticker-section{
+  background:var(--ink);
+  color:var(--bg);
+  padding:20px 0;
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+}
+.ticker-inner{
+  max-width:1400px;margin:0 auto;padding:0 32px;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:24px;
+}
+.ticker-item{
+  border-left:2px solid var(--orange);
+  padding-left:14px;
+}
+.ti-label{
+  font-size:10px;letter-spacing:2px;
+  color:var(--orange-3);text-transform:uppercase;
+  font-weight:700;margin-bottom:4px;
+}
+.ti-num{
+  font-family:var(--mono);
+  font-size:22px;font-weight:700;
+  color:var(--bg);font-variant-numeric:tabular-nums;
+  margin-bottom:2px;line-height:1;
+}
+.ti-change{
+  font-size:11px;font-weight:700;
+  font-family:var(--mono);
+}
+.ti-change.up{color:var(--orange-3)}
+.ti-change.down{color:#5B9BD5}
+
+/* ============================================
+   SECTION 标题
+   ============================================ */
+.section{
+  max-width:1400px;margin:0 auto;padding:48px 32px;
+}
+.section-head{
+  display:flex;align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:24px;
+  padding-bottom:12px;
+  border-bottom:3px solid var(--ink);
+}
+.sh-left{display:flex;align-items:baseline;gap:16px}
+.sh-num{
+  font-family:var(--serif);
+  font-size:48px;font-weight:900;font-style:italic;
+  color:var(--orange);line-height:1;
+}
+.sh-title{
+  font-family:var(--serif);
+  font-size:32px;font-weight:900;
+  letter-spacing:-1px;color:var(--ink);
+  line-height:1;
+}
+.sh-more{
+  font-size:11px;letter-spacing:2px;
+  font-weight:700;color:var(--ink-2);
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:4px;
+}
+.sh-more:hover{color:var(--orange)}
+.sh-more::after{content:'→';font-size:14px}
+
+/* ============================================
+   AI 矩阵 - 杂志卡片
+   ============================================ */
+.mod-section{
+  background:var(--bg-2);
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  padding:48px 0;
+}
+.mod-section .section{margin:0 auto;padding:0 32px}
+.mod-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  background:var(--ink);
+  border:1px solid var(--ink);
+}
+.mod-card{
+  background:var(--paper);
+  padding:24px;
+  position:relative;
+  display:flex;flex-direction:column;
+  border-right:1px solid var(--line-3);
+  transition:background .2s;
+  cursor:pointer;
+}
+.mod-card:last-child{border-right:none}
+.mod-card:hover{background:var(--bg-2)}
+.mod-card-num{
+  position:absolute;top:16px;right:20px;
+  font-family:var(--serif);
+  font-size:48px;font-weight:900;
+  font-style:italic;color:var(--line-3);
+  line-height:1;letter-spacing:-2px;
+}
+.mod-card:hover .mod-card-num{color:var(--orange)}
+.mod-emoji{
+  font-size:32px;margin-bottom:14px;
+  display:inline-block;
+}
+.mod-cat{
+  font-size:10px;letter-spacing:2px;
+  color:var(--orange);font-weight:700;
+  text-transform:uppercase;margin-bottom:6px;
+}
+.mod-title{
+  font-family:var(--serif);
+  font-size:20px;font-weight:800;
+  line-height:1.2;color:var(--ink);
+  letter-spacing:-.3px;margin-bottom:10px;
+  min-height:48px;
+}
+.mod-desc{
+  font-size:12px;color:var(--ink-3);
+  line-height:1.55;margin-bottom:14px;flex:1;
+}
+.mod-stats{
+  display:flex;align-items:baseline;gap:8px;
+  padding-top:12px;border-top:1px solid var(--line-3);
+}
+.mod-stat-num{
+  font-family:var(--serif);
+  font-size:24px;font-weight:900;color:var(--ink);
+  line-height:1;
+}
+.mod-stat-label{
+  font-size:10px;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;
+  font-weight:600;
+}
+.mod-status{
+  position:absolute;bottom:24px;right:24px;
+  font-size:9px;font-weight:700;letter-spacing:1.5px;
+  padding:3px 8px;text-transform:uppercase;
+  background:var(--ink);color:var(--bg);
+}
+.mod-status.live{background:var(--green)}
+.mod-status.beta{background:var(--orange)}
+
+/* ============================================
+   期刊封面展示
+   ============================================ */
+.covers{
+  max-width:1400px;margin:0 auto;padding:48px 32px;
+}
+.covers-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.cover-card{
+  position:relative;cursor:pointer;
+  transition:transform .25s;
+}
+.cover-card:hover{transform:translateY(-4px)}
+.cover-img{
+  aspect-ratio:3/4;
+  background:linear-gradient(180deg,#0A0A0A 0%,#1F1F1F 100%);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  padding:20px;color:#fff;
+  border:1px solid var(--ink);
+}
+.cover-img::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--orange);
+}
+.cc-vol{
+  font-size:9px;letter-spacing:3px;
+  color:var(--orange);font-weight:700;
+  text-transform:uppercase;margin-bottom:8px;
+}
+.cc-headline{
+  font-family:var(--serif);
+  font-size:20px;font-weight:900;
+  line-height:1.1;letter-spacing:-.5px;
+  color:#fff;flex:1;
+}
+.cc-headline em{font-style:italic;color:var(--orange);font-weight:400}
+.cc-foot{
+  padding-top:10px;border-top:1px solid rgba(255,255,255,.2);
+  font-size:9px;letter-spacing:1.5px;
+  color:rgba(255,255,255,.5);
+  text-transform:uppercase;display:flex;justify-content:space-between;
+}
+.cc-foot .date{color:var(--orange);font-weight:700}
+.cover-caption{
+  background:var(--ink);color:var(--bg);
+  padding:10px 14px;font-size:11px;
+  font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cover-caption .upcoming{color:var(--orange-3)}
+
+/* ============================================
+   双栏深度报道
+   ============================================ */
+.feature-row{
+  max-width:1400px;margin:0 auto;padding:48px 32px;
+  display:grid;grid-template-columns:1.4fr 1fr;gap:48px;
+  border-top:2px solid var(--ink);
+}
+.feature-left{}
+.fl-cat{
+  font-size:11px;letter-spacing:3px;font-weight:700;
+  color:var(--orange);text-transform:uppercase;
+  margin-bottom:10px;
+}
+.fl-headline{
+  font-family:var(--serif);
+  font-size:42px;font-weight:900;
+  line-height:1.05;letter-spacing:-1.5px;
+  color:var(--ink);margin-bottom:16px;
+}
+.fl-deck{
+  font-family:var(--serif);
+  font-size:18px;line-height:1.4;
+  color:var(--ink-3);font-weight:300;font-style:italic;
+  margin-bottom:20px;
+}
+.fl-byline{
+  font-size:11px;color:var(--ink-3);
+  letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:600;padding:10px 0;
+  border-top:1px solid var(--ink-3);
+  border-bottom:1px solid var(--ink-3);
+  margin-bottom:20px;
+}
+.fl-body{
+  font-family:var(--serif);
+  font-size:15px;line-height:1.75;
+  color:var(--ink-2);
+}
+.fl-body p{margin-bottom:14px}
+.fl-body p:first-child::first-letter{
+  font-family:var(--serif);
+  font-size:64px;font-weight:900;
+  float:left;line-height:.85;
+  margin:4px 8px 0 0;color:var(--orange);
+  font-style:italic;
+}
+.fl-body strong{color:var(--ink);font-weight:700}
+
+.feature-right{
+  border-left:1px solid var(--line-3);
+  padding-left:48px;
+}
+.fr-h{
+  font-size:11px;letter-spacing:3px;font-weight:700;
+  color:var(--ink);text-transform:uppercase;
+  padding-bottom:8px;border-bottom:2px solid var(--ink);
+  margin-bottom:18px;
+}
+.opinion-item{
+  padding:16px 0;border-bottom:1px solid var(--line-3);
+}
+.opinion-item:last-child{border-bottom:none}
+.op-num{
+  font-family:var(--serif);
+  font-size:28px;font-weight:900;font-style:italic;
+  color:var(--orange);float:left;
+  line-height:.9;margin-right:10px;
+}
+.op-title{
+  font-family:var(--serif);
+  font-size:17px;font-weight:800;line-height:1.2;
+  color:var(--ink);margin-bottom:4px;
+}
+.op-meta{
+  font-size:10px;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;font-weight:600;
+}
+.op-meta strong{color:var(--ink-2)}
+
+/* ============================================
+   引用区
+   ============================================ */
+.pull-quote{
+  max-width:1400px;margin:0 auto;padding:64px 32px;
+  text-align:center;border-top:3px double var(--ink);
+  border-bottom:3px double var(--ink);
+}
+.pq-mark{
+  font-family:var(--serif);
+  font-size:120px;line-height:.5;
+  color:var(--orange);font-style:italic;
+  margin-bottom:20px;
+}
+.pq-text{
+  font-family:var(--serif);
+  font-size:36px;font-weight:700;line-height:1.2;
+  color:var(--ink);max-width:900px;margin:0 auto;
+  letter-spacing:-1px;
+}
+.pq-text em{font-style:italic;color:var(--orange);font-weight:400}
+.pq-cite{
+  margin-top:24px;font-size:12px;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--ink-3);font-weight:700;
+}
+.pq-cite::before{
+  content:'— ';color:var(--orange);
+}
+
+/* ============================================
+   模块详情展示
+   ============================================ */
+.mod-detail-section{
+  max-width:1400px;margin:0 auto;padding:48px 32px;
+}
+.mod-detail-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:32px;
+}
+.md-card{
+  background:var(--paper);
+  border:1px solid var(--ink);
+  padding:28px;
+  display:grid;grid-template-columns:60px 1fr;gap:20px;
+  transition:all .2s;cursor:pointer;
+}
+.md-card:hover{
+  background:var(--ink);color:var(--bg);
+}
+.md-card:hover .md-num{color:var(--orange-3)}
+.md-card:hover .md-deck{color:rgba(245,242,235,.7)}
+.md-card:hover .md-meta{color:rgba(245,242,235,.5);border-top-color:rgba(245,242,235,.2)}
+.md-card:hover .md-status{color:var(--bg)}
+.md-num{
+  font-family:var(--serif);
+  font-size:56px;font-weight:900;
+  font-style:italic;color:var(--orange);
+  line-height:.85;letter-spacing:-3px;
+  transition:color .2s;
+}
+.md-cat{
+  font-size:10px;letter-spacing:2px;font-weight:700;
+  text-transform:uppercase;margin-bottom:4px;
+}
+.md-title{
+  font-family:var(--serif);
+  font-size:22px;font-weight:800;line-height:1.2;
+  color:inherit;letter-spacing:-.3px;margin-bottom:8px;
+}
+.md-deck{
+  font-size:13px;color:var(--ink-3);line-height:1.55;
+  margin-bottom:12px;transition:color .2s;
+}
+.md-detail{
+  font-size:12px;line-height:1.6;
+  margin-bottom:8px;
+}
+.md-detail strong{font-weight:700;color:inherit}
+.md-detail.muted{color:var(--muted);font-style:italic}
+.md-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:12px;padding-top:12px;
+  border-top:1px solid var(--line-3);
+  font-size:10px;letter-spacing:1.5px;
+  text-transform:uppercase;font-weight:600;
+  color:var(--muted);transition:all .2s;
+}
+.md-status{
+  display:inline-flex;align-items:center;gap:4px;
+}
+.md-status .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer{
+  background:var(--ink);
+  color:var(--bg);
+  padding:48px 0 24px;
+  border-top:4px solid var(--orange);
+}
+.footer-inner{
+  max-width:1400px;margin:0 auto;padding:0 32px;
+}
+.footer-top{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;
+  gap:40px;padding-bottom:32px;
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+.fb-brand .fb-logo{
+  font-family:var(--serif);
+  font-size:24px;font-weight:900;color:var(--bg);
+  margin-bottom:10px;letter-spacing:-.5px;
+}
+.fb-brand .fb-logo em{font-style:italic;color:var(--orange);font-weight:300}
+.fb-brand p{
+  font-size:13px;color:rgba(245,242,235,.6);
+  line-height:1.55;margin-bottom:14px;max-width:300px;
+}
+.fb-brand .fb-slogan{
+  font-size:11px;color:var(--orange-3);
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+}
+.f-col h5{
+  font-size:11px;letter-spacing:2.5px;font-weight:700;
+  color:var(--bg);text-transform:uppercase;
+  margin-bottom:14px;padding-bottom:8px;
+  border-bottom:1px solid var(--orange);
+}
+.f-col ul{list-style:none}
+.f-col li{margin-bottom:8px}
+.f-col a{
+  font-size:13px;color:rgba(245,242,235,.6);
+  transition:color .2s;
+}
+.f-col a:hover{color:var(--orange-3)}
+.footer-bot{
+  padding-top:20px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:rgba(245,242,235,.5);
+  letter-spacing:1px;text-transform:uppercase;
+}
+.footer-bot .fb-r{display:flex;gap:20px}
+.footer-bot .fb-r a:hover{color:var(--orange-3)}
+
+/* ============================================
+   响应式
+   ============================================ */
+@media(max-width:1200px){
+  .ticker-inner{grid-template-columns:repeat(3,1fr)}
+  .mod-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr 1fr;gap:32px}
+  .feature-row{grid-template-columns:1fr;gap:32px}
+  .feature-right{border-left:none;border-top:2px solid var(--ink);padding-left:0;padding-top:32px}
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .side-stories{border-left:none;border-top:1px solid var(--ink);padding-left:0;padding-top:24px}
+  .lead-headline{font-size:42px}
+  .masthead h1{font-size:56px}
+  .mod-detail-grid{grid-template-columns:1fr}
+  .covers-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .top-strip-inner{flex-direction:column;gap:6px;text-align:center}
+  .top-strip .ts-l{flex-wrap:wrap;justify-content:center;gap:12px}
+  .masthead{padding:16px 0 12px}
+  .masthead h1{font-size:36px}
+  .nav-inner{flex-direction:column;align-items:stretch;padding:0}
+  .nav-list{overflow-x:auto;white-space:nowrap}
+  .nav-list a{padding:12px 14px;font-size:11px}
+  .nav-search{display:none}
+  .hero{padding:20px 16px}
+  .lead-headline{font-size:32px}
+  .lead-image{height:240px}
+  .ticker-inner{grid-template-columns:repeat(2,1fr);gap:16px}
+  .section{padding:32px 16px}
+  .sh-title{font-size:24px}
+  .sh-num{font-size:32px}
+  .pq-text{font-size:22px}
+  .mod-grid{grid-template-columns:1fr}
+  .mod-card{border-right:none;border-bottom:1px solid var(--ink)}
+  .mod-card:last-child{border-bottom:none}
+  .footer-top{grid-template-columns:1fr;gap:24px}
+  .footer-bot{flex-direction:column;gap:8px;align-items:flex-start}
+  .footer{padding:32px 0 16px}
+  .md-card{grid-template-columns:1fr;gap:12px}
+  .md-num{font-size:36px}
+  .fl-headline{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部信息条 -->
+<div class="top-strip">
+  <div class="top-strip-inner">
+    <div class="ts-l">
+      <span><span class="live-dot"></span>实时更新</span>
+      <span>2026年6月10日 星期三</span>
+      <span>第001期 · 创刊号</span>
+      <span><strong>Vol. 001</strong></span>
+    </div>
+    <div class="ts-r">
+      <span>订阅 · 投稿 · 合作</span>
+    </div>
+  </div>
+</div>
+
+<!-- 报头 -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="est">Est. 2026 · 四公司内部刊物</div>
+    <h1><em>信息化</em>改革先锋号</h1>
+    <div class="tagline">"做建筑人看得懂、用得上的 AI 期刊" — 每月末发布</div>
+    <div class="meta">
+      <span>第001期 · 创刊号 · 2026.06.10</span>
+      <div class="m-r">
+        <span>¥ 免费</span>
+        <span>每月末发布</span>
+        <span>四公司信息化改革工作组</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <ul class="nav-list">
+      <li><a href="#" class="active">最新一期</a></li>
+      <li><a href="#">往期回顾</a></li>
+      <li><a href="#">AI产品矩阵</a></li>
+      <li><a href="#">项目报道</a></li>
+      <li><a href="#">政策解读</a></li>
+      <li><a href="#">数据洞察</a></li>
+      <li><a href="#">关于本刊</a></li>
+    </ul>
+    <div class="nav-search">
+      🔍 <input type="text" placeholder="搜索...">
+    </div>
+  </div>
+</nav>
+
+<!-- 头条区 -->
+<section class="hero">
+  <div class="hero-grid">
+    <!-- 头条主图 -->
+    <div class="lead-story">
+      <div class="lead-tag orange">头版头条 · LEAD STORY</div>
+      <h2 class="lead-headline">AI <em>来了</em>，<br>建筑人准备好<br>了吗？</h2>
+      <p class="lead-deck">从钢结构智能套料到会议纪要自动生成——七个 AI 模块，全部源于一线工地真实痛点，由四公司信息化改革工作组自主研发。</p>
+      <div class="lead-byline">
+        <strong>信息化改革工作组</strong> · 撰稿 · 2026.06.10 09:00 发布
+      </div>
+      <div class="lead-image">
+        <div class="lead-image-text">
+          <div class="li-vol">信息化改革先锋号 · ISSUE 001</div>
+          <div class="li-h">七大AI模块<br>齐发</div>
+          <div class="li-sub">钢结构套料 · 会议室字号 · 经开助手 · 时间胶囊<br>知识库 · 智能报销 · 会议纪要</div>
+        </div>
+      </div>
+      <div class="lead-image-caption">
+        <strong>▶ 创刊号封面：</strong>本期专题聚焦四公司七大 AI 模块的研发背景、核心能力与实测效果。
+      </div>
+    </div>
+
+    <!-- 右侧次条 -->
+    <div class="side-stories">
+      <div class="side-story">
+        <div class="ss-cat">深度报道 · DEEP DIVE</div>
+        <h3 class="ss-headline">钢结构套料 AI：93% 利用率如何炼成</h3>
+        <p class="ss-deck">从人工 85% 到 AI 93%+，一套智算系统如何重新定义钢结构下料流程。</p>
+        <div class="ss-meta"><span class="live">深度</span><strong>8 min read</strong> · 信息化改革工作组</div>
+      </div>
+
+      <div class="side-story">
+        <div class="ss-cat">工具评测 · REVIEW</div>
+        <h3 class="ss-headline">会议室字号计算器：小工具解决大问题</h3>
+        <p class="ss-deck">一个公式，让后排同事不再"猜"屏幕上的字。</p>
+        <div class="ss-meta"><strong>3 min read</strong> · 立即体验</div>
+      </div>
+
+      <div class="side-story">
+        <div class="ss-cat">内测预告 · COMING SOON</div>
+        <h3 class="ss-headline">经开助手即将开放公测</h3>
+        <p class="ss-deck">业绩匹配、信息提炼、背景调研——经营开发的"第二大脑"来了。</p>
+        <div class="ss-meta"><strong>5 min read</strong> · 6月24日</div>
+      </div>
+
+      <div class="side-story">
+        <div class="ss-cat">下期预告 · NEXT ISSUE</div>
+        <h3 class="ss-headline">Issue 002：项目经理 + 材料员 + 数控员三方对谈</h3>
+        <p class="ss-deck">AI 是怎么把型材利用率从 85% 干到 93% 的？</p>
+        <div class="ss-meta"><strong>6月17日发布</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 数据条 -->
+<section class="ticker-section">
+  <div class="ticker-inner">
+    <div class="ticker-item">
+      <div class="ti-label">AI 产品</div>
+      <div class="ti-num">7</div>
+      <div class="ti-change up">▲ 7 全部内测中</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ti-label">业务场景</div>
+      <div class="ti-num">5</div>
+      <div class="ti-change up">▲ 全场景覆盖</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ti-label">套料利用率</div>
+      <div class="ti-num">93%</div>
+      <div class="ti-change up">▲ +8pp vs 人工</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ti-label">纪要生成</div>
+      <div class="ti-num">5min</div>
+      <div class="ti-change up">▼ 90% 时间</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ti-label">已服务</div>
+      <div class="ti-num">12</div>
+      <div class="ti-change up">▲ 项目部</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ti-label">下期</div>
+      <div class="ti-num">D-7</div>
+      <div class="ti-change up">Issue 002</div>
+    </div>
+  </div>
+</section>
+
+<!-- 深度报道 -->
+<section class="feature-row">
+  <div class="feature-left">
+    <div class="fl-cat">▎深度专题 · FEATURE STORY</div>
+    <h2 class="fl-headline">不画大饼、不讲大词：<br>AI 落地的"四公司路径"</h2>
+    <p class="fl-deck">—— 一群"不信邪"的信息化人，把 AI 写进了工地</p>
+    <div class="fl-byline">
+      <strong>信息化改革工作组</strong> · 深度撰稿 · 2026.06.10
+    </div>
+    <div class="fl-body">
+      <p>2026 年的春天，当生成式 AI 的浪潮席卷各行各业时，四公司的一群"不信邪"的人开始做一件事——<strong>把 AI 真正写进工地上</strong>。</p>
+      <p>不是 PPT 上的概念，不是汇报里的口号，而是从钢结构车间的一根型材开始，从会议室里一张看不清的 PPT 开始，从经营人员桌上堆成山的业绩资料开始——他们决定，一个一个痛点解决，一个一个工具打磨。</p>
+      <p>六个月后，七个 AI 模块齐发。这就是《信息化改革先锋号》创刊号的来历，也是这群信息化人交出的第一份答卷。</p>
+      <p>"不画大饼、不讲大词"，这是工作组给自己定的铁律。每一行代码、每一个工具，<strong>都先回到工地上去验证</strong>。行得通，留下；行不通，重来。</p>
+      <p>本期专题，我们将逐一拆解这七个 AI 模块——它们从哪里来？解决什么问题？带来什么改变？以及，下一步要往哪里去？</p>
+    </div>
+  </div>
+
+  <div class="feature-right">
+    <div class="fr-h">▎编辑视角 · EDITOR'S NOTE</div>
+    <div class="opinion-item">
+      <span class="op-num">01</span>
+      <h4 class="op-title">为什么我们要办这本期刊？</h4>
+      <div class="op-meta"><strong>主 编</strong> · 信息化改革工作组</div>
+    </div>
+    <div class="opinion-item">
+      <span class="op-num">02</span>
+      <h4 class="op-title">七个模块，谁是最难的？</h4>
+      <div class="op-meta"><strong>技术口</strong> · 研发负责人</div>
+    </div>
+    <div class="opinion-item">
+      <span class="op-num">03</span>
+      <h4 class="op-title">AI 时代，建筑人的"第二大脑"在哪里？</h4>
+      <div class="op-meta"><strong>观察</strong> · 行业洞察</div>
+    </div>
+    <div class="opinion-item">
+      <span class="op-num">04</span>
+      <h4 class="op-title">从 85% 到 93%：一个数据的背后</h4>
+      <div class="op-meta"><strong>案例</strong> · 钢结构项目部</div>
+    </div>
+    <div class="opinion-item">
+      <span class="op-num">05</span>
+      <h4 class="op-title">征稿启事：让一线的声音被听见</h4>
+      <div class="op-meta"><strong>公告</strong> · 编辑部</div>
+    </div>
+  </div>
+</section>
+
+<!-- AI 矩阵 -->
+<section class="mod-section">
+  <div class="section">
+    <div class="section-head">
+      <div class="sh-left">
+        <span class="sh-num">01</span>
+        <h2 class="sh-title">七大 AI 模块</h2>
+      </div>
+      <a href="#" class="sh-more">查看全部</a>
+    </div>
+    <div class="mod-grid">
+      <div class="mod-card">
+        <div class="mod-card-num">01</div>
+        <div class="mod-emoji">🧮</div>
+        <div class="mod-cat">智能生产</div>
+        <h3 class="mod-title">钢结构型材套料 AI 智算系统</h3>
+        <p class="mod-desc">型材混合套料，利用率 93%+ · 余料自动入库 · 一键生成切割清单。</p>
+        <div class="mod-stats">
+          <div class="mod-stat-num">93%</div>
+          <div class="mod-stat-label">Utilization</div>
+        </div>
+        <div class="mod-status beta">实测中</div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-num">02</div>
+        <div class="mod-emoji">🔤</div>
+        <div class="mod-cat">办公提效</div>
+        <h3 class="mod-title">会议室字号计算器</h3>
+        <p class="mod-desc">输入观看距离 + 屏幕尺寸，自动推荐字号范围。已上线，欢迎测试。</p>
+        <div class="mod-stats">
+          <div class="mod-stat-num">10k+</div>
+          <div class="mod-stat-label">次使用</div>
+        </div>
+        <div class="mod-status live">已上线</div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-num">03</div>
+        <div class="mod-emoji">💼</div>
+        <div class="mod-cat">经营开发</div>
+        <h3 class="mod-title">经开助手</h3>
+        <p class="mod-desc">业绩匹配、信息提炼、背景调研——经营开发的"第二大脑"。</p>
+        <div class="mod-stats">
+          <div class="mod-stat-num">β</div>
+          <div class="mod-stat-label">内测中</div>
+        </div>
+        <div class="mod-status beta">内测中</div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-num">04</div>
+        <div class="mod-emoji">⏳</div>
+        <div class="mod-cat">项目管理</div>
+        <h3 class="mod-title">项目时间胶囊</h3>
+        <p class="mod-desc">任务工作台、施工台账、轨道追踪——一个系统管好项目全周期。</p>
+        <div class="mod-stats">
+          <div class="mod-stat-num">12</div>
+          <div class="mod-stat-label">项目部在用</div>
+        </div>
+        <div class="mod-status beta">内测中</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 引言 -->
+<section class="pull-quote">
+  <div class="pq-mark">"</div>
+  <p class="pq-text">不画大饼、不讲大词。<br>每一行代码、每一个工具，<em>都先回到工地上去验证</em>。</p>
+  <div class="pq-cite">创刊寄语 · 信息化改革工作组</div>
+</section>
+
+<!-- 期刊封面 -->
+<section class="covers">
+  <div class="section-head">
+    <div class="sh-left">
+      <span class="sh-num">02</span>
+      <h2 class="sh-title">往期 · 即将</h2>
+    </div>
+    <a href="#" class="sh-more">档案室</a>
+  </div>
+  <div class="covers-grid">
+    <div class="cover-card">
+      <div class="cover-img">
+        <div class="cc-vol">ISSUE 001 · 现已发布</div>
+        <h4 class="cc-headline">七大 AI<br>模块<em>齐发</em></h4>
+        <div class="cc-foot">
+          <span class="date">2026.06.10</span>
+          <span>已发布</span>
+        </div>
+      </div>
+      <div class="cover-caption">
+        <span>创刊号</span><span>已发布</span>
+      </div>
+    </div>
+
+    <div class="cover-card">
+      <div class="cover-img">
+        <div class="cc-vol">ISSUE 002 · 即将发布</div>
+        <h4 class="cc-headline">套料 AI<br><em>深度</em>拆解</h4>
+        <div class="cc-foot">
+          <span class="date">2026.06.17</span>
+          <span>即将</span>
+        </div>
+      </div>
+      <div class="cover-caption">
+        <span>深度专题</span><span class="upcoming">即将</span>
+      </div>
+    </div>
+
+    <div class="cover-card">
+      <div class="cover-img">
+        <div class="cc-vol">ISSUE 003 · 即将发布</div>
+        <h4 class="cc-headline">经开助手<br><em>第二</em>大脑</h4>
+        <div class="cc-foot">
+          <span class="date">2026.06.24</span>
+          <span>即将</span>
+        </div>
+      </div>
+      <div class="cover-caption">
+        <span>工具评测</span><span class="upcoming">即将</span>
+      </div>
+    </div>
+
+    <div class="cover-card">
+      <div class="cover-img">
+        <div class="cc-vol">ISSUE 004 · 即将发布</div>
+        <h4 class="cc-headline">时间胶囊<br><em>工地</em>黑匣子</h4>
+        <div class="cc-foot">
+          <span class="date">2026.07.01</span>
+          <span>即将</span>
+        </div>
+      </div>
+      <div class="cover-caption">
+        <span>项目报道</span><span class="upcoming">即将</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块详情 -->
+<section class="mod-detail-section">
+  <div class="section-head">
+    <div class="sh-left">
+      <span class="sh-num">03</span>
+      <h2 class="sh-title">模块档案</h2>
+    </div>
+    <a href="#" class="sh-more">使用手册</a>
+  </div>
+  <div class="mod-detail-grid">
+    <div class="md-card">
+      <div class="md-num">01</div>
+      <div>
+        <div class="md-cat">智能生产 · 钢结构</div>
+        <h3 class="md-title">钢结构型材套料 AI 智算系统</h3>
+        <p class="md-deck">输入型材规格和用料需求，AI 自动计算最优切割排版方案，最大化材料利用率。</p>
+        <p class="md-detail"><strong>痛点：</strong>传统人工排料依赖老师傅经验，费时且难以全局最优，型材浪费率高达 8%-15%。</p>
+        <p class="md-detail"><strong>核心：</strong>多规格型材混合套料 · 利用率提升至 93%+ · 余料自动入库管理 · 对接 BOM 表一键生成切割清单 · 支持导出数控切割机直读格式</p>
+        <div class="md-meta">
+          <span>智能排版 · 余料管理 · BOM 解析 · 数控导出</span>
+          <span class="md-status"><span class="dot"></span>实测中</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="md-card">
+      <div class="md-num">02</div>
+      <div>
+        <div class="md-cat">办公提效 · 会议</div>
+        <h3 class="md-title">会议室字号计算器</h3>
+        <p class="md-deck">输入会议室屏幕尺寸和最后一排距离，自动告诉你 PPT 字号该用多大。</p>
+        <p class="md-detail"><strong>痛点：</strong>多少会议室里，后排同事全程在'猜'屏幕上的字——这个痛点只需一个公式就能解决。</p>
+        <p class="md-detail"><strong>核心：</strong>输入观看距离 + 屏幕尺寸 → 推荐字号范围 · 支持投影仪 / LED 屏 / 电视不同屏幕类型 · 输出可直接截图发给汇报人</p>
+        <div class="md-meta">
+          <span>距离测算 · 多屏适配 · 一键推荐</span>
+          <span class="md-status"><span class="dot"></span>已上线</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="md-card">
+      <div class="md-num">03</div>
+      <div>
+        <div class="md-cat">经营开发 · 决策辅助</div>
+        <h3 class="md-title">经开助手</h3>
+        <p class="md-deck">业绩匹配、信息提炼、背景调研——让 AI 帮你做经营决策。</p>
+        <p class="md-detail"><strong>痛点：</strong>经营开发人员每天面对海量业绩信息，背景调研耗时巨大，难以快速识别高质量线索。</p>
+        <p class="md-detail"><strong>核心：</strong>业绩信息智能匹配 · 业主背景自动调研 · 投标策略辅助生成 · 标书关键信息提炼</p>
+        <div class="md-meta">
+          <span>业绩匹配 · 背景调研 · 策略生成</span>
+          <span class="md-status"><span class="dot"></span>内测中</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="md-card">
+      <div class="md-num">04</div>
+      <div>
+        <div class="md-cat">项目管理 · 全周期</div>
+        <h3 class="md-title">项目时间胶囊</h3>
+        <p class="md-deck">任务工作台、施工台账、轨道追踪——一个系统管好项目全周期。</p>
+        <p class="md-detail"><strong>痛点：</strong>项目部各类台账散落在 Excel、微信、纸质单据中，难以追溯，时间线不清晰。</p>
+        <p class="md-detail"><strong>核心：</strong>任务工作台统一管理 · 施工台账自动归集 · 关键节点轨道追踪 · 复盘报告一键生成</p>
+        <div class="md-meta">
+          <span>任务管理 · 台账归集 · 轨道追踪</span>
+          <span class="md-status"><span class="dot"></span>内测中</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="fb-brand">
+        <div class="fb-logo"><em>信息化</em>改革先锋号</div>
+        <p>做建筑人看得懂、用得上的 AI 期刊。每月末发布，每期一策，每策一用。</p>
+        <div class="fb-slogan">▸ 归零重启 · 自我革命 · 不忘初心</div>
+      </div>
+      <div class="f-col">
+        <h5>本期</h5>
+        <ul>
+          <li><a href="#">头版头条</a></li>
+          <li><a href="#">深度报道</a></li>
+          <li><a href="#">AI 矩阵</a></li>
+          <li><a href="#">下期预告</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>栏目</h5>
+        <ul>
+          <li><a href="#">项目报道</a></li>
+          <li><a href="#">政策解读</a></li>
+          <li><a href="#">数据洞察</a></li>
+          <li><a href="#">工具推荐</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>档案</h5>
+        <ul>
+          <li><a href="#">往期回顾</a></li>
+          <li><a href="#">订阅本刊</a></li>
+          <li><a href="#">投稿箱</a></li>
+          <li><a href="#">编辑部</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>关于</h5>
+        <ul>
+          <li><a href="#">关于本刊</a></li>
+          <li><a href="#">工作组</a></li>
+          <li><a href="#">联系方式</a></li>
+          <li><a href="#">广告合作</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <div>© 2026 四公司信息化改革工作组 · ALL RIGHTS RESERVED</div>
+      <div class="fb-r">
+        <a href="#">隐私政策</a>
+        <a href="#">使用条款</a>
+        <a href="#">备案信息</a>
+        <a href="#">订阅 RSS</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

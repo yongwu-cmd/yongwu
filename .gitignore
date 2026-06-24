@@ -1,0 +1,14 @@
+﻿# Ignore temp verification files
+_verify*.html
+verify_*.html
+verify_*.png
+
+# Ignore OS temp files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Backup files
+*.bak
+*.backup
+*~
