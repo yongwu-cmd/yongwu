@@ -359,10 +359,9 @@ a{text-decoration:none;color:inherit}
 <div class="header-inner">
 <a href="#" class="logo"><div class="logo-icon">锋</div><h1>信息化改革<span>先锋号</span></h1><span class="logo-slogan">归零重启 · 自我革命 · 不忘初心</span></a>
 <ul class="header-nav">
-<li><a href="#" class="active">最新一期</a></li>
-<li><a href="#archive">往期回顾</a></li>
-<li><a href="#modules">AI产品矩阵</a></li>
-<li><a href="#about">关于本刊</a></li>
+<li><a href="#" id="navLatest" class="active" onclick="goLatest(event)">最新一期</a></li>
+<li><a href="#archive" id="navArchive" onclick="goArchive(event)">往期回顾</a></li>
+<li><a href="#about" id="navAbout" onclick="goAbout(event)">关于本刊</a></li>
 </ul>
 <button class="btn-sub" id="headerActionBtn" onclick="subscribeJournal()">订阅本刊</button>
 </div>
@@ -391,7 +390,7 @@ a{text-decoration:none;color:inherit}
 <h2>七大AI模块齐发<br>四公司迈入智能建造新时代</h2>
 <p class="lead">从钢结构智能套料到会议纪要自动生成，从经营决策辅助到项目全周期管理——七个AI产品，全部源于一线工地真实痛点，由四公司信息化改革工作组自主研发。</p>
 <div class="hero-cta-row">
-<a href="#" onclick="showArticle();return false" class="btn-read">📖 阅读本期</a>
+<a href="#" onclick="goLatest();return false" class="btn-read">📖 阅读本期</a>
 <a href="#archive" class="btn-out">📚 往期回顾</a>
 </div>
 </div>
@@ -406,7 +405,7 @@ a{text-decoration:none;color:inherit}
 
 <div class="sec-head" id="archive"><h3>往期回顾</h3><a href="#" class="sec-link">查看全部 →</a></div>
 <div class="issue-grid">
-<div class="issue-card" onclick="showArticle()">
+<div class="issue-card" onclick="goLatest()">
 <div class="ic-top c1"></div>
 <div class="ic-body"><div class="ic-num">ISSUE 001</div><div class="ic-title">创刊号：七大AI模块齐发</div><div class="ic-desc">钢结构套料 · 会议室字号 · 经开助手 · 时间胶囊 · 知识库 · 智能报销 · 会议纪要</div></div>
 <div class="ic-foot"><span>2026.06.10</span><span class="ic-status live">已发布</span></div>
@@ -697,12 +696,29 @@ a{text-decoration:none;color:inherit}
 function subscribeJournal(){
   alert("🎉 订阅成功！\n\n每期发布后，您将第一时间收到《信息化改革先锋号》推送通知。\n\n（本演示版订阅功能即将上线）");
 }
+function isArticleOpen(){
+  var av = document.getElementById('articleView');
+  return av && av.style.display === 'block';
+}
+function goLatest(e){
+  if(e) e.preventDefault();
+  if(isArticleOpen()){
+    hideArticle();
+  } else {
+    showArticle();
+  }
+}
 function showArticle(){
   var av = document.getElementById('articleView');
   if(av){av.style.display='block';window.scrollTo(0,0)}
   // Switch header button to "返回封面" (keep same btn-sub styling)
   var hb = document.getElementById('headerActionBtn');
   if(hb){hb.textContent='← 返回封面';hb.setAttribute('onclick','hideArticle()')}
+  // Update nav active state
+  var navA = document.getElementById('navArchive');
+  var navB = document.getElementById('navAbout');
+  if(navA){navA.setAttribute('onclick','goArchive(event)');navA.setAttribute('href','#archive')}
+  if(navB){navB.setAttribute('onclick','goAbout(event)');navB.setAttribute('href','#about')}
   // Hide cover page elements (everything except top-bar, header, articleView, scripts, styles)
   var all = document.body.children;
   for(var i=0;i<all.length;i++){
@@ -719,6 +735,11 @@ function hideArticle(){
   // Restore header button to "订阅本刊"
   var hb = document.getElementById('headerActionBtn');
   if(hb){hb.textContent='订阅本刊';hb.setAttribute('onclick','subscribeJournal()')}
+  // Restore nav links (just default anchor behavior on cover)
+  var navA = document.getElementById('navArchive');
+  var navB = document.getElementById('navAbout');
+  if(navA){navA.setAttribute('onclick','');navA.setAttribute('href','#archive')}
+  if(navB){navB.setAttribute('onclick','');navB.setAttribute('href','#about')}
   // Restore all hidden elements
   var all = document.body.children;
   for(var i=0;i<all.length;i++){
@@ -728,6 +749,32 @@ function hideArticle(){
     el.style.display = '';
   }
   window.scrollTo(0,0);
+}
+function goArchive(e){
+  if(e) e.preventDefault();
+  if(isArticleOpen()){
+    hideArticle();
+    setTimeout(function(){
+      var target = document.getElementById('archive');
+      if(target){target.scrollIntoView({behavior:'smooth',block:'start'})}
+    }, 100);
+  } else {
+    var target = document.getElementById('archive');
+    if(target){target.scrollIntoView({behavior:'smooth',block:'start'})}
+  }
+}
+function goAbout(e){
+  if(e) e.preventDefault();
+  if(isArticleOpen()){
+    hideArticle();
+    setTimeout(function(){
+      var target = document.getElementById('about');
+      if(target){target.scrollIntoView({behavior:'smooth',block:'start'})}
+    }, 100);
+  } else {
+    var target = document.getElementById('about');
+    if(target){target.scrollIntoView({behavior:'smooth',block:'start'})}
+  }
 }
 
 
