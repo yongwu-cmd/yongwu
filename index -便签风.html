@@ -435,10 +435,10 @@ a{text-decoration:none;color:inherit}
 <div class="mod-item" onclick="jumpToCard('card-capsule')" style="cursor:pointer"><div class="mi-icon">⏳</div><div class="mi-name">项目时间胶囊</div><div class="mi-tag">🔬 开发中</div></div>
 <div class="mod-item" onclick="jumpToCard('card-fontsize')" style="cursor:pointer"><div class="mi-icon">🔤</div><div class="mi-name">会议室字号计算器</div><div class="mi-tag">✅ 已上线</div></div>
 <div class="mod-item" onclick="jumpToCard('card-meeting')" style="cursor:pointer"><div class="mi-icon">🎙️</div><div class="mi-name">自动会议纪要</div><div class="mi-tag">✅ 已上线</div></div>
-<div class="mod-item" onclick="jumpToCard('card-reimburse')" style="cursor:pointer"><div class="mi-icon">🧾</div><div class="mi-name">智能报销助手</div><div class="mi-tag">🔬 内测中</div></div>
-<div class="mod-item" onclick="jumpToCard('card-knowledge')" style="cursor:pointer"><div class="mi-icon">📚</div><div class="mi-name">知识库助手</div><div class="mi-tag">🔬 内测中</div></div>
+<div class="mod-item" onclick="jumpToCard('card-reimburse')" style="cursor:pointer"><div class="mi-icon">🧾</div><div class="mi-name">智能报销助手</div><div class="mi-tag">🔬 开发中</div></div>
+<div class="mod-item" onclick="jumpToCard('card-knowledge')" style="cursor:pointer"><div class="mi-icon">📚</div><div class="mi-name">知识库助手</div><div class="mi-tag">🔬 开发中</div></div>
 <div class="mod-item" onclick="jumpToCard('card-steel')" style="cursor:pointer"><div class="mi-icon">🧮</div><div class="mi-name">钢结构套料AI智算</div><div class="mi-tag">✅ 已上线</div></div>
-<div class="mod-item" onclick="jumpToCard('card-bizhelper')" style="cursor:pointer"><div class="mi-icon">💼</div><div class="mi-name">经开助手</div><div class="mi-tag">🔬 内测中</div></div>
+<div class="mod-item" onclick="jumpToCard('card-bizhelper')" style="cursor:pointer"><div class="mi-icon">💼</div><div class="mi-name">经开助手</div><div class="mi-tag">🔬 需求调研中</div></div>
 </div>
 </div>
 </div>
@@ -643,7 +643,7 @@ a{text-decoration:none;color:inherit}
       <h3><span class="mwc-num">4</span>智能报销助手</h3>
       <div class="mwc-tagline">票据识别、场景分类、单据生成，一站式解决差旅、招待、办公等 28 种报销场景。</div>
     </div>
-    <span class="mwc-status beta">内测中</span>
+    <span class="mwc-status dev">开发中</span>
   </div>
   <div class="mwc-body">
     <div class="mwc-section mwc-pain">
@@ -673,7 +673,7 @@ a{text-decoration:none;color:inherit}
       <h3><span class="mwc-num">5</span>知识库助手</h3>
       <div class="mwc-tagline">把制度、业务、手册、常见问题装进 AI，成为企业的"活字典"——智能问答秒级响应。</div>
     </div>
-    <span class="mwc-status beta">内测中</span>
+    <span class="mwc-status dev">开发中</span>
   </div>
   <div class="mwc-body">
     <div class="mwc-section mwc-pain">
@@ -733,7 +733,7 @@ a{text-decoration:none;color:inherit}
       <h3><span class="mwc-num">7</span>经开助手</h3>
       <div class="mwc-tagline">业绩匹配 · 信息提炼 · 背景调研 —— 经营开发的"第二大脑"，让投标从 3-5 天压到半天。</div>
     </div>
-    <span class="mwc-status beta">内测中</span>
+    <span class="mwc-status plan">需求调研中</span>
   </div>
   <div class="mwc-body">
     <div class="mwc-section mwc-pain">
@@ -784,7 +784,9 @@ a{text-decoration:none;color:inherit}
 
 .mod-item{cursor:pointer;transition:all .25s}
 .mod-item:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,92,158,.15)}
-</style>
+
+.mwc-status.dev{background:#fff3e0;color:#e65100}
+.mwc-status.plan{background:#e8eaf6;color:#37474f}</style>
 <div class="video-overlay" id="videoOverlay" onclick="closeVideo()">
   <span class="video-close" onclick="event.stopPropagation();closeVideo()">×</span>
   <video id="videoPlayer" controls autoplay></video>
