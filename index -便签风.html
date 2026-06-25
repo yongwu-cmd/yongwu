@@ -675,10 +675,11 @@ a{text-decoration:none;color:inherit}
 
 <!-- ==== VIDEO OVERLAY (for 操作教程) ==== -->
 <style>
-.video-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.92);z-index:10000;align-items:center;justify-content:center;cursor:pointer}
+.video-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.92);z-index:99999;align-items:center;justify-content:center;cursor:pointer}
 .video-overlay.show{display:flex}
 .video-overlay video{max-width:90vw;max-height:85vh;border-radius:8px;background:#000}
-.video-close{position:absolute;top:30px;right:30px;color:#fff;font-size:40px;cursor:pointer;background:rgba(0,0,0,.4);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;z-index:10001}
+.video-close{position:absolute;top:80px;right:30px;color:#fff;font-size:40px;cursor:pointer;background:rgba(0,0,0,.4);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;z-index:100000;box-shadow:0 2px 12px rgba(0,0,0,.5);transition:all .25s}
+.video-close:hover{background:#c62828;transform:scale(1.1)}
 .video-overlay:hover .video-close{background:rgba(255,255,255,.15)}
 
 .btn-back-cover{background:#fff;color:var(--blue-dark);border:2px solid #fff;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:600;transition:all .25s}
