@@ -432,13 +432,13 @@ a{text-decoration:none;color:inherit}
 <div class="sec-label">AI Product Matrix</div>
 <h3>七大AI产品矩阵</h3>
 <div class="mod-grid">
-<div class="mod-item"><div class="mi-icon">⏳</div><div class="mi-name">项目时间胶囊</div><div class="mi-tag">🔬 开发中</div></div>
-<div class="mod-item"><div class="mi-icon">🔤</div><div class="mi-name">会议室字号计算器</div><div class="mi-tag">✅ 已上线</div></div>
-<div class="mod-item"><div class="mi-icon">🎙️</div><div class="mi-name">自动会议纪要</div><div class="mi-tag">✅ 已上线</div></div>
-<div class="mod-item"><div class="mi-icon">🧾</div><div class="mi-name">智能报销助手</div><div class="mi-tag">🔬 开发中</div></div>
-<div class="mod-item"><div class="mi-icon">📚</div><div class="mi-name">知识库助手</div><div class="mi-tag">🔬 开发中</div></div>
-<div class="mod-item"><div class="mi-icon">🧮</div><div class="mi-name">钢结构套料AI智算</div><div class="mi-tag">🔬 实测中</div></div>
-<div class="mod-item"><div class="mi-icon">💼</div><div class="mi-name">经开助手</div><div class="mi-tag">🔬 内测中</div></div>
+<div class="mod-item" onclick="jumpToCard('card-capsule')" style="cursor:pointer"><div class="mi-icon">⏳</div><div class="mi-name">项目时间胶囊</div><div class="mi-tag">🔬 开发中</div></div>
+<div class="mod-item" onclick="jumpToCard('card-fontsize')" style="cursor:pointer"><div class="mi-icon">🔤</div><div class="mi-name">会议室字号计算器</div><div class="mi-tag">✅ 已上线</div></div>
+<div class="mod-item" onclick="jumpToCard('card-meeting')" style="cursor:pointer"><div class="mi-icon">🎙️</div><div class="mi-name">自动会议纪要</div><div class="mi-tag">✅ 已上线</div></div>
+<div class="mod-item" onclick="jumpToCard('card-reimburse')" style="cursor:pointer"><div class="mi-icon">🧾</div><div class="mi-name">智能报销助手</div><div class="mi-tag">🔬 内测中</div></div>
+<div class="mod-item" onclick="jumpToCard('card-knowledge')" style="cursor:pointer"><div class="mi-icon">📚</div><div class="mi-name">知识库助手</div><div class="mi-tag">🔬 内测中</div></div>
+<div class="mod-item" onclick="jumpToCard('card-steel')" style="cursor:pointer"><div class="mi-icon">🧮</div><div class="mi-name">钢结构套料AI智算</div><div class="mi-tag">✅ 已上线</div></div>
+<div class="mod-item" onclick="jumpToCard('card-bizhelper')" style="cursor:pointer"><div class="mi-icon">💼</div><div class="mi-name">经开助手</div><div class="mi-tag">🔬 内测中</div></div>
 </div>
 </div>
 </div>
@@ -539,7 +539,7 @@ a{text-decoration:none;color:inherit}
 
 <div class="modules-showcase">
 
-<div class="module-website-card c1">
+<div class="module-website-card c1" id="card-capsule">
   <div class="ms-aside even" style="--ms-accent:#e64a19;--ms-accent-light:#fbe9e7">
     <div class="aside-quote">
       <div class="aq-title">给工地装上<br>一个黑匣子</div>
@@ -569,7 +569,7 @@ a{text-decoration:none;color:inherit}
   <div class="mwc-footer"><button class="btn-mwc" onclick="alert('📖 操作教程即将上线！')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="alert('🚀 测试接口即将开放！')"><span>🔗 测试接口</span></button></div>
 </div>
 
-<div class="module-website-card c2">
+<div class="module-website-card c2" id="card-fontsize">
   <div class="ms-aside even" style="--ms-accent:#6c5ce7;--ms-accent-light:#ede7f6">
     <div class="aside-quote">
       <div class="aq-title">让每一排<br>都看得清</div>
@@ -599,7 +599,7 @@ a{text-decoration:none;color:inherit}
   <div class="mwc-footer"><button class="btn-mwc" onclick="playVideo('image/宣传视频/会议室字号计算器.mp4')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="window.open('https://ciaraaa.atoms.world/','_blank')"><span>🔗 测试接口</span></button></div>
 </div>
 
-<div class="module-website-card c7">
+<div class="module-website-card c7" id="card-meeting">
   <div class="ms-aside even" style="--ms-accent:#37474f;--ms-accent-light:#e8eaf6">
     <div class="aside-quote">
       <div class="aq-title">开会不用<br>埋头记笔记</div>
@@ -629,7 +629,7 @@ a{text-decoration:none;color:inherit}
   <div class="mwc-footer"><button class="btn-mwc" onclick="playVideo('image/宣传视频/自动会议纪要.mp4')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="window.open('https://lthx-dev.top/tools/meeting/','_blank')"><span>🔗 测试接口</span></button></div>
 </div>
 
-<div class="module-website-card c6">
+<div class="module-website-card c6" id="card-reimburse">
   <div class="ms-aside even" style="--ms-accent:#c62828;--ms-accent-light:#fce4ec">
     <div class="aside-quote">
       <div class="aq-title">把报销员<br>从粘贴里解放</div>
@@ -659,7 +659,7 @@ a{text-decoration:none;color:inherit}
   <div class="mwc-footer"><button class="btn-mwc" onclick="playVideo('image/宣传视频/智能报销助手.mp4')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="window.open('https://lthx-dev.top/tools/reimbursement/','_blank')"><span>🔗 测试接口</span></button></div>
 </div>
 
-<div class="module-website-card c5">
+<div class="module-website-card c5" id="card-knowledge">
   <div class="ms-aside even" style="--ms-accent:#00838f;--ms-accent-light:#e0f7fa">
     <div class="aside-quote">
       <div class="aq-title">把企业经验<br>装进 AI</div>
@@ -689,7 +689,7 @@ a{text-decoration:none;color:inherit}
   <div class="mwc-footer"><button class="btn-mwc" onclick="alert('📖 操作教程即将上线！')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="window.open('https://lthx-dev.top/projects/rag.html','_blank')"><span>🔗 测试接口</span></button></div>
 </div>
 
-<div class="module-website-card c3">
+<div class="module-website-card c3" id="card-steel">
   <div class="ms-aside even" style="--ms-accent:#00897b;--ms-accent-light:#e0f2f1">
     <div class="aside-quote">
       <div class="aq-title">让每一根<br>型材都算透</div>
@@ -719,7 +719,7 @@ a{text-decoration:none;color:inherit}
   <div class="mwc-footer"><button class="btn-mwc" onclick="alert('📖 操作教程即将上线！')"><span>📖 操作教程</span></button><button class="btn-mwc" onclick="window.open('https://ciaraaa.atoms.world/','_blank')"><span>🔗 测试接口</span></button></div>
 </div>
 
-<div class="module-website-card c4">
+<div class="module-website-card c4" id="card-bizhelper">
   <div class="ms-aside even" style="--ms-accent:#e64a19;--ms-accent-light:#fbe9e7">
     <div class="aside-quote">
       <div class="aq-title">让经营人员<br>拥有第二大脑</div>
@@ -781,12 +781,36 @@ a{text-decoration:none;color:inherit}
 .av-footer .footer-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .av-footer .footer-logo{font-size:18px;font-weight:800;letter-spacing:2px}
 .av-footer .footer-info{font-size:12px;opacity:.7;text-align:right;line-height:1.8}
+
+.mod-item{cursor:pointer;transition:all .25s}
+.mod-item:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,92,158,.15)}
 </style>
 <div class="video-overlay" id="videoOverlay" onclick="closeVideo()">
   <span class="video-close" onclick="event.stopPropagation();closeVideo()">×</span>
   <video id="videoPlayer" controls autoplay></video>
 </div>
 <script>
+function jumpToCard(cardId){
+  // Show article view if not already open
+  var av = document.getElementById('articleView');
+  if(!av || av.style.display !== 'block'){
+    if(typeof showArticle === 'function') showArticle();
+  }
+  // Small delay to let article view render, then scroll to card
+  setTimeout(function(){
+    var card = document.getElementById(cardId);
+    if(card){
+      card.scrollIntoView({behavior:'smooth',block:'center'});
+      // Visual highlight
+      card.style.boxShadow = '0 0 30px rgba(26,92,158,.6)';
+      card.style.transform = 'rotate(0) translateY(-4px) scale(1.012)';
+      setTimeout(function(){
+        card.style.boxShadow = '';
+        card.style.transform = '';
+      }, 1500);
+    }
+  }, 400);
+}
 function subscribeJournal(){
   alert("🎉 订阅成功！\n\n每期发布后，您将第一时间收到《信息化改革先锋号》推送通知。\n\n（本演示版订阅功能即将上线）");
 }
