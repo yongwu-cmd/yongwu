@@ -89,14 +89,6 @@ a{text-decoration:none;color:inherit}
 .ic-status{font-weight:700;font-size:10px;letter-spacing:1px;padding:2px 10px;border-radius:3px}
 .ic-status.live{background:#d4edda;color:#155724}
 .ic-status.upcoming{background:#fff3cd;color:#856404}
-.issue-card:nth-child(1){transform:translateX(-50%) scale(1.08);z-index:4;left:50%;top:50%;margin-top:-165px}
-.issue-card:nth-child(2){transform:translateX(-60%) rotateY(28deg) scale(0.72);z-index:3;left:16%;top:50%;margin-top:-150px;opacity:.80}
-.issue-card:nth-child(3){transform:translateX(-60%) rotateY(-22deg) scale(0.68);z-index:2;left:78%;top:50%;margin-top:-148px;opacity:.70}
-.issue-card:nth-child(4){transform:translateX(-50%) rotateY(-40deg) scale(0.60);z-index:1;left:92%;top:50%;margin-top:-142px;opacity:.58}
-.issue-card:nth-child(1):hover{transform:translateX(-50%) scale(1.14);z-index:10;box-shadow:0 10px 35px rgba(26,92,158,.3)}
-.issue-card:nth-child(2):hover{transform:translateX(-60%) rotateY(14deg) scale(.80);z-index:10;opacity:1;box-shadow:0 8px 28px rgba(0,0,0,.18)}
-.issue-card:nth-child(3):hover{transform:translateX(-60%) rotateY(-10deg) scale(.76);z-index:10;opacity:1;box-shadow:0 8px 28px rgba(0,0,0,.18)}
-.issue-card:nth-child(4):hover{transform:translateX(-50%) rotateY(-20deg) scale(.70);z-index:10;opacity:1;box-shadow:0 8px 28px rgba(0,0,0,.18)}
 
 /* modules */
 .modules-section{background:linear-gradient(180deg,#fff 0%,#f0f4ff 30%,#fdf2f8 65%,#fff9ed 100%);padding:48px 0;margin-top:8px;position:relative}
@@ -407,32 +399,60 @@ a{text-decoration:none;color:inherit}
 </div>
 </section>
 <div class="sec-head" id="archive"><h3>往期回顾</h3><a href="#" class="sec-link">查看全部 →</a></div>
-
-<div class="carousel-wrap">
-<button class="carousel-arrow carousel-left" onclick="rotateCarousel(-1)" title="上一期">&#9664;</button>
-<div class="issue-grid">
-<div class="issue-card" onclick="goLatest()">
-<div class="ic-top c1"></div>
-<div class="ic-body"><div class="ic-num">ISSUE 001</div><div class="ic-title">创刊号：七大AI模块齐发</div><div class="ic-desc">钢结构套料 · 会议室字号 · 经开助手 · 时间胶囊 · 知识库 · 智能报销 · 会议纪要</div></div>
-<div class="ic-foot"><span>2026年6月</span><span class="ic-status live">已发布</span></div>
+<div class="archive-carousel" id="archiveCarousel">
+  <button class="ac-arrow ac-prev" onclick="acGo(-1)" title="上一期"></button>
+  <div class="ac-viewport">
+    <div class="ac-track" id="acTrack">
+      <div class="ac-card" data-index="0" onclick="acClickCard(0)">
+        <div class="ac-card-inner">
+          <span class="ac-num">ISSUE 001</span>
+          <h4 class="ac-title">创刊号：七大AI模块齐发</h4>
+          <p class="ac-desc">钢结构套料 · 会议室字号 · 经开助手 · 时间胶囊 · 知识库 · 智能报销 · 会议纪要</p>
+          <span class="ac-date">2026年6月 · 已发布</span>
+        </div>
+      </div>
+      <div class="ac-card" data-index="1">
+        <div class="ac-card-inner">
+          <span class="ac-num">ISSUE 002</span>
+          <h4 class="ac-title">经开助手：让AI帮你做经营决策</h4>
+          <p class="ac-desc">业绩匹配、信息提炼、背景调研 —— 经营开发的第二大脑</p>
+          <span class="ac-date">2026年7月 · 即将发布</span>
+        </div>
+      </div>
+      <div class="ac-card" data-index="2">
+        <div class="ac-card-inner">
+          <span class="ac-num">ISSUE 003</span>
+          <h4 class="ac-title">智能报销助手：告别贴票烦恼</h4>
+          <p class="ac-desc">票据OCR识别、自动填单、智能审单 —— 报销从2天压到15分钟</p>
+          <span class="ac-date">2026年8月 · 即将发布</span>
+        </div>
+      </div>
+      <div class="ac-card" data-index="3">
+        <div class="ac-card-inner">
+          <span class="ac-num">ISSUE 004</span>
+          <h4 class="ac-title">项目时间胶囊：工地的黑匣子</h4>
+          <p class="ac-desc">任务工作台、施工台账、轨道追踪 —— 一个系统管好项目全周期</p>
+          <span class="ac-date">2026年9月 · 即将发布</span>
+        </div>
+      </div>
+      <div class="ac-card" data-index="4">
+        <div class="ac-card-inner">
+          <span class="ac-num">ISSUE 005</span>
+          <h4 class="ac-title">知识库助手：企业的活字典</h4>
+          <p class="ac-desc">内部制度秒级检索、工艺标准自动匹配、案例经验分类沉淀 —— 把企业经验装进AI</p>
+          <span class="ac-date">2026年10月 · 即将发布</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="ac-arrow ac-next" onclick="acGo(1)" title="下一期"></button>
 </div>
-<div class="issue-card">
-<div class="ic-top c2"></div>
-<div class="ic-body"><div class="ic-num">ISSUE 002</div><div class="ic-title">经开助手：让AI帮你做经营决策</div><div class="ic-desc">业绩匹配、信息提炼、背景调研——经营开发的第二大脑</div></div>
-<div class="ic-foot"><span>2026年7月</span><span class="ic-status upcoming">即将发布</span></div>
-</div>
-<div class="issue-card">
-<div class="ic-top c3"></div>
-<div class="ic-body"><div class="ic-num">ISSUE 003</div><div class="ic-title">智能报销助手：告别贴票烦恼</div><div class="ic-desc">票据OCR识别、自动填单、智能审单——报销从2天压到15分钟</div></div>
-<div class="ic-foot"><span>2026年8月</span><span class="ic-status upcoming">即将发布</span></div>
-</div>
-<div class="issue-card">
-<div class="ic-top c4"></div>
-<div class="ic-body"><div class="ic-num">ISSUE 004</div><div class="ic-title">项目时间胶囊：工地的黑匣子</div><div class="ic-desc">任务工作台、施工台账、轨道追踪——一个系统管好项目全周期</div></div>
-<div class="ic-foot"><span>2026年9月</span><span class="ic-status upcoming">即将发布</span></div>
-</div>
-</div>
-<button class="carousel-arrow carousel-right" onclick="rotateCarousel(1)" title="下一期">&#9654;</button>
+<div class="ac-indicators">
+  <button class="ac-dot active" onclick="acGoTo(0)"></button>
+  <button class="ac-dot" onclick="acGoTo(1)"></button>
+  <button class="ac-dot" onclick="acGoTo(2)"></button>
+  <button class="ac-dot" onclick="acGoTo(3)"></button>
+  <button class="ac-dot" onclick="acGoTo(4)"></button>
 </div>
 
 <section class="modules-section" id="modules">
@@ -815,12 +835,43 @@ document.addEventListener('DOMContentLoaded',initCarousel);
 
 .mwc-status.dev{background:#fff3e0;color:#e65100}
 .mwc-status.plan{background:#e8eaf6;color:#37474f}
-.carousel-wrap{position:relative;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center}
-.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:20;background:var(--white);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--blue);transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,.08);outline:none}
-.carousel-arrow:hover{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 15px rgba(26,92,158,.3)}
-.carousel-left{left:8px}
-.carousel-right{right:8px}
-@media(max-width:768px){.carousel-arrow{width:36px;height:36px;font-size:14px}.carousel-left{left:2px}.carousel-right{right:2px}}
+
+/* ===== 往期回顾 3D 文字卡片轮播 ===== */
+.archive-carousel{position:relative;max-width:1100px;margin:48px auto 60px;padding:0 60px;display:flex;align-items:center;justify-content:center;perspective:1400px;user-select:none}
+.ac-viewport{overflow:visible;width:100%;position:relative;height:360px}
+.ac-track{display:flex;align-items:center;justify-content:center;width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.25,.1,.25,1)}
+.ac-card{position:absolute;width:400px;flex-shrink:0;transition:all .6s cubic-bezier(.25,.1,.25,1);cursor:default;transform-style:preserve-3d;backface-visibility:hidden;pointer-events:none}
+.ac-card.active{pointer-events:auto;cursor:pointer}
+.ac-card-inner{background:var(--white);border-radius:10px;padding:36px 32px;box-shadow:0 2px 8px rgba(0,0,0,.06);border:1px solid var(--line);position:relative;overflow:hidden}
+.ac-card-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.ac-card[data-index="1"] .ac-card-inner::before{background:linear-gradient(90deg,#6c5ce7,#a29bfe)}
+.ac-card[data-index="2"] .ac-card-inner::before{background:linear-gradient(90deg,#c62828,#ef5350)}
+.ac-card[data-index="3"] .ac-card-inner::before{background:linear-gradient(90deg,#e64a19,#ff7043)}
+.ac-card[data-index="4"] .ac-card-inner::before{background:linear-gradient(90deg,#00838f,#00acc1)}
+.ac-num{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gold);margin-bottom:10px;text-transform:uppercase}
+.ac-title{font-size:18px;font-weight:800;line-height:1.4;margin-bottom:10px;letter-spacing:-.2px;color:var(--dark)}
+.ac-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.ac-date{font-size:11px;color:var(--muted);font-weight:500}
+.ac-card.active .ac-card-inner{box-shadow:0 12px 40px rgba(26,92,158,.15);border-color:rgba(26,92,158,.15)}
+.ac-card.active .ac-num{color:var(--blue);font-size:12px}
+.ac-card.active .ac-title{font-size:20px}
+/* Arrows */
+.ac-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:20;background:var(--white);border:1px solid var(--line);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;box-shadow:0 2px 12px rgba(0,0,0,.08);outline:none;flex-shrink:0}
+.ac-arrow::before{content:'';display:block;width:10px;height:10px;border-right:2px solid var(--blue);border-top:2px solid var(--blue)}
+.ac-prev{left:0}
+.ac-prev::before{transform:rotate(-135deg);margin-left:3px}
+.ac-next{right:0}
+.ac-next::before{transform:rotate(45deg);margin-right:3px}
+.ac-arrow:hover{background:var(--blue);border-color:var(--blue);box-shadow:0 6px 20px rgba(26,92,158,.25)}
+.ac-arrow:hover::before{border-color:#fff}
+/* Indicators */
+.ac-indicators{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.ac-dot{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:all .3s;border:none;outline:none;padding:0}
+.ac-dot.active{background:var(--blue);width:28px;border-radius:4px}
+/* Responsive */
+@media(max-width:1024px){.archive-carousel{padding:0 50px}.ac-card{width:340px}.ac-card-inner{padding:28px 24px}}
+@media(max-width:768px){.archive-carousel{padding:0 44px;margin:32px auto 40px}.ac-card{width:280px}.ac-card-inner{padding:24px 20px}.ac-title{font-size:16px}.ac-card.active .ac-title{font-size:17px}.ac-arrow{width:40px;height:40px}.ac-viewport{height:320px}}
+@media(max-width:480px){.archive-carousel{padding:0 38px}.ac-card{width:240px}.ac-card-inner{padding:20px 16px}.ac-title{font-size:14px}.ac-card.active .ac-title{font-size:15px}.ac-desc{font-size:11px}.ac-viewport{height:290px}}
 </style>
 <div class="video-overlay" id="videoOverlay" onclick="closeVideo()">
   <span class="video-close" onclick="event.stopPropagation();closeVideo()">×</span>
@@ -936,4 +987,95 @@ function goAbout(e){
 function playVideo(src){var v=document.getElementById("videoPlayer");v.src=src;document.getElementById("videoOverlay").classList.add("show");v.play().catch(function(e){console.log("play error",e)})}
 function closeVideo(){var v=document.getElementById("videoPlayer");v.pause();v.removeAttribute("src");v.load();document.getElementById("videoOverlay").classList.remove("show")}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeVideo()});
+</script>
+
+<script>
+/* ===== 往期回顾 3D 文字卡片轮播 ===== */
+var acCurrent = 0;
+var acTotal = 5;
+var acDragStart = 0;
+var acDragDelta = 0;
+var acIsDragging = false;
+
+function acInit(){
+  acUpdate();
+  // Touch drag support
+  var vp = document.getElementById('archiveCarousel');
+  if(!vp) return;
+  vp.addEventListener('mousedown',acDragStart_);
+  vp.addEventListener('touchstart',acDragStart_,{passive:false});
+  vp.addEventListener('mousemove',acDragMove_);
+  vp.addEventListener('touchmove',acDragMove_,{passive:false});
+  vp.addEventListener('mouseup',acDragEnd_);
+  vp.addEventListener('touchend',acDragEnd_);
+  vp.addEventListener('mouseleave',acDragEnd_);
+}
+function acDragStart_(e){
+  acIsDragging=true;
+  acDragDelta=0;
+  acDragStart=(e.touches?e.touches[0].clientX:e.clientX)||0;
+  e.preventDefault&&e.preventDefault();
+}
+function acDragMove_(e){
+  if(!acIsDragging) return;
+  var x=(e.touches?e.touches[0].clientX:e.clientX)||0;
+  acDragDelta=x-acDragStart;
+}
+function acDragEnd_(){
+  if(!acIsDragging) return;
+  acIsDragging=false;
+  if(Math.abs(acDragDelta)>60){
+    acGo(acDragDelta<0?1:-1);
+  }
+  acDragDelta=0;
+}
+function acGo(dir){
+  acCurrent=(acCurrent+dir+acTotal)%acTotal;
+  acUpdate();
+}
+function acGoTo(idx){
+  if(idx===acCurrent) return;
+  acCurrent=idx;
+  acUpdate();
+}
+function acClickCard(idx){
+  if(idx!==acCurrent) return;
+  // Jump to article view (same as clicking 阅读本期)
+  if(typeof goLatest==='function') goLatest();
+  else if(typeof showArticle==='function') showArticle();
+}
+function acUpdate(){
+  var cards=document.querySelectorAll('.ac-card');
+  if(!cards.length) return;
+  cards.forEach(function(card,i){
+    var offset=i-acCurrent;
+    // Wrap-around logic for infinite feel
+    var wrapOffset=offset;
+    if(offset>2) wrapOffset=offset-acTotal;
+    if(offset<-2) wrapOffset=offset+acTotal;
+    var absOffset=Math.abs(wrapOffset);
+    var isActive=absOffset===0;
+    // Position calculation
+    var translateX=wrapOffset*130;   // horizontal spacing
+    var rotateY=wrapOffset*22;       // Y rotation for 3D arc
+    var translateZ=-absOffset*180;   // push back
+    var scale=1-absOffset*0.12;
+    var opacity=1-absOffset*0.28;
+    var zIndex=5-absOffset;
+    // Apply transforms
+    card.style.transform='translateX('+translateX+'px) translateZ('+translateZ+'px) rotateY('+rotateY+'deg) scale('+scale+')';
+    card.style.zIndex=zIndex;
+    card.style.opacity=Math.max(opacity,0.35);
+    // Active state
+    if(isActive){
+      card.classList.add('active');
+    } else {
+      card.classList.remove('active');
+    }
+  });
+  // Update dots
+  var dots=document.querySelectorAll('.ac-dot');
+  dots.forEach(function(d,i){d.classList.toggle('active',i===acCurrent)});
+}
+document.addEventListener('DOMContentLoaded',acInit);
 </script>
