@@ -89,14 +89,14 @@ a{text-decoration:none;color:inherit}
 .ic-status{font-weight:700;font-size:10px;letter-spacing:1px;padding:2px 10px;border-radius:3px}
 .ic-status.live{background:#d4edda;color:#155724}
 .ic-status.upcoming{background:#fff3cd;color:#856404}
-.issue-card:nth-child(1){transform:translateX(-50%) scale(1.08);z-index:4;left:50%;top:50%;margin-top:-170px}
-.issue-card:nth-child(2){transform:translateX(-70%) rotateY(22deg) scale(0.78);z-index:3;left:35%;top:50%;margin-top:-150px;opacity:.85}
-.issue-card:nth-child(3){transform:translateX(-30%) rotateY(-18deg) scale(0.72);z-index:2;left:50%;top:50%;margin-top:-145px;opacity:.75}
-.issue-card:nth-child(4){transform:translateX(10%) rotateY(-33deg) scale(0.66);z-index:1;left:58%;top:50%;margin-top:-140px;opacity:.65}
-.issue-card:nth-child(1):hover{transform:translateX(-50%) scale(1.13);z-index:10;box-shadow:0 8px 30px rgba(26,92,158,.25)}
-.issue-card:nth-child(2):hover{transform:translateX(-70%) rotateY(10deg) scale(.85);z-index:10;opacity:1;box-shadow:0 8px 30px rgba(0,0,0,.15)}
-.issue-card:nth-child(3):hover{transform:translateX(-30%) rotateY(-8deg) scale(.8);z-index:10;opacity:1;box-shadow:0 8px 30px rgba(0,0,0,.15)}
-.issue-card:nth-child(4):hover{transform:translateX(10%) rotateY(-18deg) scale(.75);z-index:10;opacity:1;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.issue-card:nth-child(1){transform:translateX(-50%) scale(1.08);z-index:4;left:50%;top:50%;margin-top:-165px}
+.issue-card:nth-child(2){transform:translateX(-60%) rotateY(28deg) scale(0.72);z-index:3;left:16%;top:50%;margin-top:-150px;opacity:.80}
+.issue-card:nth-child(3){transform:translateX(-60%) rotateY(-22deg) scale(0.68);z-index:2;left:78%;top:50%;margin-top:-148px;opacity:.70}
+.issue-card:nth-child(4){transform:translateX(-50%) rotateY(-40deg) scale(0.60);z-index:1;left:92%;top:50%;margin-top:-142px;opacity:.58}
+.issue-card:nth-child(1):hover{transform:translateX(-50%) scale(1.14);z-index:10;box-shadow:0 10px 35px rgba(26,92,158,.3)}
+.issue-card:nth-child(2):hover{transform:translateX(-60%) rotateY(14deg) scale(.80);z-index:10;opacity:1;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.issue-card:nth-child(3):hover{transform:translateX(-60%) rotateY(-10deg) scale(.76);z-index:10;opacity:1;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.issue-card:nth-child(4):hover{transform:translateX(-50%) rotateY(-20deg) scale(.70);z-index:10;opacity:1;box-shadow:0 8px 28px rgba(0,0,0,.18)}
 
 /* modules */
 .modules-section{background:linear-gradient(180deg,#fff 0%,#f0f4ff 30%,#fdf2f8 65%,#fff9ed 100%);padding:48px 0;margin-top:8px;position:relative}
@@ -406,8 +406,10 @@ a{text-decoration:none;color:inherit}
 <div class="stat-box"><div class="sb-num">5min</div><div class="sb-label">纪要生成时间</div></div>
 </div>
 </section>
-
 <div class="sec-head" id="archive"><h3>往期回顾</h3><a href="#" class="sec-link">查看全部 →</a></div>
+
+<div class="carousel-wrap">
+<button class="carousel-arrow carousel-left" onclick="rotateCarousel(-1)" title="上一期">&#9664;</button>
 <div class="issue-grid">
 <div class="issue-card" onclick="goLatest()">
 <div class="ic-top c1"></div>
@@ -429,6 +431,8 @@ a{text-decoration:none;color:inherit}
 <div class="ic-body"><div class="ic-num">ISSUE 004</div><div class="ic-title">项目时间胶囊：工地的黑匣子</div><div class="ic-desc">任务工作台、施工台账、轨道追踪——一个系统管好项目全周期</div></div>
 <div class="ic-foot"><span>2026年9月</span><span class="ic-status upcoming">即将发布</span></div>
 </div>
+</div>
+<button class="carousel-arrow carousel-right" onclick="rotateCarousel(1)" title="下一期">&#9654;</button>
 </div>
 
 <section class="modules-section" id="modules">
@@ -772,6 +776,30 @@ a{text-decoration:none;color:inherit}
 
 <!-- end of articleView -->
 
+<script>
+var carouselCards=[],carouselCenter=0;
+function initCarousel(){
+  var grid=document.querySelector('.issue-grid');
+  if(!grid) return;
+  carouselCards=Array.from(grid.querySelectorAll('.issue-card'));
+}
+function rotateCarousel(dir){
+  if(!carouselCards.length) initCarousel();
+  if(!carouselCards.length) return;
+  var grid=document.querySelector('.issue-grid');
+  if(!grid) return;
+  carouselCenter=(carouselCenter+dir+carouselCards.length)%carouselCards.length;
+  // Move first child to last (dir>0=right) or last child to first (dir<0=left)
+  if(dir>0){
+    grid.appendChild(carouselCards[0]);
+    carouselCards.push(carouselCards.shift());
+  } else {
+    grid.insertBefore(carouselCards[carouselCards.length-1],carouselCards[0]);
+    carouselCards.unshift(carouselCards.pop());
+  }
+}
+document.addEventListener('DOMContentLoaded',initCarousel);
+</script>
 <!-- ==== VIDEO OVERLAY (for 操作教程) ==== -->
 <style>
 .video-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.92);z-index:99999;align-items:center;justify-content:center;cursor:pointer}
@@ -786,7 +814,14 @@ a{text-decoration:none;color:inherit}
 .mod-item:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,92,158,.15)}
 
 .mwc-status.dev{background:#fff3e0;color:#e65100}
-.mwc-status.plan{background:#e8eaf6;color:#37474f}</style>
+.mwc-status.plan{background:#e8eaf6;color:#37474f}
+.carousel-wrap{position:relative;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:20;background:var(--white);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--blue);transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,.08);outline:none}
+.carousel-arrow:hover{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 15px rgba(26,92,158,.3)}
+.carousel-left{left:8px}
+.carousel-right{right:8px}
+@media(max-width:768px){.carousel-arrow{width:36px;height:36px;font-size:14px}.carousel-left{left:2px}.carousel-right{right:2px}}
+</style>
 <div class="video-overlay" id="videoOverlay" onclick="closeVideo()">
   <span class="video-close" onclick="event.stopPropagation();closeVideo()">×</span>
   <video id="videoPlayer" controls autoplay></video>
