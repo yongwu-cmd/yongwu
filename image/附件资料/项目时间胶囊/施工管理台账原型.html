@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>项目任务项动态台账原型</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --panel: rgba(255,255,255,0.92);
+      --line: #e6ecf5;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2f6df6;
+      --primary-soft: #ecf3ff;
+      --green: #1f9d68;
+      --green-soft: #ebf9f1;
+      --orange: #f59e0b;
+      --orange-soft: #fff5dd;
+      --red: #e24b4b;
+      --red-soft: #fdecec;
+      --cyan: #12a3b4;
+      --cyan-soft: #e7f9fc;
+      --shadow: 0 14px 34px rgba(28, 44, 84, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(47,109,246,0.08), transparent 24%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+    }
+
+    .page {
+      width: 1920px;
+      min-height: 1080px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .title p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .chip {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.86);
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      color: #445066;
+      backdrop-filter: blur(10px);
+    }
+
+    .chip.primary {
+      background: var(--primary-soft);
+      border-color: #dbe5ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid rgba(230,236,245,0.95);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+    }
+
+    .stat .label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .stat .value {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat .tip {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .blue .value { color: var(--primary); }
+    .green .value { color: var(--green); }
+    .orange .value { color: var(--orange); }
+    .red .value { color: var(--red); }
+    .cyan .value { color: var(--cyan); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      min-height: 860px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(230,236,245,0.95);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid #edf1f7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .card-head p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tree-tools,
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid #dce4f2;
+      background: #fff;
+      color: #425169;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #2f6df6 0%, #5b8bf8 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 10px 22px rgba(47,109,246,0.22);
+    }
+
+    .tree-body {
+      padding: 14px 14px 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .search {
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f8fbff;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      color: #8792a6;
+      font-size: 13px;
+    }
+
+    .tree-group {
+      border: 1px solid #e9eef7;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fbfcff;
+    }
+
+    .tree-node {
+      padding: 13px 14px;
+      border-bottom: 1px solid #eef2f8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .tree-node:last-child { border-bottom: none; }
+
+    .tree-node.level-1 {
+      background: linear-gradient(90deg, #eef7df 0%, #f8fbf1 100%);
+      font-weight: 800;
+    }
+
+    .tree-node.level-2 {
+      padding-left: 28px;
+      color: #2d3748;
+    }
+
+    .tree-node.level-3 {
+      padding-left: 46px;
+      color: #445066;
+    }
+
+    .tree-node.active {
+      background: linear-gradient(90deg, #edf4ff 0%, #f7faff 100%);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .node-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9aa6ba;
+      flex: 0 0 auto;
+    }
+
+    .dot.primary { background: var(--primary); }
+    .dot.green { background: var(--green); }
+    .dot.orange { background: var(--orange); }
+
+    .badge {
+      padding: 0 9px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .b-blue { background: var(--primary-soft); color: var(--primary); }
+    .b-green { background: var(--green-soft); color: var(--green); }
+    .b-orange { background: var(--orange-soft); color: #c67d00; }
+    .b-red { background: var(--red-soft); color: var(--red); }
+
+    .main-head {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid #edf1f7;
+      display: grid;
+      gap: 14px;
+    }
+
+    .selected {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .selected h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .selected p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #f8fbff;
+      border: 1px solid #e5ebf5;
+      font-size: 12px;
+      color: #556176;
+    }
+
+    .main-body {
+      padding: 14px 18px 18px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 14px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter {
+      min-width: 120px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid #dce4f2;
+      background: #fff;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      color: #526076;
+    }
+
+    .sub-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .mini {
+      border-radius: 14px;
+      border: 1px solid #e7edf6;
+      background: #fbfcff;
+      padding: 13px 14px;
+    }
+
+    .mini .k {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .mini .v {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .table-wrap {
+      border: 1px solid #e7edf6;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      min-height: 560px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 54px 1.5fr 0.75fr 0.75fr 0.8fr 0.8fr 0.8fr 0.7fr 0.9fr 0.8fr 80px;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid #edf1f7;
+      font-size: 12px;
+    }
+
+    .row.head {
+      background: #f6f9ff;
+      color: #5b6679;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .row:last-child { border-bottom: none; }
+
+    .task-name {
+      display: grid;
+      gap: 4px;
+    }
+
+    .task-name strong {
+      font-size: 13px;
+    }
+
+    .task-sub {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .highlight {
+      background: linear-gradient(90deg, rgba(47,109,246,0.06) 0%, rgba(47,109,246,0.02) 100%);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      border-radius: 999px;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .s-normal { background: var(--primary-soft); color: var(--primary); }
+    .s-done { background: var(--green-soft); color: var(--green); }
+    .s-risk { background: var(--orange-soft); color: #c67d00; }
+    .s-overdue { background: var(--red-soft); color: var(--red); }
+
+    .foot-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="topbar">
+      <div class="title">
+        <h1>项目任务项动态台账</h1>
+        <p>任务项编制审核完成后形成项目级动态台账，后续执行、变更、督办均在此持续更新</p>
+      </div>
+      <div class="toolbar">
+        <span class="chip primary">项目：四公司测试项目</span>
+        <span class="chip">版本：当前执行版</span>
+        <span class="chip">数据口径：审核通过后</span>
+        <span class="chip">更新时间：2026-05-06 14:30</span>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div class="stat blue">
+        <div class="label">任务项总数</div>
+        <div class="value">186</div>
+        <div class="tip">当前项目已生成全部任务项</div>
+      </div>
+      <div class="stat green">
+        <div class="label">已完成</div>
+        <div class="value">69</div>
+        <div class="tip">已办留痕已同步沉淀</div>
+      </div>
+      <div class="stat orange">
+        <div class="label">近三日到期</div>
+        <div class="value">14</div>
+        <div class="tip">优先关注资料与验收节点</div>
+      </div>
+      <div class="stat red">
+        <div class="label">已逾期</div>
+        <div class="value">5</div>
+        <div class="tip">需结合督办和变更处理</div>
+      </div>
+      <div class="stat cyan">
+        <div class="label">待审批变更</div>
+        <div class="value">3</div>
+        <div class="tip">变更通过后同步回写</div>
+      </div>
+      <div class="stat blue">
+        <div class="label">督办中</div>
+        <div class="value">2</div>
+        <div class="tip">责任人需反馈处理结果</div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="card">
+        <div class="card-head">
+          <div>
+            <h2>项目三级节点</h2>
+            <p>左侧定位当前项目的分部 / 子分部 / 分项，右侧联动查看任务项</p>
+          </div>
+          <div class="tree-tools">
+            <span class="btn">全部展开</span>
+          </div>
+        </div>
+        <div class="tree-body">
+          <div class="search">搜索分部、子分部、分项或任务项关键字</div>
+
+          <div class="tree-group">
+            <div class="tree-node level-1">
+              <div class="node-left"><span class="dot primary"></span><span>分部1-开工准备</span></div>
+              <span class="badge b-green">已完成</span>
+            </div>
+            <div class="tree-node level-2">
+              <div class="node-left"><span class="dot green"></span><span>子分部-施工准备</span></div>
+              <span class="badge b-green">12项</span>
+            </div>
+            <div class="tree-node level-3">
+              <div class="node-left"><span class="dot"></span><span>分项-开工资料</span></div>
+              <span class="badge b-blue">6项任务</span>
+            </div>
+            <div class="tree-node level-3">
+              <div class="node-left"><span class="dot"></span><span>分项-施工许可证办理</span></div>
+              <span class="badge b-blue">4项任务</span>
+            </div>
+          </div>
+
+          <div class="tree-group">
+            <div class="tree-node level-1 active">
+              <div class="node-left"><span class="dot primary"></span><span>分部2-主体施工</span></div>
+              <span class="badge b-orange">执行中</span>
+            </div>
+            <div class="tree-node level-2 active">
+              <div class="node-left"><span class="dot orange"></span><span>子分部-主体结构</span></div>
+              <span class="badge b-orange">28项</span>
+            </div>
+            <div class="tree-node level-3 active">
+              <div class="node-left"><span class="dot primary"></span><span>分项-钢筋工程</span></div>
+              <span class="badge b-red">当前查看</span>
+            </div>
+            <div class="tree-node level-3">
+              <div class="node-left"><span class="dot"></span><span>分项-模板工程</span></div>
+              <span class="badge b-blue">9项任务</span>
+            </div>
+            <div class="tree-node level-3">
+              <div class="node-left"><span class="dot"></span><span>分项-混凝土工程</span></div>
+              <span class="badge b-blue">8项任务</span>
+            </div>
+          </div>
+
+          <div class="tree-group">
+            <div class="tree-node level-1">
+              <div class="node-left"><span class="dot primary"></span><span>分部3-装饰装修</span></div>
+              <span class="badge b-blue">未开始</span>
+            </div>
+            <div class="tree-node level-2">
+              <div class="node-left"><span class="dot"></span><span>子分部-内装工程</span></div>
+              <span class="badge b-blue">18项</span>
+            </div>
+            <div class="tree-node level-3">
+              <div class="node-left"><span class="dot"></span><span>分项-墙面抹灰</span></div>
+              <span class="badge b-blue">7项任务</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="card">
+        <div class="main-head">
+          <div class="selected">
+            <div>
+              <h2>当前节点：主体施工 / 主体结构 / 钢筋工程</h2>
+              <p>展示当前项目在该分项下已生成的任务项台账，变更、执行、督办结果持续回写到此处</p>
+            </div>
+            <div class="actions">
+              <span class="btn primary">查看变更记录</span>
+              <span class="btn">查看待办清单</span>
+              <span class="btn">查看督办记录</span>
+              <span class="btn">导出明细</span>
+            </div>
+          </div>
+          <div class="meta-row">
+            <span class="meta">所属板块：资料板块</span>
+            <span class="meta">计划时间：2026-05-01 至 2026-06-18</span>
+            <span class="meta">关键节点：是</span>
+            <span class="meta">任务项数量：11</span>
+            <span class="meta">最新变更：2 次</span>
+          </div>
+        </div>
+
+        <div class="main-body">
+          <div class="filters">
+            <div class="filter-group">
+              <span class="filter">状态：全部</span>
+              <span class="filter">板块：资料</span>
+              <span class="filter">责任岗位：全部</span>
+              <span class="filter">汇报类型：全部</span>
+            </div>
+            <div class="filter-group">
+              <span class="btn">仅看变更任务</span>
+              <span class="btn">仅看逾期任务</span>
+              <span class="btn">仅看督办任务</span>
+            </div>
+          </div>
+
+          <div class="sub-summary">
+            <div class="mini">
+              <div class="k">当前节点任务项</div>
+              <div class="v" style="color:#2f6df6;">11</div>
+            </div>
+            <div class="mini">
+              <div class="k">已完成</div>
+              <div class="v" style="color:#1f9d68;">4</div>
+            </div>
+            <div class="mini">
+              <div class="k">待办 / 在办</div>
+              <div class="v" style="color:#f59e0b;">5</div>
+            </div>
+            <div class="mini">
+              <div class="k">逾期 / 督办</div>
+              <div class="v" style="color:#e24b4b;">2</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <div class="row head">
+              <div>#</div>
+              <div>任务项名称</div>
+              <div>所属板块</div>
+              <div>责任岗位</div>
+              <div>时间类型</div>
+              <div>前置类型</div>
+              <div>计划开始</div>
+              <div>计划完成</div>
+              <div>汇报类型</div>
+              <div>状态</div>
+              <div>变更</div>
+            </div>
+
+            <div class="row">
+              <div>1</div>
+              <div class="task-name">
+                <strong>钢筋工程报验资料整理</strong>
+                <span class="task-sub">前置：上级分项计划开始 + 0 天</span>
+              </div>
+              <div>资料</div>
+              <div>资料员</div>
+              <div>自动计算</div>
+              <div>分项</div>
+              <div>05-01</div>
+              <div>05-03</div>
+              <div>附件上传</div>
+              <div><span class="status s-done">已完成</span></div>
+              <div>0</div>
+            </div>
+
+            <div class="row highlight">
+              <div>2</div>
+              <div class="task-name">
+                <strong>隐蔽验收资料提交</strong>
+                <span class="task-sub">前置：钢筋工程报验资料整理完成 + 1 天</span>
+              </div>
+              <div>资料</div>
+              <div>资料员</div>
+              <div>自动计算</div>
+              <div>任务项</div>
+              <div>05-04</div>
+              <div>05-06</div>
+              <div>附件上传</div>
+              <div><span class="status s-risk">近三日到期</span></div>
+              <div>1</div>
+            </div>
+
+            <div class="row">
+              <div>3</div>
+              <div class="task-name">
+                <strong>钢筋进场质保证明归档</strong>
+                <span class="task-sub">前置：上级分项计划开始 - 1 天</span>
+              </div>
+              <div>资料</div>
+              <div>资料员</div>
+              <div>自动计算</div>
+              <div>分项</div>
+              <div>05-01</div>
+              <div>05-02</div>
+              <div>附件上传</div>
+              <div><span class="status s-done">已完成</span></div>
+              <div>0</div>
+            </div>
+
+            <div class="row">
+              <div>4</div>
+              <div class="task-name">
+                <strong>现场质量验收记录联动</strong>
+                <span class="task-sub">前置：隐蔽验收资料提交完成 + 0 天</span>
+              </div>
+              <div>质量/技术</div>
+              <div>质量主管</div>
+              <div>自动计算</div>
+              <div>任务项</div>
+              <div>05-06</div>
+              <div>05-08</div>
+              <div>联动单据</div>
+              <div><span class="status s-normal">待办</span></div>
+              <div>0</div>
+            </div>
+
+            <div class="row highlight">
+              <div>5</div>
+              <div class="task-name">
+                <strong>钢筋工程监理签认件补充</strong>
+                <span class="task-sub">由 05-03 调整至 05-05，保留变更留痕</span>
+              </div>
+              <div>资料</div>
+              <div>资料员</div>
+              <div>手工录入</div>
+              <div>-</div>
+              <div>05-05</div>
+              <div>05-06</div>
+              <div>附件上传</div>
+              <div><span class="status s-overdue">已逾期</span></div>
+              <div>2</div>
+            </div>
+
+            <div class="row">
+              <div>6</div>
+              <div class="task-name">
+                <strong>专项整改资料补录</strong>
+                <span class="task-sub">临时新增任务，来源：项目临时调整</span>
+              </div>
+              <div>资料</div>
+              <div>资料员</div>
+              <div>手工录入</div>
+              <div>-</div>
+              <div>05-07</div>
+              <div>05-09</div>
+              <div>附件上传</div>
+              <div><span class="status s-normal">待办</span></div>
+              <div>1</div>
+            </div>
+          </div>
+
+          <div class="foot-note">
+            设计要点：左侧树只负责定位当前项目三级节点；右侧台账展示该节点下的任务项全量明细，并持续承接执行、变更、督办结果。
+            适合做成“动态表单 / 动态列表 + 明细区”的组合页面，而不是一次性编制页面。
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>四公司施工计划 - 任务工作台优化原型</title>
+  <style>
+    :root {
+      --nav-bg: #2f3547;
+      --nav-bg-2: #394157;
+      --page-bg: #f4f7fb;
+      --card-bg: #ffffff;
+      --line: #e6ebf3;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #4668f2;
+      --primary-soft: #eef2ff;
+      --green: #1f9d68;
+      --green-soft: #e8f7ef;
+      --orange: #f59e0b;
+      --orange-soft: #fff4dd;
+      --red: #e84d4f;
+      --red-soft: #fdebec;
+      --cyan: #18a0b6;
+      --cyan-soft: #e6f8fb;
+      --shadow: 0 14px 36px rgba(25, 43, 79, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(70, 104, 242, 0.08), transparent 22%),
+        linear-gradient(180deg, #f8fbff 0%, #f3f6fb 100%);
+    }
+
+    .app {
+      min-height: 100vh;
+    }
+
+    .main {
+      padding: 18px 22px 18px;
+      max-width: 1920px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .title-wrap p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 13px;
+      color: #334155;
+      backdrop-filter: blur(10px);
+    }
+
+    .chip.primary {
+      background: var(--primary-soft);
+      border-color: #dbe3ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .summary-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(230, 235, 243, 0.9);
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -30px auto;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(70, 104, 242, 0.06);
+    }
+
+    .summary-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .summary-value {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .summary-tip {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tone-primary .summary-value { color: var(--primary); }
+    .tone-green .summary-value { color: var(--green); }
+    .tone-orange .summary-value { color: var(--orange); }
+    .tone-red .summary-value { color: var(--red); }
+    .tone-cyan .summary-value { color: var(--cyan); }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(230, 235, 243, 0.92);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 14px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #edf1f7;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: default;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4668f2 0%, #6980f7 100%);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(70, 104, 242, 0.22);
+    }
+
+    .btn-light {
+      background: #f4f7fc;
+      color: #4b5563;
+      border: 1px solid #e7ecf4;
+    }
+
+    .scope-tabs {
+      display: flex;
+      gap: 10px;
+      padding: 12px 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .scope-tab {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid #e5eaf4;
+      background: #f8faff;
+      color: #5b6577;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .scope-tab.active {
+      background: var(--primary-soft);
+      border-color: #d9e2ff;
+      color: var(--primary);
+    }
+
+    .todo-list {
+      padding: 10px 16px 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .todo-item {
+      border: 1px solid #e7edf6;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      background: linear-gradient(180deg, #fff 0%, #fbfcff 100%);
+    }
+
+    .todo-main {
+      display: grid;
+      gap: 6px;
+    }
+
+    .todo-title {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); }
+    .tag-green { background: var(--green-soft); color: var(--green); }
+    .tag-orange { background: var(--orange-soft); color: #c97700; }
+    .tag-red { background: var(--red-soft); color: var(--red); }
+    .tag-cyan { background: var(--cyan-soft); color: var(--cyan); }
+
+    .todo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .todo-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid #dce5f3;
+      background: #fff;
+      color: #425066;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .right-column {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mini-grid {
+      padding: 12px 14px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-box {
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid #e7edf6;
+      background: #fbfcff;
+    }
+
+    .mini-box strong {
+      display: block;
+      font-size: 20px;
+      margin-top: 6px;
+    }
+
+    .risk-list {
+      padding: 10px 14px 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .risk-item {
+      display: grid;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: #fbfcff;
+      border: 1px solid #e7edf6;
+    }
+
+    .risk-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .risk-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 14px;
+    }
+
+    .temp-card-body,
+    .calendar-body {
+      padding: 14px 16px 16px;
+    }
+
+    .temp-box {
+      border: 1px dashed #cfd9ec;
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(70, 104, 242, 0.06), rgba(70, 104, 242, 0.02)),
+        #fff;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .temp-box h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .temp-box p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .entry-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #f8faff;
+      border: 1px solid #e8edf7;
+      font-size: 13px;
+    }
+
+    .calendar-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .calendar-table {
+      border: 1px solid #e8edf7;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 110px 1.2fr 0.8fr 0.8fr 110px 88px;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 14px;
+      font-size: 12px;
+      border-bottom: 1px solid #edf1f7;
+      background: #fff;
+    }
+
+    .row.head {
+      background: #f6f9ff;
+      color: #566074;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      background: currentColor;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1360px) {
+      .summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .content-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="main">
+      <section class="topbar">
+        <div class="title-wrap">
+          <h1>任务工作台</h1>
+          <p>围绕待办执行、风险识别、临时任务和过程留痕的个人首页</p>
+        </div>
+        <div class="toolbar">
+          <span class="chip primary">项目：四公司测试项目</span>
+          <span class="chip">身份：资料主管</span>
+          <span class="chip">项目部视角</span>
+          <span class="chip">今日：2026-04-29</span>
+        </div>
+      </section>
+
+      <section class="summary-grid">
+        <div class="summary-card tone-primary">
+          <div class="summary-label">待办总数</div>
+          <div class="summary-value">12</div>
+          <div class="summary-tip">含任务执行、汇报、督办反馈</div>
+        </div>
+        <div class="summary-card tone-orange">
+          <div class="summary-label">近三日到期</div>
+          <div class="summary-value">4</div>
+          <div class="summary-tip">建议优先处理资料与验收节点</div>
+        </div>
+        <div class="summary-card tone-red">
+          <div class="summary-label">已逾期</div>
+          <div class="summary-value">2</div>
+          <div class="summary-tip">逾期任务已同步进入风险提醒</div>
+        </div>
+        <div class="summary-card tone-cyan">
+          <div class="summary-label">督办中</div>
+          <div class="summary-value">1</div>
+          <div class="summary-tip">需及时反馈处理情况</div>
+        </div>
+        <div class="summary-card tone-green">
+          <div class="summary-label">本周已办</div>
+          <div class="summary-value">9</div>
+          <div class="summary-tip">已完成附件汇报与联动反写</div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">我的待办</h2>
+              <div class="sub">按主责岗位接收待办，可批量汇报、发起单项变更、查看关联记录</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary">批量汇报</button>
+              <button class="btn btn-light">查看全部待办</button>
+            </div>
+          </div>
+
+          <div class="scope-tabs">
+            <div class="scope-tab active">个人</div>
+            <div class="scope-tab">部门</div>
+            <div class="scope-tab">项目</div>
+            <div class="scope-tab">待办</div>
+            <div class="scope-tab">在办</div>
+            <div class="scope-tab">已办</div>
+            <div class="scope-tab">逾期</div>
+            <div class="scope-tab">督办</div>
+          </div>
+
+          <div class="todo-list">
+            <div class="todo-item">
+              <div class="todo-main">
+                <div class="todo-title">
+                  标段一-主体结构资料报验
+                  <span class="tag tag-primary">资料板块</span>
+                  <span class="tag tag-orange">近三日到期</span>
+                </div>
+                <div class="todo-meta">
+                  <span>所属节点：主体施工 / 主体结构 / 钢筋工程</span>
+                  <span>责任岗位：资料员</span>
+                  <span>计划完成：2026-05-02</span>
+                  <span>汇报方式：附件上传</span>
+                </div>
+              </div>
+              <div class="todo-actions">
+                <button class="pill-btn">立即汇报</button>
+                <button class="pill-btn">发起变更</button>
+              </div>
+            </div>
+
+            <div class="todo-item">
+              <div class="todo-main">
+                <div class="todo-title">
+                  分包合同结算资料提交
+                  <span class="tag tag-cyan">商务板块</span>
+                  <span class="tag tag-green">联动单据</span>
+                </div>
+                <div class="todo-meta">
+                  <span>所属节点：竣工验收 / 商务结算</span>
+                  <span>责任岗位：商务主管</span>
+                  <span>计划完成：2026-05-05</span>
+                  <span>汇报方式：选择已审核单据</span>
+                </div>
+              </div>
+              <div class="todo-actions">
+                <button class="pill-btn">选择单据</button>
+                <button class="pill-btn">新增单据</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-column">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">视角概览</h2>
+                <div class="sub">同一工作台支持个人、部门、项目三个口径快速切换</div>
+              </div>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-box">
+                <span class="tag tag-primary">个人</span>
+                <strong>12</strong>
+                <div class="sub">我当前需要处理的任务</div>
+              </div>
+              <div class="mini-box">
+                <span class="tag tag-cyan">部门</span>
+                <strong>37</strong>
+                <div class="sub">资料板块整体执行压力</div>
+              </div>
+              <div class="mini-box">
+                <span class="tag tag-green">项目</span>
+                <strong>126</strong>
+                <div class="sub">项目全部未闭环任务</div>
+              </div>
+              <div class="mini-box">
+                <span class="tag tag-orange">关键节点</span>
+                <strong>3</strong>
+                <div class="sub">本周需重点关注</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">风险与变更提醒</h2>
+                <div class="sub">把逾期、督办、计划调整集中放到首页右侧，方便领导班子和执行人快速定位</div>
+              </div>
+            </div>
+            <div class="risk-list">
+              <div class="risk-item">
+                <div class="risk-title">主体施工资料报验存在逾期风险</div>
+                <div class="risk-desc">当前剩余 3 条资料任务未完成，若继续延后将影响子分部验收节点。</div>
+              </div>
+              <div class="risk-item">
+                <div class="risk-title">已收到 1 条督办</div>
+                <div class="risk-desc">督办单：标段二质量整改资料补充。责任人需先反馈处理说明，再由发起人关闭。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">临时任务</h2>
+              <div class="sub">用于罚款单、临时资料补充、专项协调等计划外任务的快速发起</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary">发起临时任务</button>
+            </div>
+          </div>
+          <div class="temp-card-body">
+            <div class="temp-box">
+              <h3>支持项目部临时下发任务</h3>
+              <p>录入任务名称、责任人、计划完成时间、说明和附件后，系统直接生成任务待办，并纳入已办留痕与督办闭环。</p>
+              <div class="entry-list">
+                <div class="entry">
+                  <span>罚款单补充说明提交</span>
+                  <span class="tag tag-red">今日到期</span>
+                </div>
+                <div class="entry">
+                  <span>专项检查整改照片补传</span>
+                  <span class="tag tag-orange">待处理</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">日 / 周 / 月任务清单</h2>
+              <div class="sub">按时间维度集中查看任务节奏，既能看个人清单，也能切到部门或项目清单</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-light">自定义时间</button>
+            </div>
+          </div>
+          <div class="calendar-body">
+            <div class="calendar-tabs">
+              <div class="scope-tab active">日</div>
+              <div class="scope-tab">周</div>
+              <div class="scope-tab">月</div>
+              <div class="scope-tab">季度</div>
+            </div>
+            <div class="calendar-table">
+              <div class="row head">
+                <div>时间</div>
+                <div>任务名称</div>
+                <div>所属板块</div>
+                <div>责任岗位</div>
+                <div>计划完成</div>
+                <div>状态</div>
+              </div>
+              <div class="row">
+                <div>今天</div>
+                <div>资料归档并上传监理签认件</div>
+                <div>资料</div>
+                <div>资料员</div>
+                <div>04-29</div>
+                <div class="status-dot" style="color:#f59e0b;">待办</div>
+              </div>
+              <div class="row">
+                <div>明天</div>
+                <div>标段一质量检查记录复核</div>
+                <div>质量/技术</div>
+                <div>质量主管</div>
+                <div>04-30</div>
+                <div class="status-dot" style="color:#4668f2;">在办</div>
+              </div>
+              <div class="row">
+                <div>05-02</div>
+                <div>主体结构资料报验</div>
+                <div>资料</div>
+                <div>资料员</div>
+                <div>05-02</div>
+                <div class="status-dot" style="color:#e84d4f;">风险</div>
+              </div>
+            </div>
+            <div class="footer-note">
+              页面重点不再是“展示四个空白大块”，而是把真正高频的动作集中到首页：
+              待办处理、批量汇报、联动单据、临时任务、风险提醒、时间维度任务清单。
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

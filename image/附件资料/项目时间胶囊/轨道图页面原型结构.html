@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>四公司施工计划轨道图页面原型结构</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --line: #d9e2ef;
+      --text: #1f2d3d;
+      --muted: #6b7a90;
+      --brand: #1f5fbf;
+      --brand-soft: #eaf2ff;
+      --green: #1f8f5f;
+      --green-soft: #e8f7ef;
+      --orange: #d57a21;
+      --orange-soft: #fff1e2;
+      --red: #d64f4f;
+      --red-soft: #fff0f0;
+      --purple: #6c58d9;
+      --purple-soft: #f0edff;
+      --shadow: 0 12px 28px rgba(28, 49, 87, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(31, 95, 191, 0.08), transparent 22%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    .page {
+      width: 1700px;
+      min-height: 1020px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 34px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .view-switch {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(28, 49, 87, 0.04);
+    }
+
+    .pill.active {
+      color: var(--brand);
+      border-color: #b7cef7;
+      background: var(--brand-soft);
+    }
+
+    .toolbar {
+      background: var(--panel);
+      border: 1px solid #e3eaf5;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdff;
+      padding: 10px 12px;
+      min-height: 70px;
+    }
+
+    .field label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .field .value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quick-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .tag.blue { background: var(--brand-soft); color: var(--brand); border-color: #cddfff; }
+    .tag.green { background: var(--green-soft); color: var(--green); border-color: #ccebd8; }
+    .tag.orange { background: var(--orange-soft); color: var(--orange); border-color: #f7d8b0; }
+    .tag.red { background: var(--red-soft); color: var(--red); border-color: #f3c9c9; }
+    .tag.purple { background: var(--purple-soft); color: var(--purple); border-color: #d9d1ff; }
+
+    .main {
+      display: grid;
+      grid-template-columns: 360px 1fr 320px;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid #e3eaf5;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid #edf1f7;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .panel-head p {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tree {
+      padding: 14px 14px 18px;
+    }
+
+    .tree-node {
+      border: 1px solid #e9eef6;
+      border-radius: 14px;
+      padding: 12px 12px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+    }
+
+    .tree-node.main-node {
+      border-left: 5px solid var(--brand);
+    }
+
+    .tree-node.area-node {
+      border-left: 5px solid #f0b37b;
+    }
+
+    .tree-node.task-node {
+      border-left: 5px solid #8a74ec;
+    }
+
+    .tree-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .tree-meta {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .indent-1 { margin-left: 14px; }
+    .indent-2 { margin-left: 28px; }
+    .indent-3 { margin-left: 42px; }
+
+    .timeline-wrap {
+      display: flex;
+      flex-direction: column;
+      min-height: 760px;
+    }
+
+    .time-head {
+      display: grid;
+      grid-template-columns: 160px repeat(8, 1fr);
+      border-bottom: 1px solid #edf1f7;
+      background: #fbfdff;
+    }
+
+    .time-head div {
+      padding: 14px 10px;
+      border-right: 1px solid #eef3f9;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .lane {
+      display: grid;
+      grid-template-columns: 160px repeat(8, 1fr);
+      min-height: 78px;
+      border-bottom: 1px solid #eef3f9;
+      align-items: center;
+      position: relative;
+    }
+
+    .lane-label {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      border-right: 1px solid #eef3f9;
+    }
+
+    .lane-grid {
+      grid-column: 2 / span 8;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      height: 100%;
+    }
+
+    .lane-grid div {
+      border-right: 1px dashed #eef3f9;
+      height: 100%;
+    }
+
+    .bar {
+      position: absolute;
+      height: 18px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .bar.plan {
+      background: rgba(31, 95, 191, 0.18);
+      border: 1px solid rgba(31, 95, 191, 0.3);
+    }
+
+    .bar.current {
+      background: var(--brand);
+    }
+
+    .bar.done {
+      background: var(--green);
+    }
+
+    .bar.warn {
+      background: var(--orange);
+    }
+
+    .bar.overdue {
+      background: var(--red);
+    }
+
+    .flag {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      transform: rotate(45deg);
+      z-index: 3;
+    }
+
+    .flag.key { background: var(--purple); }
+    .flag.urge { background: var(--orange); }
+
+    .detail {
+      padding: 14px;
+    }
+
+    .detail-card {
+      border: 1px solid #e9eef6;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfdff;
+    }
+
+    .detail-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+
+    .detail-line {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .bottom-notes {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+    }
+
+    .note {
+      background: var(--panel);
+      border: 1px solid #e3eaf5;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .note h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .note p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>轨道图页面原型结构</h1>
+        <p>以项目总控、分区展开、任务执行和风险识别为核心的轨道图页面骨架</p>
+      </div>
+      <div class="view-switch">
+        <span class="pill active">总控视图</span>
+        <span class="pill">执行视图</span>
+        <span class="pill">招采视图</span>
+        <span class="pill">风险视图</span>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="toolbar-grid">
+        <div class="field"><label>项目</label><div class="value">测试项目-A01</div></div>
+        <div class="field"><label>时间范围</label><div class="value">2026-01 ~ 2026-12</div></div>
+        <div class="field"><label>板块</label><div class="value">全部板块</div></div>
+        <div class="field"><label>分区/标段</label><div class="value">全部标段</div></div>
+        <div class="field"><label>节点层级</label><div class="value">分部~任务项</div></div>
+        <div class="field"><label>状态</label><div class="value">未完成 + 风险</div></div>
+        <div class="field"><label>责任岗位</label><div class="value">全部岗位</div></div>
+        <div class="field"><label>关键节点</label><div class="value">仅显示关键节点</div></div>
+      </div>
+      <div class="quick-tags">
+        <span class="tag blue">仅看关键路径</span>
+        <span class="tag green">仅看已完成</span>
+        <span class="tag orange">仅看督办中</span>
+        <span class="tag red">仅看逾期</span>
+        <span class="tag purple">显示变更轨迹</span>
+      </div>
+    </section>
+
+    <section class="main">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>左侧树形节点区</h2>
+          <p>展示分部、分区、不分区、子分部、分项、任务项的树形结构，支持展开收起和点击定位。</p>
+        </div>
+        <div class="tree">
+          <div class="tree-node main-node">
+            <div class="tree-title">分部1-前期准备</div>
+            <div class="tree-meta">不按区域划分 | 关键节点 | 当前计划：2026-01-05 ~ 2026-02-10</div>
+          </div>
+          <div class="tree-node main-node">
+            <div class="tree-title">分部2-主体施工</div>
+            <div class="tree-meta">按区域划分 | 总分部 | 当前计划：2026-02-15 ~ 2026-09-28</div>
+          </div>
+          <div class="tree-node area-node indent-1">
+            <div class="tree-title">不分区分部</div>
+            <div class="tree-meta">项目级公共任务 | 只挂不分区任务项</div>
+          </div>
+          <div class="tree-node area-node indent-1">
+            <div class="tree-title">分区一</div>
+            <div class="tree-meta">计划：2026-02-15 ~ 2026-08-20</div>
+          </div>
+          <div class="tree-node indent-2">
+            <div class="tree-title">子分部-主体结构</div>
+            <div class="tree-meta">计划：2026-03-01 ~ 2026-06-20</div>
+          </div>
+          <div class="tree-node indent-3">
+            <div class="tree-title">分项-钢筋工程</div>
+            <div class="tree-meta">计划：2026-03-10 ~ 2026-04-30</div>
+          </div>
+          <div class="tree-node task-node indent-3">
+            <div class="tree-title">任务项-资料报验</div>
+            <div class="tree-meta">资料计划 | 主责岗位：资料员 | 状态：逾期</div>
+          </div>
+          <div class="tree-node task-node indent-3">
+            <div class="tree-title">任务项-质量验收</div>
+            <div class="tree-meta">技术计划 | 主责岗位：质检员 | 状态：督办中</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>中部轨道图区</h2>
+          <p>左树右图结构。横轴为时间，纵向对应树节点，支持展示原计划、当前计划、实际完成、逾期、督办和关键节点标记。</p>
+        </div>
+        <div class="timeline-wrap">
+          <div class="time-head">
+            <div>节点/月份</div>
+            <div>1月</div>
+            <div>2月</div>
+            <div>3月</div>
+            <div>4月</div>
+            <div>5月</div>
+            <div>6月</div>
+            <div>7月</div>
+            <div>8月</div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-label">分部1-前期准备</div>
+            <div class="lane-grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="bar current" style="left: 205px; top: 29px; width: 170px;"></div>
+            <div class="flag key" style="left: 356px; top: 30px;"></div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-label">分部2-主体施工</div>
+            <div class="lane-grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="bar plan" style="left: 340px; top: 19px; width: 640px;"></div>
+            <div class="bar current" style="left: 360px; top: 39px; width: 590px;"></div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-label">不分区分部</div>
+            <div class="lane-grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="bar warn" style="left: 470px; top: 29px; width: 190px;"></div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-label">分区一</div>
+            <div class="lane-grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="bar current" style="left: 360px; top: 29px; width: 470px;"></div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-label">子分部-主体结构</div>
+            <div class="lane-grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="bar current" style="left: 470px; top: 29px; width: 300px;"></div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-label">分项-钢筋工程</div>
+            <div class="lane-grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="bar current" style="left: 525px; top: 29px; width: 160px;"></div>
+            <div class="flag key" style="left: 667px; top: 30px;"></div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-label">任务项-资料报验</div>
+            <div class="lane-grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="bar overdue" style="left: 542px; top: 29px; width: 115px;"></div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-label">任务项-质量验收</div>
+            <div class="lane-grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="bar done" style="left: 670px; top: 29px; width: 130px;"></div>
+            <div class="flag urge" style="left: 784px; top: 30px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>右侧详情抽屉</h2>
+          <p>点击左树节点或轨道条后展示详情，可下钻到对应单据、查看变更、督办和责任信息。</p>
+        </div>
+        <div class="detail">
+          <div class="detail-card">
+            <h3>当前选中节点</h3>
+            <div class="detail-line">名称：任务项-资料报验</div>
+            <div class="detail-line">层级：任务项</div>
+            <div class="detail-line">所属板块：资料计划</div>
+            <div class="detail-line">责任岗位：资料员</div>
+            <div class="detail-line">责任人：张三</div>
+          </div>
+
+          <div class="detail-card">
+            <h3>时间与状态</h3>
+            <div class="detail-line">原计划：2026-03-12 ~ 2026-03-25</div>
+            <div class="detail-line">当前计划：2026-03-15 ~ 2026-03-30</div>
+            <div class="detail-line">实际完成：未完成</div>
+            <div class="detail-line">状态：逾期</div>
+            <div class="detail-line">滞后：5天</div>
+          </div>
+
+          <div class="detail-card">
+            <h3>关联信息</h3>
+            <div class="detail-line">前置对象：分项-钢筋工程计划开始时间</div>
+            <div class="detail-line">汇报类型：附件手动汇报</div>
+            <div class="detail-line">变更记录：1次预调整</div>
+            <div class="detail-line">督办记录：1次未关闭</div>
+          </div>
+
+          <div class="detail-card">
+            <h3>图例说明</h3>
+            <div class="legend">
+              <span class="legend-item"><i class="dot" style="background:var(--brand)"></i>当前计划</span>
+              <span class="legend-item"><i class="dot" style="background:var(--green)"></i>已完成</span>
+              <span class="legend-item"><i class="dot" style="background:var(--orange)"></i>督办/风险</span>
+              <span class="legend-item"><i class="dot" style="background:var(--red)"></i>逾期</span>
+              <span class="legend-item"><i class="dot" style="background:var(--purple)"></i>关键节点</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="bottom-notes">
+      <div class="note">
+        <h3>结构建议</h3>
+        <p>默认展示总控层，先看分部与分区；点击后再展开到子分部、分项、任务项。不要一上来就把所有任务项全部铺开。</p>
+      </div>
+      <div class="note">
+        <h3>数据建议</h3>
+        <p>同一条轨道建议同时支持原计划、当前计划、实际完成点、变更标识、逾期标识和督办标识，轨道图才有管理价值。</p>
+      </div>
+      <div class="note">
+        <h3>交互建议</h3>
+        <p>轨道条点击查看详情，双击下钻到对应单据；筛选区要支持项目、板块、标段、责任岗位、是否关键节点、是否逾期等常用条件。</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
